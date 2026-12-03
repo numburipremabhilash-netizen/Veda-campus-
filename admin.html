@@ -1,1 +1,191 @@
 
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDA COLLEGE OF PHARMACY - Admin Login</title><style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #101d3b, #245b88);
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.logo {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    color: #173b65;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #245b88;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #173b65;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #c0392b;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #888;
+    font-size: 11px;
+}
+</style></head><body><div class="login-box"><div class="logo">🎓</div><h2>VEDA COLLEGE OF PHARMACY</h2>
+<p class="subtitle">ADMINISTRATOR PORTAL</p><form id="adminForm"><input
+type="email"
+id="email"
+placeholder="Admin Email"
+autocomplete="username"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+autocomplete="current-password"
+required>
+
+<button type="submit" id="loginBtn">ADMIN LOGIN</button>
+
+<p id="message" role="status"></p></form><div class="footer">
+VEDA CAMPUS | Secure Admin Access
+</div></div><script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+getDoc
+}
+from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+// USE YOUR EXISTING FIREBASE CONFIGURATION
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("adminForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginBtn");
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    message.textContent = "";
+    button.disabled = true;
+    button.textContent = "PLEASE WAIT...";
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    try {
+
+        const result = await signInWithEmailAndPassword(
+            auth, email, password
+        );
+
+        const adminRef = doc(db, "admins", result.user.uid);
+        const adminSnap = await getDoc(adminRef);
+
+        if (!adminSnap.exists() || adminSnap.data().active !== true) {
+            await signOut(auth);
+            throw new Error("You are not authorized as an active admin.");
+        }
+
+        window.location.href = "admin-dashboard.html";
+
+    } catch (error) {
+
+        message.textContent =
+            error.code === "auth/invalid-credential"
+            ? "Invalid email or password."
+            : error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "ADMIN LOGIN";
+
+    }
+
+});
+
+</script></body>
+</html>
