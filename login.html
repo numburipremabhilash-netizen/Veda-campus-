@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDA CAMPUS - Login</title><style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #173b65;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #173b65;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.links {
+    text-align: center;
+    margin-top: 20px;
+    line-height: 2;
+}
+
+a {
+    color: #173b65;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    color: red;
+}
+</style></head><body><div class="login-box">
+<h1>VEDA CAMPUS</h1>
+<p class="subtitle">Student Login Portal</p><form id="loginForm"><label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+
+<button type="submit">LOGIN</button>
+
+</form><p id="message"></p><div class="links">
+<p>Don't have an account?</p>
+<a href="register.html">Create Account</a>
+<br>
+  <a href="index.html">Back to Home</a>
+</div>
+</div><script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+    authDomain: "veda-campus-febaf.firebaseapp.com",
+    projectId: "veda-campus-febaf",
+    storageBucket: "veda-campus-febaf.firebasestorage.app",
+    messagingSenderId: "936660734120",
+    appId: "1:936660734120:web:3275da2767f8066c4c329d",
+    measurementId: "G-YC5ZXCX6S7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+
+        message.style.color = "green";
+        message.innerText = "Login Successful!";
+
+        window.location.href = "dashboard.html";
+
+    } catch (error) {
+        message.style.color = "red";
+        message.innerText = error.message;
+    }
+
+});
+
+</script></body>
+</html>

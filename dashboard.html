@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDA CAMPUS - Dashboard</title><style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f4f9;
+}
+
+header {
+    background: #142d4e;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+header p {
+    margin-top: 7px;
+    color: #d5e4f7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+.welcome {
+    background: linear-gradient(135deg,#173b65,#3475a9);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.profile {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.profile h2 {
+    color: #173b65;
+    margin-bottom: 18px;
+}
+
+.profile p {
+    margin: 12px 0;
+    color: #444;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+    color: #173b65;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #777;
+    line-height: 1.5;
+}
+
+.logout {
+    display: block;
+    width: 180px;
+    margin: 30px auto;
+    padding: 14px;
+    background: #d62828;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+footer {
+    background: #142d4e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+</style></head><body><header>
+    <h1>VEDA CAMPUS</h1>
+    <p>Student Dashboard</p>
+</header><div class="container"><div class="welcome">
+    <h2>Welcome, <span id="studentName">Student</span>!</h2>
+    <p>Welcome to your digital campus portal.</p>
+</div>
+
+<div class="profile">
+    <h2>Student Profile</h2>
+
+    <p><b>Name:</b> <span id="name">Loading...</span></p>
+    <p><b>Student ID:</b> <span id="studentId">Loading...</span></p>
+    <p><b>Email:</b> <span id="email">Loading...</span></p>
+    <p><b>Phone:</b> <span id="phone">Loading...</span></p>
+    <p><b>Course:</b> <span id="course">Loading...</span></p>
+    <p><b>Year:</b> <span id="year">Loading...</span></p>
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Attendance</h3>
+        <p>Check your attendance details.</p>
+    </div>
+
+    <div class="card">
+        <h3>Study Materials</h3>
+        <p>Access your academic notes.</p>
+    </div>
+
+    <div class="card">
+        <h3>Examination Results</h3>
+        <p>Check your examination results.</p>
+    </div>
+
+    <div class="card">
+        <h3>Student Information</h3>
+        <p>View your academic information.</p>
+    </div>
+
+</div>
+
+<button class="logout" id="logoutBtn">LOGOUT</button>
+
+</div><footer>
+    <p>VEDA CAMPUS - Veda College of Pharmacy</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer><script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+    authDomain: "veda-campus-febaf.firebaseapp.com",
+    projectId: "veda-campus-febaf",
+    storageBucket: "veda-campus-febaf.firebasestorage.app",
+    messagingSenderId: "936660734120",
+    appId: "1:936660734120:web:3275da2767f8066c4c329d",
+    measurementId: "G-YC5ZXCX6S7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("email").innerText = user.email || "";
+
+    try {
+        const docRef = doc(db, "students", user.uid);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+
+            const student = docSnap.data();
+
+            document.getElementById("studentName").innerText = student.name || "Student";
+            document.getElementById("name").innerText = student.name || "";
+            document.getElementById("studentId").innerText = student.studentId || "";
+            document.getElementById("phone").innerText = student.phone || "";
+            document.getElementById("course").innerText = student.course || "";
+            document.getElementById("year").innerText = student.year || "";
+
+        } else {
+            document.getElementById("studentName").innerText = "Student";
+            document.getElementById("name").innerText = "Profile not found";
+        }
+
+    } catch (error) {
+        document.getElementById("name").innerText = "Unable to load profile";
+        console.error(error);
+    }
+
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+
+    try {
+        await signOut(auth);
+        window.location.href = "login.html";
+    } catch (error) {
+        alert(error.message);
+    }
+
+});
+
+</script></body>
+</html>

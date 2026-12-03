@@ -1,0 +1,9 @@
+{
+  "name": "VEDA CAMPUS",
+  "short_name": "VEDA CAMPUS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#171b35",
+  "theme_color": "#171b35",
+  "orientation": "portrait"
+}
