@@ -1,1 +1,4 @@
+User-agent: *
+Allow: /
 
+Sitemap: https://numburipremabhilash-netizen.github.io/Veda-campus-/sitemap.xml
