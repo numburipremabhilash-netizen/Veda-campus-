@@ -1,13 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>VEDA college of pharmacy - Student Dashboard</title>
-
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VEDA COLLEGE OF PHARMACY - Student Dashboard</title><style>
 
 * {
     margin: 0;
@@ -68,6 +61,7 @@ header p {
 .profile p {
     margin: 12px 0;
     color: #444;
+    word-break: break-word;
 }
 
 .cards {
@@ -94,7 +88,7 @@ header p {
     line-height: 1.5;
 }
 
-/* TIMETABLE */
+/* TIMETABLE DESIGN */
 
 .timetable-section h2 {
     text-align: center;
@@ -104,21 +98,22 @@ header p {
     text-align: center;
     margin-bottom: 20px;
     color: #173b65;
+    line-height: 1.7;
 }
 
 .timetable-title p {
-    margin-top: 7px;
     color: #666;
 }
 
 .table-container {
     width: 100%;
     overflow-x: auto;
+    border-radius: 8px;
 }
 
 table {
     width: 100%;
-    min-width: 850px;
+    min-width: 950px;
     border-collapse: collapse;
     text-align: center;
 }
@@ -160,4 +155,612 @@ th {
 
 .sports {
     background: #dcfce7;
-    color
+    color: #166534;
+    font-weight: bold;
+}
+
+.subject-details {
+    margin-top: 25px;
+}
+
+.subject-details h3 {
+    color: #173b65;
+    margin-bottom: 15px;
+}
+
+.subject-details p {
+    padding: 12px 5px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    line-height: 1.5;
+}
+
+.year-notice {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.logout {
+    display: block;
+    width: 180px;
+    margin: 30px auto;
+    padding: 14px;
+    background: #d62828;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout:hover {
+    background: #a91f1f;
+}
+
+footer {
+    background: #142d4e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+@media(max-width:600px) {
+
+    .container {
+        padding: 18px 12px;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .profile,
+    .timetable-section {
+        padding: 18px;
+    }
+
+}
+
+</style></head><body><header>
+    <h1>VEDA COLLEGE OF PHARMACY</h1>
+    <p>Student Dashboard</p>
+</header><div class="container"><!-- WELCOME -->
+
+<div class="welcome">
+
+    <h2>
+        Welcome, <span id="studentName">Student</span>!
+    </h2>
+
+    <p>Welcome to your digital campus portal.</p>
+
+</div>
+
+
+<!-- STUDENT PROFILE -->
+
+<div class="profile">
+
+    <h2>Student Profile</h2>
+
+    <p><b>Name:</b> <span id="name">Loading...</span></p>
+
+    <p><b>Student ID:</b> <span id="studentId">Loading...</span></p>
+
+    <p><b>Email:</b> <span id="email">Loading...</span></p>
+
+    <p><b>Phone:</b> <span id="phone">Loading...</span></p>
+
+    <p><b>Course:</b> <span id="course">Loading...</span></p>
+
+    <p><b>Year:</b> <span id="year">Loading...</span></p>
+
+</div>
+
+
+<!-- DASHBOARD OPTIONS -->
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Attendance</h3>
+        <p>Check your attendance details.</p>
+    </div>
+
+    <div class="card">
+        <h3>Study Materials</h3>
+        <p>Access your academic notes.</p>
+    </div>
+
+    <div class="card">
+        <h3>Examination Results</h3>
+        <p>Check your examination results.</p>
+    </div>
+
+    <div class="card">
+        <h3>Student Information</h3>
+        <p>View your academic information.</p>
+    </div>
+
+</div>
+
+
+<!-- TIMETABLE -->
+
+<div class="timetable-section">
+
+    <h2>My Timetable</h2>
+
+    <div id="timetableList">
+
+        Loading timetable...
+
+    </div>
+
+</div>
+
+
+<!-- LOGOUT -->
+
+<button class="logout" id="logoutBtn">
+    LOGOUT
+</button>
+
+</div><footer><p>VEDA CAMPUS - Veda College of Pharmacy</p>
+
+<p>© 2026 All Rights Reserved</p>
+
+</footer><script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+
+import {
+    getFirestore,
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+
+    authDomain: "veda-campus-febaf.firebaseapp.com",
+
+    projectId: "veda-campus-febaf",
+
+    storageBucket: "veda-campus-febaf.firebasestorage.app",
+
+    messagingSenderId: "936660734120",
+
+    appId: "1:936660734120:web:3275da2767f8066c4c329d",
+
+    measurementId: "G-YC5ZXCX6S7"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+/* YEAR MATCHING */
+
+function normalizeYear(value) {
+
+    const text = String(value || "")
+        .toLowerCase()
+        .trim();
+
+    if (/^(1st|first|1)\s*(year)?$/.test(text)) {
+        return "1st Year";
+    }
+
+    if (/^(2nd|second|2)\s*(year)?$/.test(text)) {
+        return "2nd Year";
+    }
+
+    if (/^(3rd|third|3)\s*(year)?$/.test(text)) {
+        return "3rd Year";
+    }
+
+    if (/^(4th|fourth|4)\s*(year)?$/.test(text)) {
+        return "4th Year";
+    }
+
+    return text;
+
+}
+
+
+/* LOAD FIRST YEAR TIMETABLE */
+
+function loadTimetable(year) {
+
+    const timetableList =
+        document.getElementById("timetableList");
+
+
+    if (normalizeYear(year) !== "1st Year") {
+
+        timetableList.innerHTML = `
+
+            <div class="year-notice">
+
+                Timetable is currently available
+                for B.Pharmacy 1st Year students only.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    timetableList.innerHTML = `
+
+        <div class="timetable-title">
+
+            <h3>B.PHARMACY - I SEM TIMETABLE</h3>
+
+            <p>Academic Year 2026-27</p>
+
+            <p>VEDA COLLEGE OF PHARMACY</p>
+
+            <p>Polavaram, Mundlamuru, Prakasam District</p>
+
+        </div>
+
+
+        <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Day</th>
+
+                    <th>10:00 - 10:55</th>
+
+                    <th>10:55 - 11:50</th>
+
+                    <th>11:50 - 12:05</th>
+
+                    <th>12:05 - 01:00</th>
+
+                    <th>01:00 - 02:00</th>
+
+                    <th>02:00 - 02:55</th>
+
+                    <th>02:55 - 03:10</th>
+
+                    <th>03:10 - 04:15</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td class="day">Monday</td>
+
+                    <td>CEU</td>
+
+                    <td>P.COG</td>
+
+                    <td class="break">BREAK</td>
+
+                    <td>PIOC&AC</td>
+
+                    <td class="lunch">LUNCH</td>
+
+                    <td class="lab" colspan="3">
+                        HAP-A LAB / P.COG-B LAB
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td class="day">Tuesday</td>
+
+                    <td>PIOC&AC</td>
+
+                    <td>CEU</td>
+
+                    <td class="break">BREAK</td>
+
+                    <td>HAP</td>
+
+                    <td class="lunch">LUNCH</td>
+
+                    <td class="lab" colspan="3">
+                        HAP-B LAB / P.COG-A LAB
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td class="day">Wednesday</td>
+
+                    <td>HAP</td>
+
+                    <td>PIOC&AC</td>
+
+                    <td class="break">BREAK</td>
+
+                    <td>PSYCH</td>
+
+                    <td class="lunch">LUNCH</td>
+
+                    <td class="lab" colspan="3">
+                        CEU-A LAB / PIOC-B LAB
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td class="day">Thursday</td>
+
+                    <td>CEU</td>
+
+                    <td>HAP</td>
+
+                    <td class="break">BREAK</td>
+
+                    <td>P.COG</td>
+
+                    <td class="lunch">LUNCH</td>
+
+                    <td class="lab" colspan="3">
+                        CEU-B LAB / PIOC-A LAB
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td class="day">Friday</td>
+
+                    <td>P.COG</td>
+
+                    <td>PHY.P</td>
+
+                    <td class="break">BREAK</td>
+
+                    <td>SEMINAR</td>
+
+                    <td class="lunch">LUNCH</td>
+
+                    <td>PSYCH</td>
+
+                    <td>PSYCH</td>
+
+                    <td>-</td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td class="day">Saturday</td>
+
+                    <td>HAP</td>
+
+                    <td>PHY.P</td>
+
+                    <td class="break">BREAK</td>
+
+                    <td>TUT/LIB</td>
+
+                    <td class="lunch">LUNCH</td>
+
+                    <td class="sports" colspan="3">
+                        SPORTS
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        </div>
+
+
+        <!-- SUBJECT AND FACULTY DETAILS -->
+
+        <div class="subject-details">
+
+            <h3>Subject & Faculty Details</h3>
+
+            <p>
+                <b>HAP:</b>
+                Human Anatomy and Physiology
+                — V. Hemanth
+            </p>
+
+            <p>
+                <b>CEU:</b>
+                Pharmaceutics
+                — A.T. Reddy
+            </p>
+
+            <p>
+                <b>PIOC&AC:</b>
+                Ph. Inorganic & Analytical Chemistry
+                — N. Raja Kumari
+            </p>
+
+            <p>
+                <b>P.COG:</b>
+                Pharmacognosy
+                — B.V. Ramana
+            </p>
+
+            <p>
+                <b>PSYCH:</b>
+                Psychology
+                — Nayab Rasool
+            </p>
+
+            <p>
+                <b>PHY.P:</b>
+                Python Programming
+                — V.V. Reddy
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* STUDENT LOGIN AND PROFILE */
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+
+        window.location.href = "login.html";
+
+        return;
+
+    }
+
+
+    document.getElementById("email").innerText =
+        user.email || "";
+
+
+    try {
+
+        const docRef =
+            doc(db, "students", user.uid);
+
+
+        const docSnap =
+            await getDoc(docRef);
+
+
+        if (docSnap.exists()) {
+
+            const student = docSnap.data();
+
+
+            document.getElementById("studentName").innerText =
+                student.name || "Student";
+
+
+            document.getElementById("name").innerText =
+                student.name || "";
+
+
+            document.getElementById("studentId").innerText =
+                student.studentId || "";
+
+
+            document.getElementById("phone").innerText =
+                student.phone || "";
+
+
+            document.getElementById("course").innerText =
+                student.course || "";
+
+
+            document.getElementById("year").innerText =
+                student.year || "";
+
+
+            // LOAD TIMETABLE
+
+            loadTimetable(student.year);
+
+
+        } else {
+
+            document.getElementById("studentName").innerText =
+                "Student";
+
+
+            document.getElementById("name").innerText =
+                "Profile not found";
+
+
+            document.getElementById("timetableList").innerText =
+                "Student profile not found.";
+
+        }
+
+
+    } catch (error) {
+
+        document.getElementById("name").innerText =
+            "Unable to load profile";
+
+
+        document.getElementById("timetableList").innerText =
+            "Unable to load student information.";
+
+
+        console.error("Profile Error:", error);
+
+    }
+
+});
+
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
+
+    try {
+
+        await signOut(auth);
+
+        window.location.href = "login.html";
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+});
+
+</script></body>
+</html>
