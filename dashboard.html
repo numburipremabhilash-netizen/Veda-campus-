@@ -197,7 +197,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     document.getElementById("email").innerText = user.email || "";
-
+loadTimetable(student.year);
     try {
         const docRef = doc(db, "students", user.uid);
         const docSnap = await getDoc(docRef);
