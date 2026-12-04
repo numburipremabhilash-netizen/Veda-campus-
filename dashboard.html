@@ -1,8 +1,7 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VEDA COLLEGE OF PHARMACY- </title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VEDA CAMPUS - Student Dashboard</title><style>
 * {
     margin: 0;
     padding: 0;
@@ -19,10 +18,6 @@ header {
     color: white;
     padding: 22px;
     text-align: center;
-}
-
-header h1 {
-    font-size: 26px;
 }
 
 header p {
@@ -48,7 +43,7 @@ header p {
     margin-bottom: 10px;
 }
 
-.profile {
+.profile, .timetable-section {
     background: white;
     padding: 25px;
     border-radius: 12px;
@@ -56,7 +51,7 @@ header p {
     box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
-.profile h2 {
+.profile h2, .timetable-section h2 {
     color: #173b65;
     margin-bottom: 18px;
 }
@@ -88,6 +83,24 @@ header p {
 .card p {
     color: #777;
     line-height: 1.5;
+}
+
+.timetable-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 9px;
+    background: #f8fbff;
+}
+
+.timetable-card h3 {
+    color: #173b65;
+    margin-bottom: 10px;
+}
+
+.timetable-card p {
+    margin: 7px 0;
+    color: #444;
 }
 
 .logout {
@@ -152,6 +165,11 @@ footer {
 
 </div>
 
+<div class="timetable-section">
+    <h2>My Timetable</h2>
+    <div id="timetableList">Loading timetable...</div>
+</div>
+
 <button class="logout" id="logoutBtn">LOGOUT</button>
 
 </div><footer>
@@ -189,99 +207,194 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+
+// YEAR MATCHING
+
+function normalizeYear(value) {
+    const text = String(value || "").toLowerCase();
+
+    if (text.includes("1") || text.includes("first")) {
+        return "1st Year";
+    }
+
+    if (text.includes("2") || text.includes("second")) {
+        return "2nd Year";
+    }
+
+    if (text.includes("3") || text.includes("third")) {
+        return "3rd Year";
+    }
+
+    if (text.includes("4") || text.includes("fourth")) {
+        return "4th Year";
+    }
+
+    return text.trim();
+}
+
+
+// LOAD TIMETABLE
+
+async function loadTimetable(year) {
+
+    const timetableList =
+        document.getElementById("timetableList");
+
+    timetableList.innerHTML = "Loading timetable...";
+
+    try {
+
+        const snapshot =
+            await getDocs(collection(db, "timetables"));
+
+        const matchingTimetables = [];
+
+        snapshot.forEach((docSnap) => {
+
+            const data = docSnap.data();
+
+            if (
+                normalizeYear(data.year) ===
+                normalizeYear(year)
+            ) {
+                matchingTimetables.push(data);
+            }
+
+        });
+
+        if (matchingTimetables.length === 0) {
+
+            timetableList.innerHTML =
+                "No timetable available for your year.";
+
+            return;
+        }
+
+        matchingTimetables.sort((a, b) =>
+            String(a.day || "").localeCompare(String(b.day || ""))
+        );
+
+        timetableList.innerHTML =
+            matchingTimetables.map(item => `
+
+                <div class="timetable-card">
+
+                    <h3>${item.day || ""}</h3>
+
+                    <p><b>Subject:</b> ${item.subject || ""}</p>
+
+                    <p><b>Faculty:</b> ${item.faculty || ""}</p>
+
+                    <p><b>Timing:</b> ${item.timing || ""}</p>
+
+                </div>
+
+            `).join("");
+
+    } catch (error) {
+
+        timetableList.innerHTML =
+            "Unable to load timetable.";
+
+        console.error("Timetable Error:", error);
+
+    }
+
+}
+
+
+// STUDENT LOGIN AND PROFILE
+
 onAuthStateChanged(auth, async (user) => {
 
     if (!user) {
+
         window.location.href = "login.html";
         return;
+
     }
 
-    document.getElementById("email").innerText = user.email || "";
+    document.getElementById("email").innerText =
+        user.email || "";
 
     try {
-        const docRef = doc(db, "students", user.uid);
-        const docSnap = await getDoc(docRef);
+
+        const docRef =
+            doc(db, "students", user.uid);
+
+        const docSnap =
+            await getDoc(docRef);
 
         if (docSnap.exists()) {
 
             const student = docSnap.data();
 
-            document.getElementById("studentName").innerText = student.name || "Student";
-            document.getElementById("name").innerText = student.name || "";
-            document.getElementById("studentId").innerText = student.studentId || "";
-            document.getElementById("phone").innerText = student.phone || "";
-            document.getElementById("course").innerText = student.course || "";
-            document.getElementById("year").innerText = student.year || "";
-            loadTimetable(student.year);
+            document.getElementById("studentName").innerText =
+                student.name || "Student";
+
+            document.getElementById("name").innerText =
+                student.name || "";
+
+            document.getElementById("studentId").innerText =
+                student.studentId || "";
+
+            document.getElementById("phone").innerText =
+                student.phone || "";
+
+            document.getElementById("course").innerText =
+                student.course || "";
+
+            document.getElementById("year").innerText =
+                student.year || "";
+
+            await loadTimetable(student.year);
 
         } else {
-            document.getElementById("studentName").innerText = "Student";
-            document.getElementById("name").innerText = "Profile not found";
+
+            document.getElementById("studentName").innerText =
+                "Student";
+
+            document.getElementById("name").innerText =
+                "Profile not found";
+
+            document.getElementById("timetableList").innerText =
+                "Student profile not found.";
+
         }
 
     } catch (error) {
-        document.getElementById("name").innerText = "Unable to load profile";
-        console.error(error);
+
+        document.getElementById("name").innerText =
+            "Unable to load profile";
+
+        document.getElementById("timetableList").innerText =
+            "Unable to load student information.";
+
+        console.error("Profile Error:", error);
+
     }
 
 });
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
+
+// LOGOUT
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
 
     try {
+
         await signOut(auth);
+
         window.location.href = "login.html";
+
     } catch (error) {
+
         alert(error.message);
+
     }
 
 });
-async function loadTimetable(year) {
-    const timetableList = document.getElementById("timetableList");
 
-    timetableList.innerHTML = "Loading timetable...";
-
-    try {
-        const snapshot = await getDocs(collection(db, "timetables"));
-
-        const matchingTimetables = [];
-
-        snapshot.forEach((docSnap) => {
-            const data = docSnap.data();
-
-            if (
-    data.year === "1st Year" &&
-    year === "B Pharmacy 1 Year"
-) {
-    matchingTimetables.push(data);
-            }
-
-        if (matchingTimetables.length === 0) {
-            timetableList.innerHTML = "No timetable available.";
-            return;
-        }
-
-        timetableList.innerHTML = matchingTimetables.map(item => `
-            <div style="border:1px solid #ccc;padding:12px;margin:10px 0;border-radius:8px;">
-                <h3>${item.day || ""}</h3>
-                <p>Subject: ${item.subject || ""}</p>
-                <p>Faculty: ${item.faculty || ""}</p>
-                <p>Timing: ${item.timing || ""}</p>
-            </div>
-        `).join("");
-
-    } catch (error) {
-        timetableList.innerHTML = "Unable to load timetable.";
-        console.error(error);
-    }
-}
-</script>
-<div class="timetable-section">
-    <h2>My Timetable</h2>
-    <div id="timetableList">
-        Loading timetable...
-    </div>
-</div>
-
-</body>
+</script></body>
 </html>
