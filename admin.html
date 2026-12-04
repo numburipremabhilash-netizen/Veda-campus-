@@ -175,6 +175,7 @@ if (adminData.active !== true) {
     await signOut(auth);
     throw new Error("Admin active value: " + String(adminData.active));
 }
+        const adminData = adminSnap.data();
 
         window.location.href = "admin-dashboard.html";
 
