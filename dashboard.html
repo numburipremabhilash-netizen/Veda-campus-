@@ -1,7 +1,14 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VEDA CAMPUS - Student Dashboard</title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VEDA college of pharmacy - Student Dashboard</title>
+
+<style>
+
 * {
     margin: 0;
     padding: 0;
@@ -43,7 +50,8 @@ header p {
     margin-bottom: 10px;
 }
 
-.profile, .timetable-section {
+.profile,
+.timetable-section {
     background: white;
     padding: 25px;
     border-radius: 12px;
@@ -51,7 +59,8 @@ header p {
     box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
-.profile h2, .timetable-section h2 {
+.profile h2,
+.timetable-section h2 {
     color: #173b65;
     margin-bottom: 18px;
 }
@@ -85,316 +94,70 @@ header p {
     line-height: 1.5;
 }
 
-.timetable-card {
-    border: 1px solid #ddd;
-    padding: 15px;
-    margin: 12px 0;
-    border-radius: 9px;
-    background: #f8fbff;
+/* TIMETABLE */
+
+.timetable-section h2 {
+    text-align: center;
 }
 
-.timetable-card h3 {
+.timetable-title {
+    text-align: center;
+    margin-bottom: 20px;
     color: #173b65;
-    margin-bottom: 10px;
 }
 
-.timetable-card p {
-    margin: 7px 0;
-    color: #444;
+.timetable-title p {
+    margin-top: 7px;
+    color: #666;
 }
 
-.logout {
-    display: block;
-    width: 180px;
-    margin: 30px auto;
-    padding: 14px;
-    background: #d62828;
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 13px 9px;
+    font-size: 13px;
+}
+
+th {
+    background: #173b65;
     color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
+}
+
+.day {
+    background: #e5eef9;
+    color: #173b65;
     font-weight: bold;
 }
 
-footer {
-    background: #142d4e;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
-</style></head><body><header>
-    <h1>VEDA CAMPUS</h1>
-    <p>Student Dashboard</p>
-</header><div class="container"><div class="welcome">
-    <h2>Welcome, <span id="studentName">Student</span>!</h2>
-    <p>Welcome to your digital campus portal.</p>
-</div>
-
-<div class="profile">
-    <h2>Student Profile</h2>
-
-    <p><b>Name:</b> <span id="name">Loading...</span></p>
-    <p><b>Student ID:</b> <span id="studentId">Loading...</span></p>
-    <p><b>Email:</b> <span id="email">Loading...</span></p>
-    <p><b>Phone:</b> <span id="phone">Loading...</span></p>
-    <p><b>Course:</b> <span id="course">Loading...</span></p>
-    <p><b>Year:</b> <span id="year">Loading...</span></p>
-</div>
-
-<div class="cards">
-
-    <div class="card">
-        <h3>Attendance</h3>
-        <p>Check your attendance details.</p>
-    </div>
-
-    <div class="card">
-        <h3>Study Materials</h3>
-        <p>Access your academic notes.</p>
-    </div>
-
-    <div class="card">
-        <h3>Examination Results</h3>
-        <p>Check your examination results.</p>
-    </div>
-
-    <div class="card">
-        <h3>Student Information</h3>
-        <p>View your academic information.</p>
-    </div>
-
-</div>
-
-<div class="timetable-section">
-    <h2>My Timetable</h2>
-    <div id="timetableList">Loading timetable...</div>
-</div>
-
-<button class="logout" id="logoutBtn">LOGOUT</button>
-
-</div><footer>
-    <p>VEDA CAMPUS - Veda College of Pharmacy</p>
-    <p>© 2026 All Rights Reserved</p>
-</footer><script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-
-import {
-    getAuth,
-    onAuthStateChanged,
-    signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
-    getFirestore,
-    doc,
-    getDoc,
-    collection,
-    getDocs
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-const firebaseConfig = {
-    apiKey: "AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
-    authDomain: "veda-campus-febaf.firebaseapp.com",
-    projectId: "veda-campus-febaf",
-    storageBucket: "veda-campus-febaf.firebasestorage.app",
-    messagingSenderId: "936660734120",
-    appId: "1:936660734120:web:3275da2767f8066c4c329d",
-    measurementId: "G-YC5ZXCX6S7"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-
-// YEAR MATCHING
-
-function normalizeYear(value) {
-    const text = String(value || "").toLowerCase();
-
-    if (text.includes("1") || text.includes("first")) {
-        return "1st Year";
-    }
-
-    if (text.includes("2") || text.includes("second")) {
-        return "2nd Year";
-    }
-
-    if (text.includes("3") || text.includes("third")) {
-        return "3rd Year";
-    }
-
-    if (text.includes("4") || text.includes("fourth")) {
-        return "4th Year";
-    }
-
-    return text.trim();
+.break {
+    background: #fff3cd;
+    color: #856404;
+    font-weight: bold;
 }
 
-
-// LOAD TIMETABLE
-
-async function loadTimetable(year) {
-
-    const timetableList =
-        document.getElementById("timetableList");
-
-    timetableList.innerHTML = "Loading timetable...";
-
-    try {
-
-        const snapshot =
-            await getDocs(collection(db, "timetables"));
-
-        const matchingTimetables = [];
-
-        snapshot.forEach((docSnap) => {
-
-            const data = docSnap.data();
-
-            if (
-                normalizeYear(data.year) ===
-                normalizeYear(year)
-            ) {
-                matchingTimetables.push(data);
-            }
-
-        });
-
-        if (matchingTimetables.length === 0) {
-
-            timetableList.innerHTML =
-                "No timetable available for your year.";
-
-            return;
-        }
-
-        matchingTimetables.sort((a, b) =>
-            String(a.day || "").localeCompare(String(b.day || ""))
-        );
-
-        timetableList.innerHTML =
-            matchingTimetables.map(item => `
-
-                <div class="timetable-card">
-
-                    <h3>${item.day || ""}</h3>
-
-                    <p><b>Subject:</b> ${item.subject || ""}</p>
-
-                    <p><b>Faculty:</b> ${item.faculty || ""}</p>
-
-                    <p><b>Timing:</b> ${item.timing || ""}</p>
-
-                </div>
-
-            `).join("");
-
-    } catch (error) {
-
-        timetableList.innerHTML =
-            "Unable to load timetable.";
-
-        console.error("Timetable Error:", error);
-
-    }
-
+.lunch {
+    background: #fce4d6;
+    color: #9c3d10;
+    font-weight: bold;
 }
 
+.lab {
+    background: #e0f2fe;
+    color: #075985;
+    font-weight: bold;
+}
 
-// STUDENT LOGIN AND PROFILE
-
-onAuthStateChanged(auth, async (user) => {
-
-    if (!user) {
-
-        window.location.href = "login.html";
-        return;
-
-    }
-
-    document.getElementById("email").innerText =
-        user.email || "";
-
-    try {
-
-        const docRef =
-            doc(db, "students", user.uid);
-
-        const docSnap =
-            await getDoc(docRef);
-
-        if (docSnap.exists()) {
-
-            const student = docSnap.data();
-
-            document.getElementById("studentName").innerText =
-                student.name || "Student";
-
-            document.getElementById("name").innerText =
-                student.name || "";
-
-            document.getElementById("studentId").innerText =
-                student.studentId || "";
-
-            document.getElementById("phone").innerText =
-                student.phone || "";
-
-            document.getElementById("course").innerText =
-                student.course || "";
-
-            document.getElementById("year").innerText =
-                student.year || "";
-
-            await loadTimetable(student.year);
-
-        } else {
-
-            document.getElementById("studentName").innerText =
-                "Student";
-
-            document.getElementById("name").innerText =
-                "Profile not found";
-
-            document.getElementById("timetableList").innerText =
-                "Student profile not found.";
-
-        }
-
-    } catch (error) {
-
-        document.getElementById("name").innerText =
-            "Unable to load profile";
-
-        document.getElementById("timetableList").innerText =
-            "Unable to load student information.";
-
-        console.error("Profile Error:", error);
-
-    }
-
-});
-
-
-// LOGOUT
-
-document.getElementById("logoutBtn")
-.addEventListener("click", async () => {
-
-    try {
-
-        await signOut(auth);
-
-        window.location.href = "login.html";
-
-    } catch (error) {
-
-        alert(error.message);
-
-    }
-
-});
-
-</script></body>
-</html>
+.sports {
+    background: #dcfce7;
+    color
