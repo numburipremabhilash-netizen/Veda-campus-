@@ -252,12 +252,9 @@ async function loadTimetable(year) {
             if (
     data.year === "1st Year" &&
     year === "B Pharmacy 1 Year"
-     {
+) {
     matchingTimetables.push(data);
-            {
-                matchingTimetables.push(data);
             }
-        });
 
         if (matchingTimetables.length === 0) {
             timetableList.innerHTML = "No timetable available.";
