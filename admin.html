@@ -1,9 +1,7 @@
-
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VEDA COLLEGE OF PHARMACY - Admin Login</title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VEDA COLLEGE OF PHARMACY - Admin Login</title><style>
 * {
     margin: 0;
     padding: 0;
@@ -88,110 +86,196 @@ button:disabled {
     color: #888;
     font-size: 11px;
 }
-</style></head><body><div class="login-box"><div class="logo">🎓</div><h2>VEDA COLLEGE OF PHARMACY</h2>
-<p class="subtitle">ADMINISTRATOR PORTAL</p><form id="adminForm"><input
-type="email"
-id="email"
-placeholder="Admin Email"
-autocomplete="username"
-required>
+</style></head><body><div class="login-box"><div class="logo">🎓</div>
 
-<input
-type="password"
-id="password"
-placeholder="Password"
-autocomplete="current-password"
-required>
+<h2>VEDA COLLEGE OF PHARMACY</h2>
 
-<button type="submit" id="loginBtn">ADMIN LOGIN</button>
+<p class="subtitle">ADMINISTRATOR PORTAL</p>
 
-<p id="message" role="status"></p></form><div class="footer">
-VEDA CAMPUS | Secure Admin Access
-</div></div><script type="module">
+<form id="adminForm">
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Admin Email"
+        autocomplete="username"
+        required
+    >
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+    >
+
+    <button type="submit" id="loginBtn">
+        ADMIN LOGIN
+    </button>
+
+    <p id="message" role="status"></p>
+
+</form>
+
+<div class="footer">
+    VEDA CAMPUS | Secure Admin Access
+</div>
+
+</div><script type="module">
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 
 import {
-getAuth,
-signInWithEmailAndPassword,
-signOut
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut
 }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
 import {
-getFirestore,
-doc,
-getDoc
+    getFirestore,
+    doc,
+    getDoc
 }
 from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-// USE YOUR EXISTING FIREBASE CONFIGURATION
+
 const firebaseConfig = {
+
     apiKey: "AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+
     authDomain: "veda-campus-febaf.firebaseapp.com",
+
     projectId: "veda-campus-febaf",
+
     storageBucket: "veda-campus-febaf.firebasestorage.app",
+
     messagingSenderId: "936660734120",
+
     appId: "1:936660734120:web:3275da2767f8066c4c329d"
+
 };
 
+
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
+
 const db = getFirestore(app);
 
+
 const form = document.getElementById("adminForm");
+
 const message = document.getElementById("message");
+
 const button = document.getElementById("loginBtn");
+
 
 form.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
     message.textContent = "";
+
     button.disabled = true;
+
     button.textContent = "PLEASE WAIT...";
 
+
     const email = document.getElementById("email").value.trim();
+
     const password = document.getElementById("password").value;
+
 
     try {
 
+        // STEP 1: Firebase Authentication
+
         const result = await signInWithEmailAndPassword(
-            auth, email, password
+            auth,
+            email,
+            password
         );
 
-        const adminRef = doc(db, "admins", result.user.uid);
+
+        // STEP 2: Get Admin UID
+
+        const adminUID = result.user.uid;
+
+        console.log("ADMIN UID:", adminUID);
+
+
+        // STEP 3: Check Firestore Admin Document
+
+        const adminRef = doc(db, "admins", adminUID);
+
         const adminSnap = await getDoc(adminRef);
 
-        if (!adminSnap.exists()) {
-    await signOut(auth);
-    throw new Error("Admin document not found. UID: " + result.user.uid);
-}
 
-const adminData = adminSnap.data();
-        
-        console.log("ADMIN DATA:", adminData);
-console.log("ACTIVE VALUE:", adminData.active);
-alert(JSON.stringify(adminData));
-if (adminData.active !== true) {
-    await signOut(auth);
-    throw new Error("Admin active value: " + String(adminData.active));
-}
+        if (!adminSnap.exists()) {
+
+            await signOut(auth);
+
+            throw new Error(
+                "Admin document not found. UID: " + adminUID
+            );
+
+        }
+
+
+        // STEP 4: Read Admin Data
+
         const adminData = adminSnap.data();
+
+        console.log("ADMIN DATA:", adminData);
+
+        console.log("ACTIVE VALUE:", adminData.active);
+
+        alert(JSON.stringify(adminData));
+
+
+        // STEP 5: Check Admin Status
+
+        if (adminData.active !== true) {
+
+            await signOut(auth);
+
+            throw new Error(
+                "Admin is not active. Active value: " +
+                String(adminData.active)
+            );
+
+        }
+
+
+        // STEP 6: Admin Login Successful
+
+        message.style.color = "green";
+
+        message.textContent = "Login successful!";
+
 
         window.location.href = "admin-dashboard.html";
 
+
     } catch (error) {
+
+        console.error("ADMIN LOGIN ERROR:", error);
+
+        message.style.color = "red";
 
         message.textContent =
             error.code === "auth/invalid-credential"
             ? "Invalid email or password."
             : error.message;
 
+
     } finally {
 
         button.disabled = false;
+
         button.textContent = "ADMIN LOGIN";
 
     }
@@ -199,4 +283,4 @@ if (adminData.active !== true) {
 });
 
 </script></body>
-</html>
+</html>in 
