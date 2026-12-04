@@ -230,8 +230,10 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     try {
         await signOut(auth);
         window.location.href = "login.html";
-    } catch (error) {
+        } catch (error) {
         alert(error.message);
+    }
+});
     });
 </script>
 
