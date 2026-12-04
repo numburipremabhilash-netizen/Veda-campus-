@@ -249,7 +249,12 @@ async function loadTimetable(year) {
         snapshot.forEach((docSnap) => {
             const data = docSnap.data();
 
-            if (data.year === year) {
+            if (
+    data.year === "1st Year" &&
+    year === "B Pharmacy 1 Year"
+     {
+    matchingTimetables.push(data);
+            {
                 matchingTimetables.push(data);
             }
         });
