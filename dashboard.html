@@ -235,7 +235,43 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     }
 
 });
-</script>
+</script>async function loadTimetable(year) {
+    const timetableList = document.getElementById("timetableList");
+
+    timetableList.innerHTML = "Loading timetable...";
+
+    try {
+        const snapshot = await getDocs(collection(db, "timetables"));
+
+        const matchingTimetables = [];
+
+        snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+
+            if (data.year === year) {
+                matchingTimetables.push(data);
+            }
+        });
+
+        if (matchingTimetables.length === 0) {
+            timetableList.innerHTML = "No timetable available.";
+            return;
+        }
+
+        timetableList.innerHTML = matchingTimetables.map(item => `
+            <div style="border:1px solid #ccc;padding:12px;margin:10px 0;border-radius:8px;">
+                <h3>${item.day || ""}</h3>
+                <p>Subject: ${item.subject || ""}</p>
+                <p>Faculty: ${item.faculty || ""}</p>
+                <p>Timing: ${item.timing || ""}</p>
+            </div>
+        `).join("");
+
+    } catch (error) {
+        timetableList.innerHTML = "Unable to load timetable.";
+        console.error(error);
+    }
+}
 
 <div class="timetable-section">
     <h2>My Timetable</h2>
