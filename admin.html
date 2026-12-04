@@ -237,7 +237,9 @@ form.addEventListener("submit", async (e) => {
 
 
         // STEP 5: Check Admin Status
-
+console.log("CHECK:", adminData.active);
+console.log("TYPE:", typeof adminData.active);
+    
         if (adminData.active !== true) {
 
             await signOut(auth);
