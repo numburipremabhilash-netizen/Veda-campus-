@@ -170,6 +170,8 @@ form.addEventListener("submit", async (e) => {
 }
 
 const adminData = adminSnap.data();
+        console.log("ADMIN DATA:", adminData);
+console.log("ACTIVE VALUE:", adminData.active);
 
 if (adminData.active !== true) {
     await signOut(auth);
