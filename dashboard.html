@@ -197,7 +197,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     document.getElementById("email").innerText = user.email || "";
-loadTimetable(student.year);
+
     try {
         const docRef = doc(db, "students", user.uid);
         const docSnap = await getDoc(docRef);
@@ -212,6 +212,7 @@ loadTimetable(student.year);
             document.getElementById("phone").innerText = student.phone || "";
             document.getElementById("course").innerText = student.course || "";
             document.getElementById("year").innerText = student.year || "";
+            loadTimetable(student.year);
 
         } else {
             document.getElementById("studentName").innerText = "Student";
