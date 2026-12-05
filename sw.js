@@ -1,4 +1,4 @@
-const CACHE_NAME = "veda-campus-v2";
+const CACHE_NAME = "veda-campus-v3";
 
 const FILES = [
   "./",
@@ -6,11 +6,12 @@ const FILES = [
   "./login.html",
   "./register.html",
   "./manifest.json",
+  "./veda-campus-bg.jpg",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
 
-// Install
+// INSTALL
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async cache => {
@@ -27,7 +28,7 @@ self.addEventListener("install", event => {
   self.skipWaiting();
 });
 
-// Activate
+// ACTIVATE
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -42,25 +43,59 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
-// Fetch
+// FETCH
 self.addEventListener("fetch", event => {
+
   if (event.request.method !== "GET") return;
 
+  // Always try network first for page navigation
+  if (event.request.mode === "navigate") {
+
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+
+          if (response.ok) {
+            const copy = response.clone();
+
+            caches.open(CACHE_NAME).then(cache => {
+              cache.put(event.request, copy);
+            });
+          }
+
+          return response;
+        })
+        .catch(() =>
+          caches.match(event.request).then(response =>
+            response || caches.match("./index.html")
+          )
+        )
+    );
+
+    return;
+  }
+
+  // Other files
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+
+        if (
+          response.ok &&
+          new URL(event.request.url).origin === self.location.origin
+        ) {
           const copy = response.clone();
+
           caches.open(CACHE_NAME).then(cache => {
             cache.put(event.request, copy);
           });
         }
+
         return response;
       })
       .catch(() =>
-        caches.match(event.request).then(response =>
-          response || caches.match("./index.html")
-        )
+        caches.match(event.request)
       )
   );
+
 });
