@@ -1,69 +1,158 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VEDA CAMPUS - Registration</title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDA CAMPUS - Registration</title><style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 body {
     min-height: 100vh;
-    background: linear-gradient(135deg,#141e30,#243b55);
+    color: white;
+    background: #080d2b;
+}
+
+.page {
+    min-height: 100vh;
+    position: relative;
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    isolation: isolate;
+}
+
+.page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: url("veda-campus-bg.jpg") center/cover no-repeat;
+}
+
+.page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(5,10,35,0.48);
+}
+
+.header {
+    text-align: center;
+    padding: 10px;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    margin: 5px auto 12px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #e3b54d;
+    color: #101a4a;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    box-shadow: 0 0 18px #a35aff;
 }
 
-.register-box {
-    width: 100%;
-    max-width: 430px;
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+.logo strong {
+    font-size: 13px;
 }
 
-h1 {
-    text-align: center;
-    color: #173b65;
-    margin-bottom: 8px;
+.logo small {
+    font-size: 6px;
+}
+
+.header h1 {
+    font-family: Georgia,serif;
+    font-size: 27px;
+    text-shadow: 0 3px 10px black;
+}
+
+.header h1 span {
+    color: #ffd15b;
 }
 
 .subtitle {
+    font-size: 12px;
+    margin-top: 7px;
+    font-style: italic;
+}
+
+.register-box {
+    width: 88%;
+    max-width: 400px;
+    margin: 15px auto;
+    padding: 22px 19px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(210,175,255,0.8);
+    box-shadow: 0 0 22px rgba(151,70,255,0.4);
+}
+
+.register-box h2 {
     text-align: center;
-    color: #777;
-    margin-bottom: 25px;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.description {
+    text-align: center;
+    font-size: 11px;
+    color: #e5d9ff;
+    margin-bottom: 20px;
 }
 
 label {
     display: block;
+    font-size: 12px;
     font-weight: bold;
-    margin-bottom: 7px;
-    color: #333;
+    margin-bottom: 6px;
 }
 
 input, select {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 17px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 15px;
+    height: 43px;
+    padding: 0 12px;
+    margin-bottom: 13px;
+    border: 1.5px solid #c09aff;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.13);
+    color: white;
+    outline: none;
+    font-size: 13px;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.85);
+}
+
+select option {
+    color: #111;
+    background: white;
 }
 
 button {
     width: 100%;
-    padding: 14px;
-    background: #173b65;
-    color: white;
+    height: 45px;
+    margin-top: 7px;
     border: none;
-    border-radius: 7px;
-    font-size: 17px;
+    border-radius: 30px;
+    background: linear-gradient(100deg,#6500ec,#a12cff);
+    color: white;
+    font-size: 15px;
     font-weight: bold;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 18px #8c35ff;
     cursor: pointer;
 }
 
@@ -71,65 +160,130 @@ button:disabled {
     opacity: 0.6;
 }
 
+#message {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 14px;
+    overflow-wrap: anywhere;
+}
+
 .links {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 17px;
+    font-size: 12px;
     line-height: 2;
 }
 
 a {
-    color: #173b65;
+    color: #f0d9ff;
     text-decoration: none;
     font-weight: bold;
 }
 
-#message {
+.footer {
     text-align: center;
-    margin-top: 15px;
-    overflow-wrap: anywhere;
+    font-size: 10px;
+    margin-top: 5px;
+    padding: 12px;
+    width: 100%;
+    border-top: 1px solid #a36aff;
+    background: rgba(9,8,35,0.45);
 }
-</style></head><body><div class="register-box"><h1>VEDA CAMPUS</h1>
-<p class="subtitle">Student Registration Portal</p><form id="registerForm"><label>Full Name</label>
-<input type="text" id="name" placeholder="Enter your full name" required>
 
-<label>Student ID</label>
-<input type="text" id="studentId" placeholder="Enter your student ID" required>
+@media(max-width:380px) {
+    .register-box {
+        padding: 18px 14px;
+    }
+}
+</style></head><body><div class="page"><div class="header">
+    <div class="logo">
+        <strong>⚕ VEDA</strong>
+        <small>COLLEGE OF PHARMACY</small>
+    </div>
 
-<label>Email Address</label>
-<input type="email" id="email" placeholder="Enter your email" required>
+    <h1>VEDA <span>COLLEGE</span><br>
+    <span>OF PHARMACY</span></h1>
 
-<label>Phone Number</label>
-<input type="tel" id="phone" placeholder="Enter your phone number" required>
+    <p class="subtitle">Your College. Your Learning. Your Future.</p>
+</div>
 
-<label>Course</label>
-<select id="course" required>
+<div class="register-box">
 
-<option value="">Select Course</option>
-<option value="B.Pharmacy">B.Pharmacy</option>
-<option value="M.Pharmacy">M.Pharmacy</option>
-<option value="Pharm.D">Pharm.D</option>
-</select><label>Year</label>
-<select id="year" required>
+    <h2>CREATE ACCOUNT</h2>
+    <p class="description">Student Registration Portal</p>
 
-<option value="">Select Year</option>
-<option value="1st Year">1st Year</option>
-<option value="2nd Year">2nd Year</option>
-<option value="3rd Year">3rd Year</option>
-<option value="4th Year">4th Year</option>
-</select><label>Password</label>
-<input type="password" id="password" placeholder="Create password (minimum 6 characters)" minlength="6" required>
+    <form id="registerForm">
 
-<label>Confirm Password</label>
-<input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+        <label>Full Name</label>
+        <input type="text" id="name"
+            placeholder="Enter your full name" required>
 
-<button type="submit" id="registerBtn">REGISTER</button>
+        <label>Student ID</label>
+        <input type="text" id="studentId"
+            placeholder="Enter your student ID" required>
 
-</form><p id="message"></p><div class="links">
-<p>Already have an account?</p>
-<a href="login.html">Login Here</a>
-<br>
-  <a href="login.html">Back to Home</a>
-</div></div><script type="module">
+        <label>Email Address</label>
+        <input type="email" id="email"
+            placeholder="Enter your email address" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone"
+            placeholder="Enter your phone number" required>
+
+        <label>Course</label>
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option value="B.Pharmacy">B.Pharmacy</option>
+            <option value="M.Pharmacy">M.Pharmacy</option>
+            <option value="Pharm.D">Pharm.D</option>
+        </select>
+
+        <label>Year</label>
+        <select id="year" required>
+            <option value="">Select Year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+        </select>
+
+        <label>Create Username</label>
+        <input type="text" id="username"
+            placeholder="Choose a username"
+            minlength="3" required>
+
+        <label>Create Password</label>
+        <input type="password" id="password"
+            placeholder="Minimum 6 characters"
+            minlength="6" required>
+
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword"
+            placeholder="Confirm your password" required>
+
+        <button type="submit" id="registerBtn">
+            CREATE ACCOUNT
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <div class="links">
+        <p>Already have an account?</p>
+        <a href="login.html">Login Here</a>
+        <br>
+        <a href="login.html">Back to Home</a>
+    </div>
+
+</div>
+
+<div class="footer">
+    VEDA COLLEGE OF PHARMACY<br>
+    Building Better Pharmacists
+</div>
+
+</div><script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
@@ -173,17 +327,18 @@ form.addEventListener("submit", async (e) => {
     const phone = document.getElementById("phone").value.trim();
     const course = document.getElementById("course").value;
     const year = document.getElementById("year").value;
+    const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
     if (password !== confirmPassword) {
-        message.style.color = "red";
+        message.style.color = "#ffaaaa";
         message.innerText = "Passwords do not match!";
         return;
     }
 
     button.disabled = true;
-    button.innerText = "REGISTERING...";
+    button.innerText = "CREATING ACCOUNT...";
     message.innerText = "";
 
     let user = null;
@@ -199,16 +354,17 @@ form.addEventListener("submit", async (e) => {
         user = result.user;
 
         await setDoc(doc(db, "students", user.uid), {
-            name: name,
-            studentId: studentId,
-            email: email,
-            phone: phone,
-            course: course,
-            year: year,
+            name,
+            studentId,
+            email,
+            phone,
+            course,
+            year,
+            username,
             createdAt: serverTimestamp()
         });
 
-        message.style.color = "green";
+        message.style.color = "#aaffc5";
         message.innerText = "Registration Successful! Please Login.";
 
         form.reset();
@@ -219,17 +375,16 @@ form.addEventListener("submit", async (e) => {
 
     } catch (error) {
 
-        message.style.color = "red";
+        message.style.color = "#ffaaaa";
         message.innerText = error.message;
 
-        // If profile saving failed, do not leave a misleading success state.
         if (user) {
-            message.innerText += " Your account was created, but student details could not be saved. Contact the administrator.";
+            message.innerText += " Account created, but profile saving failed. Contact administrator.";
         }
 
     } finally {
         button.disabled = false;
-        button.innerText = "REGISTER";
+        button.innerText = "CREATE ACCOUNT";
     }
 
 });
