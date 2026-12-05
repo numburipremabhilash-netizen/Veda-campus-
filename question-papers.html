@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Previous Exam Papers | VEDA CAMPUS</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body {
+    min-height:100vh;
+    background:linear-gradient(135deg,#080d27,#17113b,#25104a);
+    color:white;
+    padding:18px;
+}
+
+.container {
+    max-width:650px;
+    margin:auto;
+}
+
+header {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:24px;
+}
+
+.back-btn {
+    width:42px;
+    height:42px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:14px;
+    background:rgba(255,255,255,.1);
+    color:white;
+    font-size:23px;
+    cursor:pointer;
+}
+
+header h2 {font-size:21px;}
+header p {font-size:12px;color:#b9b5d9;margin-top:3px;}
+
+.hero {
+    background:linear-gradient(135deg,#6539d8,#332078);
+    padding:25px;
+    border-radius:22px;
+    margin-bottom:22px;
+}
+
+.hero h2 {font-size:23px;margin-bottom:8px;}
+.hero p {font-size:13px;color:#e2dcff;line-height:1.6;}
+
+.search {
+    margin-bottom:18px;
+}
+
+.search input {
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.15);
+    outline:none;
+    background:rgba(255,255,255,.09);
+    color:white;
+    font-size:14px;
+}
+
+.search input::placeholder {color:#aaa5c7;}
+
+.section-title {
+    font-size:18px;
+    margin:24px 0 14px;
+}
+
+.filters {
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    padding-bottom:10px;
+}
+
+.filters button {
+    flex-shrink:0;
+    padding:10px 15px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.08);
+    color:white;
+    cursor:pointer;
+}
+
+.filters button.active {
+    background:#7548e8;
+    border-color:#9878ff;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.exam-card {
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:17px;
+    padding:17px 14px;
+    cursor:pointer;
+}
+
+.exam-card .icon {
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.exam-card h3 {
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.exam-card p {
+    font-size:11px;
+    color:#bdb8d9;
+}
+
+.list {
+    display:grid;
+    gap:12px;
+}
+
+.paper-item {
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    padding:16px;
+    border-radius:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.paper-item h3 {
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.paper-item p {
+    font-size:11px;
+    color:#bdb8d9;
+    line-height:1.5;
+}
+
+.paper-item button,
+.primary-btn {
+    background:#7548e8;
+    border:none;
+    color:white;
+    padding:10px 13px;
+    border-radius:10px;
+    font-size:12px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+.page {display:none;}
+
+.detail-header {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:20px 0;
+}
+
+.detail-header h2 {font-size:19px;}
+
+.reader {
+    width:100%;
+    height:68vh;
+    border:0;
+    border-radius:14px;
+    background:white;
+}
+
+.empty {
+    text-align:center;
+    color:#c3bddf;
+    padding:25px 10px;
+    line-height:1.6;
+}
+
+footer {
+    text-align:center;
+    color:#8983ad;
+    font-size:11px;
+    margin:35px 0 15px;
+}
+
+.hidden {display:none!important;}
+
+@media(max-width:360px) {
+    body {padding:12px;}
+    .grid {gap:9px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <div>
+        <h2>Previous Exam Papers</h2>
+        <p>VEDA COLLEGE OF PHARMACY</p>
+    </div>
+</header>
+
+<div id="homePage">
+
+<section class="hero">
+    <h2>Exam Paper Hub</h2>
+    <p>
+        Prepare smarter with previous examination
+        question papers. Select your subject, year
+        and examination type.
+    </p>
+</section>
+
+<div class="search">
+    <input id="searchInput"
+    placeholder="Search subject, year or exam..."
+    oninput="renderPapers()">
+</div>
+
+<h3 class="section-title">Examination Categories</h3>
+
+<div class="grid">
+
+    <div class="exam-card"
+         onclick="selectExam('Internal Assessment 1')">
+        <div class="icon">📝</div>
+        <h3>Internal Assessment 1</h3>
+        <p>First internal papers</p>
+    </div>
+
+    <div class="exam-card"
+         onclick="selectExam('Internal Assessment 2')">
+        <div class="icon">📋</div>
+        <h3>Internal Assessment 2</h3>
+        <p>Second internal papers</p>
+    </div>
+
+    <div class="exam-card"
+         onclick="selectExam('Semester End Examination')">
+        <div class="icon">🎓</div>
+        <h3>Semester End Exam</h3>
+        <p>University examination papers</p>
+    </div>
+
+    <div class="exam-card"
+         onclick="selectExam('Supplementary Examination')">
+        <div class="icon">📚</div>
+        <h3>Supplementary Exam</h3>
+        <p>Supplementary examination papers</p>
+    </div>
+
+</div>
+
+<h3 class="section-title">Filter by Year</h3>
+
+<div class="filters" id="yearFilters">
+    <button class="active" onclick="selectYear('All',this)">All</button>
+    <button onclick="selectYear('2026',this)">2026</button>
+    <button onclick="selectYear('2025',this)">2025</button>
+    <button onclick="selectYear('2024',this)">2024</button>
+    <button onclick="selectYear('2023',this)">2023</button>
+</div>
+
+<h3 class="section-title">Filter by Subject</h3>
+
+<div class="filters" id="subjectFilters">
+    <button class="active" onclick="selectSubject('All',this)">All</button>
+    <button onclick="selectSubject('HAP',this)">HAP</button>
+    <button onclick="selectSubject('CEU',this)">CEU</button>
+    <button onclick="selectSubject('PIOC&AC',this)">PIOC&AC</button>
+    <button onclick="selectSubject('P.COG',this)">P.COG</button>
+    <button onclick="selectSubject('PHY.P',this)">PHY.P</button>
+    <button onclick="selectSubject('PSYCH',this)">Psychology</button>
+</div>
+
+<h3 class="section-title">Available Question Papers</h3>
+
+<div class="list" id="paperList"></div>
+
+<h3 class="section-title">Recently Viewed</h3>
+
+<div class="list" id="recentList"></div>
+
+</div>
+
+<!-- Paper Details -->
+
+<div class="page" id="detailPage">
+
+    <div class="detail-header">
+        <button class="back-btn" onclick="backToHome()">‹</button>
+        <div>
+            <h2 id="detailTitle">Question Papers</h2>
+            <p style="color:#bdb8d9;font-size:12px;margin-top:4px;">
+                Examination Resources
+            </p>
+        </div>
+    </div>
+
+    <div class="list" id="detailList"></div>
+
+</div>
+
+<!-- PDF Reader -->
+
+<div class="page" id="readerPage">
+
+    <div class="detail-header">
+        <button class="back-btn" onclick="backToList()">‹</button>
+        <h2 id="readerTitle">Question Paper</h2>
+    </div>
+
+    <div id="readerContent"></div>
+
+</div>
+
+<footer>
+    VEDA CAMPUS • Exam Preparation Hub
+</footer>
+
+</div>
+
+<script>
+
+// Add actual authorized PDF links here.
+// Keep url empty until the question paper is uploaded.
+
+const papers = [
+    {
+        id:1,
+        subject:"HAP",
+        year:"2026",
+        exam:"Internal Assessment 1",
+        title:"HAP - Internal Assessment 1",
+        url:""
+    },
+    {
+        id:2,
+        subject:"CEU",
+        year:"2026",
+        exam:"Internal Assessment 1",
+        title:"CEU - Internal Assessment 1",
+        url:""
+    },
+    {
+        id:3,
+        subject:"PIOC&AC",
+        year:"2026",
+        exam:"Internal Assessment 1",
+        title:"PIOC&AC - Internal Assessment 1",
+        url:""
+    },
+    {
+        id:4,
+        subject:"P.COG",
+        year:"2026",
+        exam:"Internal Assessment 1",
+        title:"P.COG - Internal Assessment 1",
+        url:""
+    },
+    {
+        id:5,
+        subject:"PHY.P",
+        year:"2026",
+        exam:"Internal Assessment 1",
+        title:"PHY.P - Internal Assessment 1",
+        url:""
+    },
+    {
+        id:6,
+        subject:"PSYCH",
+        year:"2026",
+        exam:"Internal Assessment 1",
+        title:"Psychology - Internal Assessment 1",
+        url:""
+    }
+];
+
+let selectedYear = "All";
+let selectedSubject = "All";
+let selectedExam = "All";
+let currentPaper = null;
+
+let recent = JSON.parse(
+    localStorage.getItem("vedaRecentPapers") || "[]"
+);
+
+function selectYear(year,button) {
+    selectedYear = year;
+
+    document.querySelectorAll("#yearFilters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+    renderPapers();
+}
+
+function selectSubject(subject,button) {
+    selectedSubject = subject;
+
+    document.querySelectorAll("#subjectFilters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+    renderPapers();
+}
+
+function selectExam(exam) {
+    selectedExam = exam;
+    selectedYear = "All";
+    selectedSubject = "All";
+
+    document.getElementById("searchInput").value = "";
+
+    document.querySelectorAll("#yearFilters button")
+        .forEach((btn,index) => {
+            btn.classList.toggle("active",index === 0);
+        });
+
+    document.querySelectorAll("#subjectFilters button")
+        .forEach((btn,index) => {
+            btn.classList.toggle("active",index === 0);
+        });
+
+    renderPapers();
+    document.getElementById("paperList").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function renderPapers() {
+    const query = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const list = document.getElementById("paperList");
+    list.innerHTML = "";
+
+    const filtered = papers.filter(paper => {
+
+        const yearMatch =
+            selectedYear === "All" ||
+            paper.year === selectedYear;
+
+        const subjectMatch =
+            selectedSubject === "All" ||
+            paper.subject === selectedSubject;
+
+        const examMatch =
+            selectedExam === "All" ||
+            paper.exam === selectedExam;
+
+        const searchMatch =
+            (paper.title + " " + paper.year + " " +
+             paper.subject + " " + paper.exam)
+            .toLowerCase().includes(query);
+
+        return yearMatch && subjectMatch &&
+               examMatch && searchMatch;
+    });
+
+    if(filtered.length === 0) {
+        list.innerHTML =
+            '<div class="empty">No question papers found.</div>';
+        return;
+    }
+
+    filtered.forEach(paper => {
+
+        list.innerHTML += `
+        <div class="paper-item">
+            <div>
+                <h3>${paper.title}</h3>
+                <p>
+                    ${paper.subject} • ${paper.year}<br>
+                    ${paper.exam}
+                </p>
+            </div>
+
+            <button onclick="openPaper(${paper.id})">
+                View Paper
+            </button>
+        </div>`;
+    });
+}
+
+function openPaper(id) {
+    currentPaper = papers.find(paper => paper.id === id);
+
+    if(!currentPaper) return;
+
+    recent = recent.filter(item => item !== id);
+    recent.unshift(id);
+    recent = recent.slice(0,10);
+
+    localStorage.setItem(
+        "vedaRecentPapers",
+        JSON.stringify(recent)
+    );
+
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("detailPage").style.display = "none";
+    document.getElementById("readerPage").style.display = "block";
+
+    document.getElementById("readerTitle").innerText =
+        currentPaper.title;
+
+    const content = document.getElementById("readerContent");
+
+    if(currentPaper.url) {
+        content.innerHTML = `
+            <iframe class="reader"
+            src="${currentPaper.url}"></iframe>
+        `;
+    } else {
+        content.innerHTML = `
+            <div class="empty">
+                <h3>Question Paper Not Uploaded</h3>
+                <br>
+                <p>
+                    This question paper will be available
+                    once the college uploads the PDF.
+                </p>
+            </div>
+        `;
+    }
+
+    renderRecent();
+}
+
+function renderRecent() {
+    const list = document.getElementById("recentList");
+    list.innerHTML = "";
+
+    const recentPapers = recent
+        .map(id => papers.find(paper => paper.id === id))
+        .filter(Boolean);
+
+    if(recentPapers.length === 0) {
+        list.innerHTML =
+            '<div class="empty">No recently viewed papers.</div>';
+        return;
+    }
+
+    recentPapers.forEach(paper => {
+        list.innerHTML += `
+            <div class="paper-item">
+                <div>
+                    <h3>${paper.title}</h3>
+                    <p>${paper.year} • ${paper.exam}</p>
+                </div>
+                <button onclick="openPaper(${paper.id})">
+                    Open
+                </button>
+            </div>
+        `;
+    });
+}
+
+function backToHome() {
+    document.getElementById("detailPage").style.display = "none";
+    document.getElementById("homePage").style.display = "block";
+}
+
+function backToList() {
+    document.getElementById("readerPage").style.display = "none";
+    document.getElementById("detailPage").style.display = "block";
+}
+
+function goBack() {
+    if(document.getElementById("readerPage").style.display === "block") {
+        backToList();
+    }
+    else if(document.getElementById("detailPage").style.display === "block") {
+        backToHome();
+    }
+    else {
+        window.location.href = "student-dashboard.html";
+    }
+}
+
+renderPapers();
+renderRecent();
+
+</script>
+
+</body>
+</html>
