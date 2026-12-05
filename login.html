@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>VEDA College of Pharmacy</title>
 
 <style>
@@ -54,8 +53,6 @@ body {
     background: rgba(5, 10, 35, 0.30);
 }
 
-/* HEADER */
-
 .top {
     text-align: center;
     width: 100%;
@@ -68,8 +65,6 @@ body {
     letter-spacing: 2px;
     text-shadow: 0 2px 8px black;
 }
-
-/* LOGO */
 
 .logo {
     width: 88px;
@@ -99,8 +94,6 @@ body {
     font-size: 6px;
 }
 
-/* COLLEGE NAME */
-
 .college-name {
     font-family: Georgia, serif;
     font-size: clamp(23px, 6vw, 32px);
@@ -121,8 +114,6 @@ body {
     text-shadow: 0 2px 8px black;
 }
 
-/* GLASS LOGIN CARD */
-
 .login-card {
     width: 86%;
     max-width: 340px;
@@ -137,8 +128,6 @@ body {
         0 0 18px rgba(151,70,255,0.45),
         inset 0 0 20px rgba(255,255,255,0.08);
 }
-
-/* INPUT BOX */
 
 .input-box {
     height: 43px;
@@ -181,8 +170,6 @@ body {
     font-size: 16px;
 }
 
-/* OPTIONS */
-
 .options {
     display: flex;
     justify-content: space-between;
@@ -210,8 +197,6 @@ body {
     font-weight: bold;
 }
 
-/* LOGIN BUTTON */
-
 .login-btn {
     width: 100%;
     height: 44px;
@@ -234,8 +219,6 @@ body {
     opacity: 0.7;
     cursor: wait;
 }
-
-/* REGISTER */
 
 .register-text {
     text-align: center;
@@ -263,8 +246,6 @@ body {
     -webkit-backdrop-filter: blur(12px);
 }
 
-/* FOOTER */
-
 .footer {
     width: 100%;
     text-align: center;
@@ -287,8 +268,6 @@ body {
     letter-spacing: 1px;
     color: #e0d0ff;
 }
-
-/* SHORT MOBILE SCREENS */
 
 @media(max-height: 700px) {
     .logo {
@@ -336,10 +315,7 @@ body {
 <div class="page">
 
     <div class="top">
-
-        <div class="tagline">
-            Learn • Practice • Excel
-        </div>
+        <div class="tagline">Learn • Practice • Excel</div>
 
         <div class="logo">
             <div class="symbol">⚕</div>
@@ -355,7 +331,6 @@ body {
         <p class="subtitle">
             Your College. Your Learning. Your Future.
         </p>
-
     </div>
 
     <div class="login-card">
@@ -364,7 +339,6 @@ body {
 
             <div class="input-box">
                 <div class="input-icon">♟</div>
-
                 <input
                     type="email"
                     id="email"
@@ -375,7 +349,6 @@ body {
 
             <div class="input-box">
                 <div class="input-icon">🔒</div>
-
                 <input
                     type="password"
                     id="password"
@@ -388,7 +361,6 @@ body {
             </div>
 
             <div class="options">
-
                 <label class="remember">
                     <input type="checkbox" id="rememberMe">
                     Remember Me
@@ -397,7 +369,6 @@ body {
                 <a href="#" id="forgotPassword">
                     Forgot Password?
                 </a>
-
             </div>
 
             <button class="login-btn" type="submit">
@@ -405,7 +376,6 @@ body {
             </button>
 
         </form>
-
     </div>
 
     <div class="register-text">
@@ -426,7 +396,6 @@ body {
 <script>
 function togglePassword() {
     const password = document.getElementById("password");
-
     password.type =
         password.type === "password" ? "text" : "password";
 }
@@ -444,7 +413,8 @@ import {
     setPersistence,
     browserLocalPersistence,
     browserSessionPersistence,
-    sendPasswordResetEmail
+    sendPasswordResetEmail,
+    signOut
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
@@ -468,12 +438,11 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-
 const loginForm = document.getElementById("loginForm");
 const loginButton = document.querySelector(".login-btn");
 
 
-loginForm.addEventListener("submit", async function(e) {
+loginForm.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
@@ -493,30 +462,25 @@ loginForm.addEventListener("submit", async function(e) {
                 : browserSessionPersistence
         );
 
-        const userCredential = await signInWithEmailAndPassword(
+        const result = await signInWithEmailAndPassword(
             auth,
             email,
             password
         );
 
-        const user = userCredential.user;
+        const user = result.user;
 
         const studentRef = doc(db, "students", user.uid);
-        const studentSnapshot = await getDoc(studentRef);
+        const studentSnap = await getDoc(studentRef);
 
-        if (!studentSnapshot.exists()) {
-
-            await auth.signOut();
-
-            throw new Error("Student profile not found. Please contact administrator.");
-
+        if (!studentSnap.exists()) {
+            await signOut(auth);
+            throw new Error("Student profile not found. Contact administrator.");
         }
 
-        window.location.href = "student-dashboard.html";
+        window.location.replace("student-dashboard.html");
 
-    }
-
-    catch(error) {
+    } catch (error) {
 
         console.error("Login Error:", error);
 
@@ -528,25 +492,15 @@ loginForm.addEventListener("submit", async function(e) {
             error.code === "auth/user-not-found"
         ) {
             message = "Invalid Email Address or Password.";
-        }
-
-        else if (error.code === "auth/invalid-email") {
+        } else if (error.code === "auth/invalid-email") {
             message = "Please enter a valid Email Address.";
-        }
-
-        else if (error.code === "auth/too-many-requests") {
-            message = "Too many attempts. Please try again later.";
-        }
-
-        else if (error.code === "auth/network-request-failed") {
-            message = "Internet connection problem. Please check your network.";
-        }
-
-        else if (error.code === "permission-denied") {
-            message = "Permission denied. Please contact administrator.";
-        }
-
-        else if (error.message) {
+        } else if (error.code === "auth/too-many-requests") {
+            message = "Too many attempts. Try again later.";
+        } else if (error.code === "auth/network-request-failed") {
+            message = "Check your internet connection.";
+        } else if (error.code === "permission-denied") {
+            message = "Permission denied. Contact administrator.";
+        } else if (error.message) {
             message = error.message;
         }
 
@@ -554,17 +508,13 @@ loginForm.addEventListener("submit", async function(e) {
 
         loginButton.disabled = false;
         loginButton.innerHTML = "⇥ &nbsp; LOGIN";
-
     }
-
 });
 
 
-/* FORGOT PASSWORD */
-
 document.getElementById("forgotPassword").addEventListener(
     "click",
-    async function(e) {
+    async (e) => {
 
         e.preventDefault();
 
@@ -576,21 +526,12 @@ document.getElementById("forgotPassword").addEventListener(
         }
 
         try {
-
             await sendPasswordResetEmail(auth, email);
-
             alert("Password reset link sent to your registered email.");
-
-        }
-
-        catch(error) {
-
+        } catch (error) {
             console.error(error);
-
             alert("Unable to send reset email. Please check your email address.");
-
         }
-
     }
 );
 
