@@ -230,6 +230,11 @@ body {
     transform: scale(0.98);
 }
 
+.login-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
 /* REGISTER */
 
 .register-text {
@@ -359,16 +364,24 @@ body {
 
             <div class="input-box">
                 <div class="input-icon">♟</div>
-                <input type="text" id="username"
-                    placeholder="Username"
-                    autocomplete="username" required>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    autocomplete="email"
+                    required>
             </div>
 
             <div class="input-box">
                 <div class="input-icon">🔒</div>
-                <input type="password" id="password"
+
+                <input
+                    type="password"
+                    id="password"
                     placeholder="Password"
-                    autocomplete="current-password" required>
+                    autocomplete="current-password"
+                    required>
 
                 <span class="show-password"
                     onclick="togglePassword()">◉</span>
@@ -377,12 +390,11 @@ body {
             <div class="options">
 
                 <label class="remember">
-                    <input type="checkbox">
+                    <input type="checkbox" id="rememberMe">
                     Remember Me
                 </label>
 
-                <a href="#"
-                    onclick="alert('Forgot Password feature will be connected soon.'); return false;">
+                <a href="#" id="forgotPassword">
                     Forgot Password?
                 </a>
 
@@ -418,15 +430,171 @@ function togglePassword() {
     password.type =
         password.type === "password" ? "text" : "password";
 }
+</script>
 
-document.getElementById("loginForm").addEventListener(
-    "submit",
-    function(e) {
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    setPersistence,
+    browserLocalPersistence,
+    browserSessionPersistence,
+    sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+
+const firebaseConfig = {
+    apiKey: "AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+    authDomain: "veda-campus-febaf.firebaseapp.com",
+    projectId: "veda-campus-febaf",
+    storageBucket: "veda-campus-febaf.firebasestorage.app",
+    messagingSenderId: "936660734120",
+    appId: "1:936660734120:web:3275da2767f8066c4c329d",
+    measurementId: "G-YC5ZXCX6S7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+const loginForm = document.getElementById("loginForm");
+const loginButton = document.querySelector(".login-btn");
+
+
+loginForm.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const rememberMe = document.getElementById("rememberMe").checked;
+
+    loginButton.disabled = true;
+    loginButton.textContent = "PLEASE WAIT...";
+
+    try {
+
+        await setPersistence(
+            auth,
+            rememberMe
+                ? browserLocalPersistence
+                : browserSessionPersistence
+        );
+
+        const userCredential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        const user = userCredential.user;
+
+        const studentRef = doc(db, "students", user.uid);
+        const studentSnapshot = await getDoc(studentRef);
+
+        if (!studentSnapshot.exists()) {
+
+            await auth.signOut();
+
+            throw new Error("Student profile not found. Please contact administrator.");
+
+        }
+
+        window.location.href = "student-dashboard.html";
+
+    }
+
+    catch(error) {
+
+        console.error("Login Error:", error);
+
+        let message = "Login failed. Please try again.";
+
+        if (
+            error.code === "auth/invalid-credential" ||
+            error.code === "auth/wrong-password" ||
+            error.code === "auth/user-not-found"
+        ) {
+            message = "Invalid Email Address or Password.";
+        }
+
+        else if (error.code === "auth/invalid-email") {
+            message = "Please enter a valid Email Address.";
+        }
+
+        else if (error.code === "auth/too-many-requests") {
+            message = "Too many attempts. Please try again later.";
+        }
+
+        else if (error.code === "auth/network-request-failed") {
+            message = "Internet connection problem. Please check your network.";
+        }
+
+        else if (error.code === "permission-denied") {
+            message = "Permission denied. Please contact administrator.";
+        }
+
+        else if (error.message) {
+            message = error.message;
+        }
+
+        alert(message);
+
+        loginButton.disabled = false;
+        loginButton.innerHTML = "⇥ &nbsp; LOGIN";
+
+    }
+
+});
+
+
+/* FORGOT PASSWORD */
+
+document.getElementById("forgotPassword").addEventListener(
+    "click",
+    async function(e) {
+
         e.preventDefault();
-        alert("Login authentication will be connected next.");
+
+        const email = document.getElementById("email").value.trim();
+
+        if (!email) {
+            alert("Please enter your registered Email Address first.");
+            return;
+        }
+
+        try {
+
+            await sendPasswordResetEmail(auth, email);
+
+            alert("Password reset link sent to your registered email.");
+
+        }
+
+        catch(error) {
+
+            console.error(error);
+
+            alert("Unable to send reset email. Please check your email address.");
+
+        }
+
     }
 );
+
 </script>
 
 </body>
-    </html>
+</html>
