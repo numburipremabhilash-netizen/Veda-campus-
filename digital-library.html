@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Library | VEDA CAMPUS</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body {
+    min-height:100vh;
+    background:linear-gradient(135deg,#080d27,#17113b,#25104a);
+    color:white;
+    padding:18px;
+}
+
+.container {
+    max-width:650px;
+    margin:auto;
+}
+
+header {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:24px;
+}
+
+.back-btn {
+    width:42px;
+    height:42px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:14px;
+    background:rgba(255,255,255,.1);
+    color:white;
+    font-size:23px;
+    cursor:pointer;
+}
+
+header h2 {font-size:21px;}
+header p {font-size:12px;color:#b9b5d9;margin-top:3px;}
+
+.hero {
+    background:linear-gradient(135deg,#6539d8,#332078);
+    padding:25px;
+    border-radius:22px;
+    margin-bottom:22px;
+}
+
+.hero h2 {font-size:23px;margin-bottom:8px;}
+.hero p {font-size:13px;color:#e2dcff;line-height:1.6;}
+
+.search {
+    margin-bottom:20px;
+}
+
+.search input {
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.15);
+    outline:none;
+    background:rgba(255,255,255,.09);
+    color:white;
+    font-size:14px;
+}
+
+.search input::placeholder {color:#aaa5c7;}
+
+.section-title {
+    font-size:18px;
+    margin:24px 0 14px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.card {
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:18px;
+    padding:18px 14px;
+    min-height:145px;
+    cursor:pointer;
+}
+
+.card:active {transform:scale(.97);}
+.card .icon {font-size:27px;margin-bottom:12px;}
+.card h3 {font-size:14px;margin-bottom:7px;}
+.card p {font-size:11px;color:#bdb8d9;line-height:1.5;}
+
+.quick-actions {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.action {
+    padding:16px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:15px;
+    color:white;
+    text-align:center;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.page {display:none;}
+
+.detail-header {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:20px 0;
+}
+
+.detail-header h2 {font-size:19px;}
+
+.list {
+    display:grid;
+    gap:12px;
+}
+
+.item {
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    padding:16px;
+    border-radius:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.item h3 {font-size:14px;margin-bottom:5px;}
+.item p {font-size:11px;color:#bdb8d9;}
+
+.item button {
+    background:#7548e8;
+    border:none;
+    color:white;
+    padding:10px 13px;
+    border-radius:10px;
+    font-size:12px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+.item .save {
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);
+    margin-top:7px;
+}
+
+.reader {
+    width:100%;
+    height:65vh;
+    border:0;
+    border-radius:14px;
+    background:white;
+}
+
+.reader-message {
+    text-align:center;
+    color:#c3bddf;
+    padding:25px 10px;
+    line-height:1.7;
+}
+
+.empty {
+    text-align:center;
+    color:#c3bddf;
+    padding:25px 10px;
+}
+
+.hidden {display:none!important;}
+
+footer {
+    text-align:center;
+    color:#8983ad;
+    font-size:11px;
+    margin:35px 0 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <div>
+        <h2>Digital Library</h2>
+        <p>VEDA COLLEGE OF PHARMACY</p>
+    </div>
+</header>
+
+<div id="homePage">
+
+    <section class="hero">
+        <h2>Digital Knowledge Hub</h2>
+        <p>
+            Explore pharmacy textbooks, reference books,
+            research resources and academic materials
+            in one place.
+        </p>
+    </section>
+
+    <div class="search">
+        <input id="searchInput"
+        placeholder="Search books, subjects or authors..."
+        oninput="searchLibrary()">
+    </div>
+
+    <h3 class="section-title">Library Sections</h3>
+
+    <div class="grid">
+
+        <div class="card" onclick="openSection('textbooks')">
+            <div class="icon">📚</div>
+            <h3>Pharmacy Textbooks</h3>
+            <p>Subject-wise textbooks</p>
+        </div>
+
+        <div class="card" onclick="openSection('reference')">
+            <div class="icon">📖</div>
+            <h3>Reference Books</h3>
+            <p>Additional learning resources</p>
+        </div>
+
+        <div class="card" onclick="openSection('pharmacopoeia')">
+            <div class="icon">🧪</div>
+            <h3>Pharmacopoeia</h3>
+            <p>Official standards and references</p>
+        </div>
+
+        <div class="card" onclick="openSection('research')">
+            <div class="icon">🔬</div>
+            <h3>Research & Journals</h3>
+            <p>Research and scientific articles</p>
+        </div>
+
+        <div class="card" onclick="openSection('government')">
+            <div class="icon">🏛️</div>
+            <h3>Government Resources</h3>
+            <p>Academic and official resources</p>
+        </div>
+
+        <div class="card" onclick="openSection('bookshelf')">
+            <div class="icon">🔖</div>
+            <h3>My Bookshelf</h3>
+            <p>Your saved books</p>
+        </div>
+
+        <div class="card" onclick="openSection('recent')">
+            <div class="icon">🕒</div>
+            <h3>Recently Viewed</h3>
+            <p>Your reading history</p>
+        </div>
+
+        <div class="card" onclick="openSection('all')">
+            <div class="icon">🌐</div>
+            <h3>Explore All</h3>
+            <p>Browse all library resources</p>
+        </div>
+
+    </div>
+
+    <h3 class="section-title">Quick Access</h3>
+
+    <div class="quick-actions">
+        <div class="action" onclick="openSection('textbooks')">
+            📚 All Books
+        </div>
+        <div class="action" onclick="openSection('bookshelf')">
+            🔖 Saved Books
+        </div>
+    </div>
+
+</div>
+
+<div class="page" id="detailPage">
+
+    <div class="detail-header">
+        <button class="back-btn" onclick="backToHome()">‹</button>
+        <div>
+            <h2 id="detailTitle">Library</h2>
+            <p id="detailSubtitle"
+            style="color:#bdb8d9;font-size:12px;margin-top:4px;">
+            Library Resources</p>
+        </div>
+    </div>
+
+    <div class="list" id="resourceList"></div>
+
+</div>
+
+<div class="page" id="readerPage">
+
+    <div class="detail-header">
+        <button class="back-btn" onclick="backToList()">‹</button>
+        <h2 id="readerTitle">Book Reader</h2>
+    </div>
+
+    <div id="readerContent"></div>
+
+</div>
+
+<footer>VEDA CAMPUS • Digital Learning Experience</footer>
+
+</div>
+
+<script>
+
+// Add actual authorized PDF URLs here when available.
+const resources = [
+
+{title:"Human Anatomy & Physiology",category:"textbooks",subject:"HAP",type:"Textbook",url:""},
+{title:"Pharmaceutics",category:"textbooks",subject:"CEU",type:"Textbook",url:""},
+{title:"Pharmaceutical Inorganic & Analytical Chemistry",category:"textbooks",subject:"PIOC&AC",type:"Textbook",url:""},
+{title:"Pharmacognosy",category:"textbooks",subject:"P.COG",type:"Textbook",url:""},
+{title:"PHY.P Study Resources",category:"textbooks",subject:"PHY.P",type:"Textbook",url:""},
+{title:"Psychology",category:"textbooks",subject:"PSYCH",type:"Textbook",url:""},
+
+{title:"Human Anatomy Reference Book",category:"reference",subject:"HAP",type:"Reference",url:""},
+{title:"Pharmaceutics Reference Book",category:"reference",subject:"CEU",type:"Reference",url:""},
+{title:"Pharmaceutical Chemistry Reference",category:"reference",subject:"PIOC&AC",type:"Reference",url:""},
+{title:"Pharmacognosy Reference Book",category:"reference",subject:"P.COG",type:"Reference",url:""},
+{title:"PHY.P Reference Resources",category:"reference",subject:"PHY.P",type:"Reference",url:""},
+{title:"Psychology Reference Book",category:"reference",subject:"PSYCH",type:"Reference",url:""},
+
+{title:"Indian Pharmacopoeia (IP)",category:"pharmacopoeia",subject:"General",type:"Official Reference",url:""},
+{title:"British Pharmacopoeia (BP)",category:"pharmacopoeia",subject:"General",type:"Official Reference",url:""},
+{title:"United States Pharmacopeia (USP)",category:"pharmacopoeia",subject:"General",type:"Official Reference",url:""},
+
+{title:"Pharmaceutical Research Articles",category:"research",subject:"General",type:"Research",url:""},
+{title:"Drug Discovery Research",category:"research",subject:"General",type:"Research",url:""},
+{title:"Pharmaceutical Technology Articles",category:"research",subject:"General",type:"Research",url:""},
+
+{title:"Pharmacy Council of India Resources",category:"government",subject:"General",type:"Official Resource",url:""},
+{title:"Pharmacy Academic Guidelines",category:"government",subject:"General",type:"Official Resource",url:""},
+{title:"Pharmacy Syllabus Resources",category:"government",subject:"General",type:"Official Resource",url:""}
+
+];
+
+const sectionNames = {
+    textbooks:"Pharmacy Textbooks",
+    reference:"Reference Books",
+    pharmacopoeia:"Pharmacopoeia",
+    research:"Research & Journals",
+    government:"Government Resources",
+    bookshelf:"My Bookshelf",
+    recent:"Recently Viewed",
+    all:"Explore All"
+};
+
+let currentSection = "all";
+let currentResource = null;
+
+let savedBooks = JSON.parse(
+    localStorage.getItem("vedaSavedBooks") || "[]"
+);
+
+let recentBooks = JSON.parse(
+    localStorage.getItem("vedaRecentBooks") || "[]"
+);
+
+function openSection(section) {
+    currentSection = section;
+
+    document.getElementById("homePage").style.display="none";
+    document.getElementById("readerPage").style.display="none";
+    document.getElementById("detailPage").style.display="block";
+
+    document.getElementById("detailTitle").innerText =
+        sectionNames[section] || "Library";
+
+    document.getElementById("detailSubtitle").innerText =
+        "VEDA CAMPUS Digital Library";
+
+    renderResources();
+}
+
+function renderResources(query="") {
+    const list = document.getElementById("resourceList");
+    list.innerHTML = "";
+
+    let filtered = resources.filter(item => {
+
+        let sectionMatch =
+            currentSection === "all" ||
+            item.category === currentSection ||
+            (currentSection === "bookshelf" &&
+                savedBooks.includes(item.title)) ||
+            (currentSection === "recent" &&
+                recentBooks.includes(item.title));
+
+        let searchMatch =
+            (item.title + " " + item.subject + " " + item.type)
+            .toLowerCase().includes(query.toLowerCase());
+
+        return sectionMatch && searchMatch;
+    });
+
+    if(filtered.length === 0) {
+        list.innerHTML =
+            '<div class="empty">No library resources found.</div>';
+        return;
+    }
+
+    filtered.forEach(item => {
+        const isSaved = savedBooks.includes(item.title);
+
+        list.innerHTML += `
+        <div class="item">
+            <div>
+                <h3>${item.title}</h3>
+                <p>${item.subject} • ${item.type}</p>
+                <button class="save"
+                    onclick="toggleSave('${item.title.replace(/'/g,"\\'")}')">
+                    ${isSaved ? "★ Saved" : "☆ Save"}
+                </button>
+            </div>
+            <button onclick="openResource('${item.title.replace(/'/g,"\\'")}')">
+                Open
+            </button>
+        </div>`;
+    });
+}
+
+function openResource(title) {
+    currentResource = resources.find(item => item.title === title);
+
+    if(!currentResource) return;
+
+    recentBooks = recentBooks.filter(item => item !== title);
+    recentBooks.unshift(title);
+    recentBooks = recentBooks.slice(0,30);
+
+    localStorage.setItem(
+        "vedaRecentBooks",
+        JSON.stringify(recentBooks)
+    );
+
+    document.getElementById("detailPage").style.display="none";
+    document.getElementById("readerPage").style.display="block";
+
+    document.getElementById("readerTitle").innerText = title;
+
+    const content = document.getElementById("readerContent");
+
+    if(currentResource.url) {
+        content.innerHTML = `
+            <iframe class="reader"
+            src="${currentResource.url}"></iframe>
+        `;
+    } else {
+        content.innerHTML = `
+            <div class="reader-message">
+                <h3>Resource Not Uploaded Yet</h3>
+                <p>
+                    This book or document will be available
+                    after the college uploads an authorized copy.
+                </p>
+            </div>
+        `;
+    }
+}
+
+function toggleSave(title) {
+    if(savedBooks.includes(title)) {
+        savedBooks = savedBooks.filter(item => item !== title);
+    } else {
+        savedBooks.push(title);
+    }
+
+    localStorage.setItem(
+        "vedaSavedBooks",
+        JSON.stringify(savedBooks)
+    );
+
+    renderResources(
+        document.getElementById("searchInput").value
+    );
+}
+
+function searchLibrary() {
+    const query = document.getElementById("searchInput").value;
+
+    openSection("all");
+    renderResources(query);
+}
+
+function backToHome() {
+    document.getElementById("detailPage").style.display="none";
+    document.getElementById("homePage").style.display="block";
+}
+
+function backToList() {
+    document.getElementById("readerPage").style.display="none";
+    document.getElementById("detailPage").style.display="block";
+    renderResources();
+}
+
+function goBack() {
+    if(document.getElementById("readerPage").style.display==="block") {
+        backToList();
+    }
+    else if(document.getElementById("detailPage").style.display==="block") {
+        backToHome();
+    }
+    else {
+        window.location.href="student-dashboard.html";
+    }
+}
+
+</script>
+
+</body>
+</html>
