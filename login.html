@@ -1,145 +1,432 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VED COLLEGE OF PHARMACY- Login</title><style>
+
+<title>VEDA College of Pharmacy</title>
+
+<style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg,#141e30,#243b55);
-    padding: 20px;
+    color: white;
+    background: #080d2b;
 }
 
-.login-box {
+.page {
+    min-height: 100svh;
     width: 100%;
-    max-width: 380px;
-    background: white;
-    padding: 35px 25px;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    isolation: isolate;
 }
 
-h1 {
+.page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: url("images/veda-campus-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(5, 10, 35, 0.30);
+}
+
+/* HEADER */
+
+.top {
     text-align: center;
-    color: #173b65;
-    margin-bottom: 8px;
+    width: 100%;
+    padding: 0 12px;
+}
+
+.tagline {
+    font-size: 13px;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px black;
+}
+
+/* LOGO */
+
+.logo {
+    width: 88px;
+    height: 88px;
+    margin: 30px auto 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.95);
+    border: 3px solid #e3b54d;
+    box-shadow: 0 0 20px #a35aff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #101a4a;
+}
+
+.symbol {
+    font-size: 29px;
+}
+
+.logo strong {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.logo small {
+    font-size: 6px;
+}
+
+/* COLLEGE NAME */
+
+.college-name {
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 6vw, 32px);
+    font-weight: bold;
+    line-height: 1.12;
+    text-shadow: 0 3px 12px black;
+}
+
+.college-name span {
+    color: #ffd15b;
 }
 
 .subtitle {
+    margin-top: 7px;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+    text-shadow: 0 2px 8px black;
+}
+
+/* GLASS LOGIN CARD */
+
+.login-card {
+    width: 86%;
+    max-width: 340px;
+    margin: 17px auto 0;
+    padding: 17px 16px;
+    border-radius: 21px;
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(210,175,255,0.85);
+    box-shadow:
+        0 0 18px rgba(151,70,255,0.45),
+        inset 0 0 20px rgba(255,255,255,0.08);
+}
+
+/* INPUT BOX */
+
+.input-box {
+    height: 43px;
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #c09aff;
+    border-radius: 12px;
+    margin-bottom: 11px;
+    background: rgba(255,255,255,0.13);
+}
+
+.input-icon {
+    width: 42px;
+    min-width: 42px;
     text-align: center;
-    color: #777;
-    margin-bottom: 30px;
-}
-
-label {
-    display: block;
-    margin-bottom: 7px;
-    font-weight: bold;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 15px;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    background: #173b65;
-    color: white;
-    border: none;
-    border-radius: 7px;
     font-size: 17px;
-    font-weight: bold;
+    border-right: 1px solid rgba(220,190,255,0.55);
 }
 
-.links {
-    text-align: center;
-    margin-top: 20px;
-    line-height: 2;
+.input-box input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 13px;
 }
 
-a {
-    color: #173b65;
+.input-box input::placeholder {
+    color: rgba(255,255,255,0.95);
+}
+
+.show-password {
+    padding: 9px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* OPTIONS */
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin: 13px 0;
+    font-size: 11px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.remember input {
+    accent-color: #a35aff;
+    width: 13px;
+    height: 13px;
+}
+
+.options a {
+    color: #f0d9ff;
     text-decoration: none;
     font-weight: bold;
 }
 
-#message {
-    text-align: center;
-    margin-top: 15px;
-    color: red;
+/* LOGIN BUTTON */
+
+.login-btn {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: linear-gradient(100deg, #6500ec, #a12cff);
+    box-shadow: 0 0 18px #8c35ff;
+    cursor: pointer;
 }
-</style></head><body><div class="login-box">
-<h1>VEDA CAMPUS</h1>
-<p class="subtitle">Student Login Portal</p><form id="loginForm"><label>Email Address</label>
-<input type="email" id="email" placeholder="Enter your email" required>
 
-<label>Password</label>
-<input type="password" id="password" placeholder="Enter your password" required>
+.login-btn:active {
+    transform: scale(0.98);
+}
 
-<button type="submit">LOGIN</button>
+/* REGISTER */
 
-</form><p id="message"></p><div class="links">
-<p>Don't have an account?</p>
-<a href="register.html">Create Account</a>
-<br>
-  <a href="index.html">Back to Home</a>
-</div>
-</div><script type="module">
+.register-text {
+    text-align: center;
+    margin: 13px 0 8px;
+    font-size: 12px;
+    text-shadow: 0 2px 6px black;
+}
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+.register-btn {
+    width: 65%;
+    max-width: 230px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    border: 1.5px solid #b58aff;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
 
-import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+/* FOOTER */
 
-const firebaseConfig = {
-    apiKey: "AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
-    authDomain: "veda-campus-febaf.firebaseapp.com",
-    projectId: "veda-campus-febaf",
-    storageBucket: "veda-campus-febaf.firebasestorage.app",
-    messagingSenderId: "936660734120",
-    appId: "1:936660734120:web:3275da2767f8066c4c329d",
-    measurementId: "G-YC5ZXCX6S7"
-};
+.footer {
+    width: 100%;
+    text-align: center;
+    margin-top: 16px;
+    padding: 12px 10px;
+    border-top: 1px solid #a36aff;
+    background: rgba(9,8,35,0.45);
+    backdrop-filter: blur(10px);
+}
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+.footer h3 {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
 
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
+.footer p {
+    margin-top: 5px;
+    font-size: 10px;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #e0d0ff;
+}
 
-    e.preventDefault();
+/* SHORT MOBILE SCREENS */
 
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("message");
-
-    try {
-        await signInWithEmailAndPassword(auth, email, password);
-
-        message.style.color = "green";
-        message.innerText = "Login Successful!";
-
-        window.location.href = "dashboard.html";
-
-    } catch (error) {
-        message.style.color = "red";
-        message.innerText = error.message;
+@media(max-height: 700px) {
+    .logo {
+        width: 68px;
+        height: 68px;
+        margin-top: 12px;
     }
 
-});
+    .symbol {
+        font-size: 22px;
+    }
 
-</script></body>
-</html>
+    .college-name {
+        font-size: 23px;
+    }
+
+    .login-card {
+        margin-top: 10px;
+        padding: 13px;
+    }
+
+    .input-box {
+        height: 39px;
+        margin-bottom: 8px;
+    }
+
+    .options {
+        margin: 9px 0;
+    }
+
+    .register-text {
+        margin-top: 9px;
+    }
+
+    .footer {
+        margin-top: 10px;
+        padding: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="top">
+
+        <div class="tagline">
+            Learn • Practice • Excel
+        </div>
+
+        <div class="logo">
+            <div class="symbol">⚕</div>
+            <strong>VEDA</strong>
+            <small>COLLEGE OF PHARMACY</small>
+        </div>
+
+        <div class="college-name">
+            VEDA <span>COLLEGE</span><br>
+            <span>OF PHARMACY</span>
+        </div>
+
+        <p class="subtitle">
+            Your College. Your Learning. Your Future.
+        </p>
+
+    </div>
+
+    <div class="login-card">
+
+        <form id="loginForm">
+
+            <div class="input-box">
+                <div class="input-icon">♟</div>
+                <input type="text" id="username"
+                    placeholder="Username"
+                    autocomplete="username" required>
+            </div>
+
+            <div class="input-box">
+                <div class="input-icon">🔒</div>
+                <input type="password" id="password"
+                    placeholder="Password"
+                    autocomplete="current-password" required>
+
+                <span class="show-password"
+                    onclick="togglePassword()">◉</span>
+            </div>
+
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+
+                <a href="#"
+                    onclick="alert('Forgot Password feature will be connected soon.'); return false;">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <button class="login-btn" type="submit">
+                ⇥ &nbsp; LOGIN
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="register-text">
+        Don't have an account?
+    </div>
+
+    <a href="register.html" class="register-btn">
+        + &nbsp; Register Now
+    </a>
+
+    <div class="footer">
+        <h3>VEDA COLLEGE OF PHARMACY</h3>
+        <p>Building Better Pharmacists</p>
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+
+    password.type =
+        password.type === "password" ? "text" : "password";
+}
+
+document.getElementById("loginForm").addEventListener(
+    "submit",
+    function(e) {
+        e.preventDefault();
+        alert("Login authentication will be connected next.");
+    }
+);
+</script>
+
+</body>
+    </html>
