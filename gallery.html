@@ -3,127 +3,411 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>College Gallery | VEDA CAMPUS</title>
+<title>VEDA CAMPUS | Gallery</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{min-height:100vh;color:#fff;background:linear-gradient(145deg,#080d24,#17113d,#090d22);padding-bottom:35px}
-header{padding:22px 18px;display:flex;align-items:center;gap:14px}
-.back{width:42px;height:42px;border:1px solid #ffffff25;background:#ffffff12;color:#fff;border-radius:14px;font-size:24px;cursor:pointer}
-.header-text h2{font-size:21px}.header-text p{font-size:12px;color:#aaa8cf;margin-top:3px}
-.container{padding:0 18px;max-width:850px;margin:auto}
-.hero{padding:24px;border-radius:24px;background:linear-gradient(125deg,#4931a6,#842dc1);box-shadow:0 10px 30px #0004;margin-bottom:22px}
-.hero-icon{font-size:36px;margin-bottom:12px}.hero h1{font-size:25px;margin-bottom:9px}
-.hero p{color:#eee7ff;font-size:13px;line-height:1.6}
-.filters{display:flex;gap:9px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
-.filters::-webkit-scrollbar{display:none}
-.filter{flex-shrink:0;padding:10px 16px;border-radius:30px;border:1px solid #ffffff20;color:#d5d0ed;background:#ffffff0d;cursor:pointer;font-size:12px}
-.filter.active{background:#7545d7;color:#fff;border-color:#a77aff}
-.section-title{font-size:17px;margin:18px 0 13px}
-.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.photo-card{overflow:hidden;border-radius:19px;background:#ffffff0d;border:1px solid #ffffff18;cursor:pointer;transition:.2s}
-.photo-card:active{transform:scale(.98)}
-.photo-card img{display:block;width:100%;height:155px;object-fit:cover}
-.photo-info{padding:12px}.photo-info h3{font-size:14px;margin-bottom:5px}
-.photo-info p{font-size:11px;color:#aaa8ca}
-.empty{display:none;text-align:center;padding:35px 10px;color:#aaa8ca;font-size:14px}
-.viewer{display:none;position:fixed;inset:0;z-index:100;background:#050615f5;align-items:center;justify-content:center;padding:18px}
-.viewer-content{width:100%;max-width:900px;text-align:center}
-.viewer img{max-width:100%;max-height:75vh;object-fit:contain;border-radius:14px}
-.viewer h2{font-size:18px;margin-top:13px}.viewer p{color:#aaa8ca;font-size:12px;margin-top:5px}
-.close{position:absolute;right:18px;top:18px;background:#ffffff20;color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:24px;cursor:pointer}
-footer{text-align:center;color:#777695;font-size:11px;margin-top:35px}
-@media(min-width:600px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo-card img{height:175px}}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#080d25,#17143c,#25134b);
+    color:white;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+header{
+    text-align:center;
+    padding:25px 10px;
+}
+
+.logo{
+    width:65px;
+    height:65px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#8b5cf6,#4f46e5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:bold;
+    margin:0 auto 15px;
+}
+
+header h1{
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+header p{
+    color:#b8b6d5;
+    font-size:14px;
+}
+
+.back{
+    display:inline-block;
+    margin:10px 0 20px;
+    color:white;
+    text-decoration:none;
+    background:#ffffff15;
+    padding:11px 18px;
+    border-radius:12px;
+}
+
+.categories{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:15px 0 20px;
+}
+
+.categories button{
+    border:none;
+    padding:11px 18px;
+    border-radius:25px;
+    background:#ffffff15;
+    color:white;
+    white-space:nowrap;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.categories button.active{
+    background:linear-gradient(135deg,#8b5cf6,#5b5be7);
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+.photo{
+    background:#ffffff12;
+    border:1px solid #ffffff18;
+    border-radius:16px;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+.photo img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    display:block;
+}
+
+.photo-info{
+    padding:12px;
+}
+
+.photo-info h3{
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.photo-info p{
+    font-size:12px;
+    color:#b9b7d2;
+}
+
+.empty{
+    display:none;
+    text-align:center;
+    color:#bbb;
+    padding:35px 10px;
+}
+
+.viewer{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:#050510f5;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.viewer img{
+    max-width:100%;
+    max-height:80vh;
+    object-fit:contain;
+    border-radius:12px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:22px;
+    font-size:35px;
+    color:white;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    color:#9995ba;
+    font-size:12px;
+    padding:30px 0 15px;
+}
+
+@media(min-width:650px){
+    .gallery{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .photo img{
+        height:210px;
+    }
+}
+
+@media(min-width:950px){
+    .gallery{
+        grid-template-columns:repeat(4,1fr);
+    }
+}
 </style>
 </head>
+
 <body>
+
+<div class="container">
+
 <header>
-<button class="back" onclick="history.back()" aria-label="Go back">‹</button>
-<div class="header-text"><h2>College Gallery</h2><p>VEDA CAMPUS · Memories & Moments</p></div>
+    <div class="logo">V</div>
+    <h1>VEDA CAMPUS</h1>
+    <p>College Gallery | Memories & Campus Life</p>
 </header>
-<main class="container">
-<div class="hero">
-<div class="hero-icon">📸</div>
-<h1>Explore Our Campus</h1>
-<p>Take a look at the college facilities, pharmacy laboratories, classrooms and campus moments.</p>
+
+<a href="student-dashboard.html" class="back">
+    ← Back to Dashboard
+</a>
+
+<div class="categories">
+
+<button class="active" onclick="filterPhotos('all',this)">All Photos</button>
+<button onclick="filterPhotos('campus',this)">Campus</button>
+<button onclick="filterPhotos('labs',this)">Laboratories</button>
+<button onclick="filterPhotos('classroom',this)">Classrooms</button>
+<button onclick="filterPhotos('library',this)">Library</button>
+<button onclick="filterPhotos('events',this)">Events</button>
+<button onclick="filterPhotos('freshers',this)">Freshers Day</button>
+
 </div>
-<h3 class="section-title">Explore Categories</h3>
-<div class="filters">
-<button class="filter active" data-filter="all">All Photos</button>
-<button class="filter" data-filter="campus">Campus</button>
-<button class="filter" data-filter="lab">Laboratories</button>
-<button class="filter" data-filter="classroom">Classrooms</button>
-<button class="filter" data-filter="library">Library</button>
-<button class="filter" data-filter="events">College Life</button>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="empty" id="empty">
+    No photos available in this category.
 </div>
-<h3 class="section-title">VEDA College Photos</h3>
-<div class="gallery-grid" id="galleryGrid">
-<article class="photo-card" data-category="lab" data-title="Pharmacy Laboratory 1" data-description="Laboratory workspace and practical equipment">
-<img src="images/gallery/pharmacy-lab-1.jpg" alt="Pharmacy laboratory 1" loading="lazy"><div class="photo-info"><h3>Pharmacy Laboratory</h3><p>Laboratories</p></div>
-</article>
-<article class="photo-card" data-category="lab" data-title="Pharmacy Laboratory 2" data-description="Laboratory benches and practical workstations">
-<img src="images/gallery/pharmacy-lab-2.jpg" alt="Pharmacy laboratory 2" loading="lazy"><div class="photo-info"><h3>Laboratory Workstations</h3><p>Laboratories</p></div>
-</article>
-<article class="photo-card" data-category="lab" data-title="Pharmacy Laboratory 3" data-description="Practical laboratory interior">
-<img src="images/gallery/pharmacy-lab-3.jpg" alt="Pharmacy laboratory 3" loading="lazy"><div class="photo-info"><h3>Practical Laboratory</h3><p>Laboratories</p></div>
-</article>
-<article class="photo-card" data-category="campus" data-title="College Building" data-description="View of the college building">
-<img src="images/gallery/college-building.jpg" alt="College building" loading="lazy"><div class="photo-info"><h3>College Building</h3><p>Campus</p></div>
-</article>
-<article class="photo-card" data-category="campus" data-title="College Facility Room" data-description="Shared college facility space">
-<img src="images/gallery/college-facility-room.jpg" alt="College facility room" loading="lazy"><div class="photo-info"><h3>College Facility</h3><p>Campus</p></div>
-</article>
-<article class="photo-card" data-category="lab" data-title="Pharmacy Laboratory 4" data-description="Additional laboratory view">
-<img src="images/gallery/pharmacy-lab-4.jpg" alt="Pharmacy laboratory 4" loading="lazy"><div class="photo-info"><h3>Laboratory Interior</h3><p>Laboratories</p></div>
-</article>
-<article class="photo-card" data-category="classroom" data-title="Classroom" data-description="Student classroom and learning space">
-<img src="images/gallery/classroom.jpg" alt="Classroom" loading="lazy"><div class="photo-info"><h3>Classroom</h3><p>Classrooms</p></div>
-</article>
-<article class="photo-card" data-category="campus" data-title="College Corridor" data-description="College corridor">
-<img src="images/gallery/college-corridor.jpg" alt="College corridor" loading="lazy"><div class="photo-info"><h3>College Corridor</h3><p>Campus</p></div>
-</article>
-<article class="photo-card" data-category="events" data-title="Student Group" data-description="A group photo of college students">
-<img src="images/gallery/student-group.jpg" alt="College student group" loading="lazy"><div class="photo-info"><h3>Student Memories</h3><p>College Life</p></div>
-</article>
-<article class="photo-card" data-category="library" data-title="Library Reading Room" data-description="Reading and study area with bookshelves">
-<img src="images/gallery/library-reading-room.jpg" alt="Library reading room" loading="lazy"><div class="photo-info"><h3>Library Reading Room</h3><p>Library</p></div>
-</article>
+
+<footer>
+© 2026 VEDA CAMPUS | Veda College of Pharmacy
+</footer>
+
 </div>
-<div class="empty" id="emptyMessage">No photos in this category.</div>
-</main>
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" onclick="closeViewer()">
-<button class="close" onclick="closeViewer()" aria-label="Close">×</button>
-<div class="viewer-content" onclick="event.stopPropagation()">
-<img id="viewerImage" src="" alt="">
-<h2 id="viewerTitle"></h2><p id="viewerDescription"></p>
+
+<div class="viewer" id="viewer" onclick="closeViewer()">
+    <button class="close" onclick="closeViewer()">×</button>
+    <img id="viewerImage" src="" alt="Gallery Photo">
 </div>
-</div>
-<footer>© 2026 VEDA CAMPUS · College Gallery</footer>
+
 <script>
-const cards=[...document.querySelectorAll('.photo-card')];
-document.querySelectorAll('.filter').forEach(button=>{
- button.addEventListener('click',()=>{
-  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');
-  const filter=button.dataset.filter;let count=0;
-  cards.forEach(card=>{
-   const show=filter==='all'||card.dataset.category===filter;
-   card.style.display=show?'block':'none';if(show)count++;
-  });
-  document.getElementById('emptyMessage').style.display=count?'none':'block';
- });
+
+const photos = [
+
+{
+file:"19.jpg",
+title:"Pharmacy Laboratory",
+description:"Practical Learning Environment",
+category:"labs"
+},
+
+{
+file:"18.jpg",
+title:"Laboratory",
+description:"College Laboratory",
+category:"labs"
+},
+
+{
+file:"17.jpg",
+title:"Pharmacy Lab",
+description:"Practical Training",
+category:"labs"
+},
+
+{
+file:"16.jpg",
+title:"College Building",
+description:"Veda College of Pharmacy",
+category:"campus"
+},
+
+{
+file:"14.jpg",
+title:"College Facility",
+description:"Campus Facilities",
+category:"campus"
+},
+
+{
+file:"13.jpg",
+title:"Pharmacy Laboratory",
+description:"Laboratory Equipment",
+category:"labs"
+},
+
+{
+file:"9 (1).jpg",
+title:"Classroom",
+description:"Learning Environment",
+category:"classroom"
+},
+
+{
+file:"8 (1).jpg",
+title:"College Corridor",
+description:"Campus View",
+category:"campus"
+},
+
+{
+file:"12.jpg",
+title:"College Life",
+description:"Student Memories",
+category:"events"
+},
+
+{
+file:"7.jpg",
+title:"College Library",
+description:"Reading and Learning",
+category:"library"
+},
+
+{
+file:"freshers-day-1.jpg",
+title:"Freshers Day Celebration",
+description:"Veda College of Pharmacy",
+category:"freshers"
+},
+
+{
+file:"freshers-day-2.jpg",
+title:"Freshers Day Memories",
+description:"Welcome Celebration",
+category:"freshers"
+},
+
+{
+file:"freshers-day-3.jpg",
+title:"Freshers Day Events",
+description:"College Celebrations",
+category:"freshers"
+}
+
+];
+
+const gallery=document.getElementById("gallery");
+
+function displayPhotos(category="all"){
+
+gallery.innerHTML="";
+
+let count=0;
+
+photos.forEach(photo=>{
+
+if(category!=="all" && photo.category!==category){
+return;
+}
+
+count++;
+
+const card=document.createElement("div");
+card.className="photo";
+
+const img=document.createElement("img");
+
+// Photos GitHub root folder nunchi load avutayi
+img.src=encodeURIComponent(photo.file);
+
+img.alt=photo.title;
+img.loading="lazy";
+
+img.onerror=function(){
+card.style.display="none";
+};
+
+img.onclick=function(){
+openViewer(this.src);
+};
+
+const info=document.createElement("div");
+info.className="photo-info";
+
+const title=document.createElement("h3");
+title.textContent=photo.title;
+
+const description=document.createElement("p");
+description.textContent=photo.description;
+
+info.appendChild(title);
+info.appendChild(description);
+
+card.appendChild(img);
+card.appendChild(info);
+
+gallery.appendChild(card);
+
 });
-cards.forEach(card=>{
- card.addEventListener('click',()=>{
-  const img=card.querySelector('img');
-  document.getElementById('viewerImage').src=img.src;
-  document.getElementById('viewerImage').alt=img.alt;
-  document.getElementById('viewerTitle').textContent=card.dataset.title;
-  document.getElementById('viewerDescription').textContent=card.dataset.description;
-  document.getElementById('viewer').style.display='flex';
- });
-});
-function closeViewer(){document.getElementById('viewer').style.display='none';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
+
+document.getElementById("empty").style.display=
+count===0?"block":"none";
+
+}
+
+function filterPhotos(category,button){
+
+document.querySelectorAll(".categories button")
+.forEach(btn=>btn.classList.remove("active"));
+
+button.classList.add("active");
+
+displayPhotos(category);
+
+}
+
+function openViewer(src){
+
+document.getElementById("viewerImage").src=src;
+
+document.getElementById("viewer").style.display="flex";
+
+}
+
+function closeViewer(){
+
+document.getElementById("viewer").style.display="none";
+
+}
+
+displayPhotos();
+
 </script>
+
 </body>
 </html>
