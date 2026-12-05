@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Questions | VEDA CAMPUS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#080d27,#17113b,#25104a);
+    color:white;
+    padding:18px;
+}
+
+.container{
+    max-width:650px;
+    margin:auto;
+}
+
+header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:24px;
+}
+
+.back-btn{
+    width:42px;
+    height:42px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:14px;
+    background:rgba(255,255,255,.1);
+    color:white;
+    font-size:23px;
+    cursor:pointer;
+}
+
+header h2{font-size:21px;}
+header p{font-size:12px;color:#b9b5d9;margin-top:3px;}
+
+.hero{
+    background:linear-gradient(135deg,#6539d8,#332078);
+    padding:25px;
+    border-radius:22px;
+    margin-bottom:22px;
+}
+
+.hero h2{font-size:23px;margin-bottom:8px;}
+.hero p{font-size:13px;color:#e2dcff;line-height:1.6;}
+
+.search{
+    margin-bottom:18px;
+}
+
+.search input{
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.15);
+    outline:none;
+    background:rgba(255,255,255,.09);
+    color:white;
+    font-size:14px;
+}
+
+.search input::placeholder{color:#aaa5c7;}
+
+.section-title{
+    font-size:18px;
+    margin:24px 0 14px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:17px;
+    padding:17px 14px;
+    cursor:pointer;
+}
+
+.card .icon{font-size:26px;margin-bottom:10px;}
+.card h3{font-size:14px;margin-bottom:6px;}
+.card p{font-size:11px;color:#bdb8d9;line-height:1.5;}
+
+.filters{
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    padding-bottom:10px;
+}
+
+.filters button{
+    flex-shrink:0;
+    padding:10px 15px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.08);
+    color:white;
+    cursor:pointer;
+}
+
+.filters button.active{
+    background:#7548e8;
+}
+
+.list{
+    display:grid;
+    gap:12px;
+}
+
+.question-item{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    padding:17px;
+    border-radius:16px;
+}
+
+.question-item h3{
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:10px;
+}
+
+.question-item p{
+    color:#bdb8d9;
+    font-size:11px;
+}
+
+.question-actions{
+    display:flex;
+    gap:8px;
+    margin-top:13px;
+}
+
+.question-actions button{
+    background:#7548e8;
+    border:none;
+    color:white;
+    padding:9px 12px;
+    border-radius:10px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.question-actions .save{
+    background:rgba(255,255,255,.13);
+}
+
+.page{display:none;}
+
+.detail-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:20px 0;
+}
+
+.detail-header h2{font-size:19px;}
+
+.answer-box{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:16px;
+    padding:18px;
+    margin-top:15px;
+    line-height:1.7;
+}
+
+.answer-box h3{
+    font-size:17px;
+    margin-bottom:12px;
+}
+
+.answer-box p{
+    font-size:13px;
+    color:#e0dcf4;
+    white-space:pre-line;
+}
+
+.empty{
+    text-align:center;
+    color:#c3bddf;
+    padding:25px 10px;
+}
+
+footer{
+    text-align:center;
+    color:#8983ad;
+    font-size:11px;
+    margin:35px 0 15px;
+}
+
+.hidden{display:none!important;}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <div>
+        <h2>Important Questions</h2>
+        <p>VEDA COLLEGE OF PHARMACY</p>
+    </div>
+</header>
+
+<div id="homePage">
+
+<section class="hero">
+    <h2>Exam Preparation Hub</h2>
+    <p>
+        Prepare for your examinations with subject-wise,
+        unit-wise and important pharmacy questions.
+    </p>
+</section>
+
+<div class="search">
+    <input id="searchInput"
+    placeholder="Search questions or subjects..."
+    oninput="renderQuestions()">
+</div>
+
+<h3 class="section-title">Question Categories</h3>
+
+<div class="grid">
+
+    <div class="card" onclick="selectType('Very Short Answer')">
+        <div class="icon">📝</div>
+        <h3>Very Short Answers</h3>
+        <p>Quick revision questions</p>
+    </div>
+
+    <div class="card" onclick="selectType('Short Answer')">
+        <div class="icon">📄</div>
+        <h3>Short Answers</h3>
+        <p>Short examination questions</p>
+    </div>
+
+    <div class="card" onclick="selectType('Long Answer')">
+        <div class="icon">📚</div>
+        <h3>Long Answers</h3>
+        <p>Detailed examination questions</p>
+    </div>
+
+    <div class="card" onclick="selectType('Frequently Asked')">
+        <div class="icon">⭐</div>
+        <h3>Frequently Asked</h3>
+        <p>Important revision questions</p>
+    </div>
+
+</div>
+
+<h3 class="section-title">Select Subject</h3>
+
+<div class="filters" id="subjectFilters">
+    <button class="active" onclick="selectSubject('All',this)">All</button>
+    <button onclick="selectSubject('HAP',this)">HAP</button>
+    <button onclick="selectSubject('CEU',this)">CEU</button>
+    <button onclick="selectSubject('PIOC&AC',this)">PIOC&AC</button>
+    <button onclick="selectSubject('P.COG',this)">P.COG</button>
+    <button onclick="selectSubject('PHY.P',this)">PHY.P</button>
+    <button onclick="selectSubject('PSYCH',this)">Psychology</button>
+</div>
+
+<h3 class="section-title">Filter by Unit</h3>
+
+<div class="filters" id="unitFilters">
+    <button class="active" onclick="selectUnit('All',this)">All Units</button>
+    <button onclick="selectUnit('Unit 1',this)">Unit 1</button>
+    <button onclick="selectUnit('Unit 2',this)">Unit 2</button>
+    <button onclick="selectUnit('Unit 3',this)">Unit 3</button>
+    <button onclick="selectUnit('Unit 4',this)">Unit 4</button>
+    <button onclick="selectUnit('Unit 5',this)">Unit 5</button>
+</div>
+
+<h3 class="section-title">Important Questions</h3>
+
+<div class="list" id="questionList"></div>
+
+<h3 class="section-title">My Favourite Questions</h3>
+
+<div class="list" id="favouriteList"></div>
+
+</div>
+
+<!-- Question Details -->
+
+<div class="page" id="detailPage">
+
+    <div class="detail-header">
+        <button class="back-btn" onclick="backToHome()">‹</button>
+        <h2 id="detailTitle">Question Details</h2>
+    </div>
+
+    <div class="answer-box">
+        <h3 id="questionText"></h3>
+        <p id="answerText"></p>
+    </div>
+
+</div>
+
+<footer>
+    VEDA CAMPUS • Smart Exam Preparation
+</footer>
+
+</div>
+
+<script>
+
+// Demo question bank.
+// Add verified syllabus-based questions and answers here.
+
+const questions = [
+
+{
+id:1,
+subject:"HAP",
+unit:"Unit 1",
+type:"Very Short Answer",
+question:"Define Anatomy and Physiology.",
+answer:"Anatomy is the study of the structure of the human body and its parts. Physiology is the study of the normal functions of the human body and its organs."
+},
+
+{
+id:2,
+subject:"HAP",
+unit:"Unit 1",
+type:"Short Answer",
+question:"Explain the levels of structural organization of the human body.",
+answer:"The levels of structural organization are:\n1. Chemical level\n2. Cellular level\n3. Tissue level\n4. Organ level\n5. Organ system level\n6. Organism level."
+},
+
+{
+id:3,
+subject:"HAP",
+unit:"Unit 2",
+type:"Long Answer",
+question:"Explain the structure and functions of the human heart.",
+answer:"The human heart is a muscular organ located in the thoracic cavity. It has four chambers: right atrium, right ventricle, left atrium and left ventricle.\n\nFunctions:\n1. Pumps deoxygenated blood to the lungs.\n2. Receives oxygenated blood from the lungs.\n3. Pumps oxygenated blood to the body.\n4. Maintains blood circulation."
+},
+
+{
+id:4,
+subject:"CEU",
+unit:"Unit 1",
+type:"Very Short Answer",
+question:"Define Pharmaceutics.",
+answer:"Pharmaceutics is the science of converting drugs into suitable dosage forms for safe and effective administration."
+},
+
+{
+id:5,
+subject:"CEU",
+unit:"Unit 1",
+type:"Short Answer",
+question:"Explain different types of dosage forms.",
+answer:"Dosage forms are broadly classified into:\n1. Solid dosage forms – tablets, capsules and powders.\n2. Liquid dosage forms – solutions, syrups and suspensions.\n3. Semisolid dosage forms – creams, ointments and gels.\n4. Gaseous dosage forms – aerosols and inhalations."
+},
+
+{
+id:6,
+subject:"CEU",
+unit:"Unit 2",
+type:"Long Answer",
+question:"Explain the preparation and advantages of tablets.",
+answer:"Tablets are solid unit dosage forms containing medicinal substances with or without suitable excipients.\n\nCommon preparation methods:\n1. Wet granulation\n2. Dry granulation\n3. Direct compression\n\nAdvantages:\n1. Accurate dose.\n2. Convenient administration.\n3. Easy packaging and transportation.\n4. Good stability for many formulations."
+},
+
+{
+id:7,
+subject:"PIOC&AC",
+unit:"Unit 1",
+type:"Very Short Answer",
+question:"Define pharmaceutical inorganic chemistry.",
+answer:"Pharmaceutical inorganic chemistry deals with inorganic substances used in pharmacy, including their properties, preparation, identification and pharmaceutical applications."
+},
+
+{
+id:8,
+subject:"PIOC&AC",
+unit:"Unit 1",
+type:"Short Answer",
+question:"Write the pharmaceutical uses of sodium chloride.",
+answer:"Sodium chloride is used in pharmaceutical preparations such as normal saline, isotonic solutions and electrolyte replacement preparations."
+},
+
+{
+id:9,
+subject:"PIOC&AC",
+unit:"Unit 2",
+type:"Long Answer",
+question:"Explain the principle of acid-base titration.",
+answer:"Acid-base titration is a volumetric analytical method based on the neutralization reaction between an acid and a base.\n\nAt the equivalence point, the amount of acid is chemically equivalent to the amount of base. A suitable indicator is used to identify the endpoint."
+},
+
+{
+id:10,
+subject:"P.COG",
+unit:"Unit 1",
+type:"Very Short Answer",
+question:"Define Pharmacognosy.",
+answer:"Pharmacognosy is the branch of pharmacy that deals with the study of crude drugs obtained from natural sources such as plants, animals and minerals."
+},
+
+{
+id:11,
+subject:"P.COG",
+unit:"Unit 1",
+type:"Short Answer",
+question:"Classify crude drugs.",
+answer:"Crude drugs can be classified by:\n1. Alphabetical classification\n2. Taxonomical classification\n3. Morphological classification\n4. Chemical classification\n5. Pharmacological classification\n6. Chemotaxonomical classification."
+},
+
+{
+id:12,
+subject:"P.COG",
+unit:"Unit 2",
+type:"Long Answer",
+question:"Explain the importance of pharmacognosy.",
+answer:"Pharmacognosy is important for:\n1. Identification of natural drugs.\n2. Detection of adulteration.\n3. Study of medicinal plants.\n4. Discovery of natural products.\n5. Quality control of crude drugs."
+},
+
+{
+id:13,
+subject:"PHY.P",
+unit:"Unit 1",
+type:"Very Short Answer",
+question:"Define physical pharmacy.",
+answer:"Physical pharmacy applies the principles of physical chemistry to pharmaceutical systems and dosage forms."
+},
+
+{
+id:14,
+subject:"PHY.P",
+unit:"Unit 1",
+type:"Short Answer",
+question:"Define solubility and mention factors affecting it.",
+answer:"Solubility is the maximum amount of a solute that dissolves in a given amount of solvent under specified conditions.\n\nFactors include temperature, pressure, pH and nature of solute and solvent."
+},
+
+{
+id:15,
+subject:"PHY.P",
+unit:"Unit 2",
+type:"Long Answer",
+question:"Explain the factors affecting drug dissolution.",
+answer:"Drug dissolution is affected by:\n1. Particle size\n2. Temperature\n3. Agitation\n4. Surface area\n5. Solubility of the drug\n6. Nature of the dissolution medium."
+},
+
+{
+id:16,
+subject:"PSYCH",
+unit:"Unit 1",
+type:"Very Short Answer",
+question:"Define Psychology.",
+answer:"Psychology is the scientific study of behaviour and mental processes."
+},
+
+{
+id:17,
+subject:"PSYCH",
+unit:"Unit 1",
+type:"Short Answer",
+question:"Explain the importance of psychology in pharmacy.",
+answer:"Psychology helps pharmacy professionals understand patient behaviour, communication, medication adherence and patient counselling."
+},
+
+{
+id:18,
+subject:"PSYCH",
+unit:"Unit 2",
+type:"Long Answer",
+question:"Explain the factors influencing human behaviour.",
+answer:"Human behaviour is influenced by:\n1. Biological factors\n2. Psychological factors\n3. Social factors\n4. Cultural factors\n5. Environmental factors\n\nThese factors interact to influence how individuals think, feel and behave."
+}
+
+];
+
+let selectedSubject = "All";
+let selectedUnit = "All";
+let selectedType = "All";
+
+let favourites = JSON.parse(
+    localStorage.getItem("vedaFavouriteQuestions") || "[]"
+);
+
+let currentQuestion = null;
+
+function selectSubject(subject,button){
+
+    selectedSubject = subject;
+
+    document.querySelectorAll("#subjectFilters button")
+    .forEach(btn=>btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderQuestions();
+}
+
+function selectUnit(unit,button){
+
+    selectedUnit = unit;
+
+    document.querySelectorAll("#unitFilters button")
+    .forEach(btn=>btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderQuestions();
+}
+
+function selectType(type){
+
+    selectedType = type;
+
+    renderQuestions();
+
+    document.getElementById("questionList")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function renderQuestions(){
+
+    const query = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    const list = document.getElementById("questionList");
+
+    list.innerHTML = "";
+
+    const filtered = questions.filter(q=>{
+
+        return (
+            (selectedSubject === "All" || q.subject === selectedSubject) &&
+            (selectedUnit === "All" || q.unit === selectedUnit) &&
+            (selectedType === "All" || q.type === selectedType) &&
+            (q.question + q.subject + q.unit + q.type)
+            .toLowerCase().includes(query)
+        );
+
+    });
+
+    if(filtered.length === 0){
+        list.innerHTML =
+        '<div class="empty">No questions found.</div>';
+        return;
+    }
+
+    filtered.forEach(q=>{
+
+        const saved = favourites.includes(q.id);
+
+        list.innerHTML += `
+        <div class="question-item">
+            <h3>${q.question}</h3>
+            <p>${q.subject} • ${q.unit} • ${q.type}</p>
+
+            <div class="question-actions">
+                <button onclick="openQuestion(${q.id})">
+                    View Answer
+                </button>
+
+                <button class="save"
+                onclick="toggleFavourite(${q.id})">
+                    ${saved ? "★ Saved" : "☆ Save"}
+                </button>
+            </div>
+        </div>
+        `;
+
+    });
+
+    renderFavourites();
+}
+
+function openQuestion(id){
+
+    currentQuestion = questions.find(q=>q.id === id);
+
+    if(!currentQuestion) return;
+
+    document.getElementById("homePage").style.display="none";
+    document.getElementById("detailPage").style.display="block";
+
+    document.getElementById("detailTitle").innerText =
+        currentQuestion.subject + " • " + currentQuestion.unit;
+
+    document.getElementById("questionText").innerText =
+        currentQuestion.question;
+
+    document.getElementById("answerText").innerText =
+        currentQuestion.answer;
+
+}
+
+function toggleFavourite(id){
+
+    if(favourites.includes(id)){
+        favourites = favourites.filter(item=>item !== id);
+    }else{
+        favourites.push(id);
+    }
+
+    localStorage.setItem(
+        "vedaFavouriteQuestions",
+        JSON.stringify(favourites)
+    );
+
+    renderQuestions();
+}
+
+function renderFavourites(){
+
+    const list = document.getElementById("favouriteList");
+
+    list.innerHTML = "";
+
+    const savedQuestions = questions.filter(q=>
+        favourites.includes(q.id)
+    );
+
+    if(savedQuestions.length === 0){
+        list.innerHTML =
+        '<div class="empty">No favourite questions saved.</div>';
+        return;
+    }
+
+    savedQuestions.forEach(q=>{
+
+        list.innerHTML += `
+        <div class="question-item">
+            <h3>${q.question}</h3>
+            <p>${q.subject} • ${q.unit}</p>
+
+            <div class="question-actions">
+                <button onclick="openQuestion(${q.id})">
+                    View Answer
+                </button>
+
+                <button class="save"
+                onclick="toggleFavourite(${q.id})">
+                    Remove
+                </button>
+            </div>
+        </div>
+        `;
+
+    });
+}
+
+function backToHome(){
+
+    document.getElementById("detailPage").style.display="none";
+    document.getElementById("homePage").style.display="block";
+}
+
+function goBack(){
+
+    if(document.getElementById("detailPage").style.display==="block"){
+        backToHome();
+    }else{
+        window.location.href="student-dashboard.html";
+    }
+}
+
+renderQuestions();
+
+</script>
+
+</body>
+</html>
