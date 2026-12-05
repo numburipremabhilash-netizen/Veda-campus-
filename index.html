@@ -1,248 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>VEDA COLLEGE OF PHARMACY</title>
+<title>VEDA CAMPUS</title>
 
-    <!-- PWA SETTINGS -->
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#171b35">
-    <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta name="theme-color" content="#080d2b">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<!-- Direct Login Redirect -->
+<script>
+window.location.replace("login.html");
+</script>
 
-        body {
-            background: #f3f6fb;
-            color: #222;
-        }
-
-        header {
-            background: #142d4e;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 28px;
-            letter-spacing: 2px;
-        }
-
-        header p {
-            margin-top: 7px;
-            color: #d5e4f7;
-        }
-
-        nav {
-            background: #203f65;
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .hero {
-            min-height: 380px;
-            background: linear-gradient(135deg,#142d4e,#3475a9);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 30px 20px;
-            color: white;
-        }
-
-        .hero h2 {
-            font-size: 34px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            font-size: 17px;
-            line-height: 1.7;
-            max-width: 600px;
-        }
-
-        .buttons {
-            margin-top: 25px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn {
-            padding: 13px 25px;
-            border-radius: 7px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .login {
-            background: white;
-            color: #173b65;
-        }
-
-        .register {
-            background: #f0b429;
-            color: #142d4e;
-        }
-
-        section {
-            padding: 40px 20px;
-            text-align: center;
-        }
-
-        section h2 {
-            color: #173b65;
-            margin-bottom: 25px;
-            font-size: 26px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-            gap: 20px;
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-        }
-
-        .card h3 {
-            color: #173b65;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        footer {
-            background: #142d4e;
-            color: white;
-            text-align: center;
-            padding: 22px;
-            margin-top: 30px;
-            line-height: 1.8;
-        }
-    </style>
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #080d2b;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+</style>
 </head>
 
 <body>
-
-    <header>
-        <h1>VEDA COLLEGE OF PHARMACY</h1>
-        <p>Veda College of Pharmacy</p>
-    </header>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="login.html">Login</a>
-        <a href="register.html">Register</a>
-    </nav>
-
-    <div class="hero">
-
-        <h2>Welcome to VEDA COLLEGE OF PHARMACY </h2>
-
-        <p>
-            Your Digital Campus Portal.
-            Access your academic information,
-            attendance, study materials and results
-            in one place.
-        </p>
-
-        <div class="buttons">
-
-            <a href="login.html" class="btn login">
-                Student Login
-            </a>
-
-            <a href="register.html" class="btn register">
-                Register Now
-            </a>
-
-        </div>
-
-    </div>
-
-    <section>
-
-        <h2>Our Student Services</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Attendance</h3>
-                <p>Check your academic attendance details.</p>
-            </div>
-
-            <div class="card">
-                <h3>Study Materials</h3>
-                <p>Access notes and learning materials.</p>
-            </div>
-
-            <div class="card">
-                <h3>Examination Results</h3>
-                <p>View your examination results and academic progress.</p>
-            </div>
-
-            <div class="card">
-                <h3>Student Profile</h3>
-                <p>Access your personal and academic information.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <footer>
-        <h3>VEDA COLLEGE OF PHARMACY</h3>
-        <p>Veda College of Pharmacy</p>
-        <p>Digital Student Portal</p>
-        <p>© NAMBURI PREM ABHILASH . All Rights Reserved.</p>
-    </footer>
-
-    <!-- SERVICE WORKER REGISTRATION -->
-    <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", function() {
-                navigator.serviceWorker.register("./sw.js")
-                    .then(function() {
-                        console.log("VEDA CAMPUS App Ready");
-                    })
-                    .catch(function(error) {
-                        console.log("Service Worker Error:", error);
-                    });
-            });
-        }
-    </script>
-
+<p>Opening VEDA CAMPUS...</p>
 </body>
 </html>
