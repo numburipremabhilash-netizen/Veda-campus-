@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Materials | VEDA CAMPUS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #080d27, #17113b, #25104a);
+    color: white;
+    padding: 18px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.back-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 14px;
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+header h2 {
+    font-size: 21px;
+}
+
+header p {
+    font-size: 12px;
+    color: #b9b5d9;
+    margin-top: 3px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #6539d8, #332078);
+    padding: 25px;
+    border-radius: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.hero h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    font-size: 13px;
+    color: #e2dcff;
+    line-height: 1.6;
+}
+
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.15);
+    outline: none;
+    background: rgba(255,255,255,.09);
+    color: white;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #aaa5c7;
+}
+
+.section-title {
+    font-size: 18px;
+    margin: 24px 0 14px;
+}
+
+.filters {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.filters button {
+    flex-shrink: 0;
+    padding: 9px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.08);
+    color: white;
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: #7548e8;
+    border-color: #9878ff;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.category-card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px;
+    padding: 18px 14px;
+    min-height: 145px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.category-card:active {
+    transform: scale(.97);
+}
+
+.category-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.category-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.category-card p {
+    color: #bdb8d9;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.subject-list {
+    display: grid;
+    gap: 12px;
+}
+
+.subject-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    padding: 17px;
+}
+
+.subject-card h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.subject-card p {
+    font-size: 11px;
+    color: #bdb8d9;
+}
+
+.subject-card button,
+.material-btn {
+    background: #7548e8;
+    border: none;
+    color: white;
+    padding: 10px 13px;
+    border-radius: 11px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.detail-page {
+    display: none;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.detail-header h2 {
+    font-size: 19px;
+}
+
+.material-list {
+    display: grid;
+    gap: 12px;
+}
+
+.material-item {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 17px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.material-item h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.material-item p {
+    font-size: 11px;
+    color: #bdb8d9;
+}
+
+.empty {
+    text-align: center;
+    color: #c3bddf;
+    padding: 25px 10px;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    color: #8983ad;
+    font-size: 11px;
+    margin: 35px 0 15px;
+}
+
+@media(max-width: 360px) {
+    body {
+        padding: 12px;
+    }
+
+    .categories {
+        gap: 9px;
+    }
+
+    .category-card {
+        padding: 14px 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <button class="back-btn" onclick="goBack()">‹</button>
+        <div>
+            <h2>Study Materials</h2>
+            <p>VEDA COLLEGE OF PHARMACY</p>
+        </div>
+    </header>
+
+    <div id="mainPage">
+
+        <section class="hero">
+            <h2>Learning Hub</h2>
+            <p>
+                Your study resources in one place.
+                Explore notes, important questions,
+                practical materials and more.
+            </p>
+        </section>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search subjects or materials..."
+                oninput="searchMaterials()">
+        </div>
+
+        <h3 class="section-title">Study Categories</h3>
+
+        <div class="categories">
+
+            <div class="category-card"
+                 onclick="openCategory('notes')">
+                <div class="category-icon">📘</div>
+                <h3>Subject Notes</h3>
+                <p>Subject-wise study notes</p>
+            </div>
+
+            <div class="category-card"
+                 onclick="openCategory('questions')">
+                <div class="category-icon">📝</div>
+                <h3>Important Questions</h3>
+                <p>Exam preparation questions</p>
+            </div>
+
+            <div class="category-card"
+                 onclick="openCategory('units')">
+                <div class="category-icon">📚</div>
+                <h3>Unit-wise Materials</h3>
+                <p>Learning materials by unit</p>
+            </div>
+
+            <div class="category-card"
+                 onclick="openCategory('practicals')">
+                <div class="category-icon">🧪</div>
+                <h3>Practical Materials</h3>
+                <p>Lab records and practical guides</p>
+            </div>
+
+            <div class="category-card"
+                 onclick="openCategory('books')">
+                <div class="category-icon">📖</div>
+                <h3>Reference Books</h3>
+                <p>Reference and textbooks</p>
+            </div>
+
+            <div class="category-card"
+                 onclick="openCategory('videos')">
+                <div class="category-icon">🎥</div>
+                <h3>Video Lessons</h3>
+                <p>Subject learning videos</p>
+            </div>
+
+        </div>
+
+        <h3 class="section-title">Choose Subject</h3>
+
+        <div class="filters" id="filters">
+            <button class="active"
+                    onclick="filterSubject('All',this)">All</button>
+
+            <button onclick="filterSubject('HAP',this)">HAP</button>
+
+            <button onclick="filterSubject('CEU',this)">CEU</button>
+
+            <button onclick="filterSubject('PIOC&AC',this)">PIOC&AC</button>
+
+            <button onclick="filterSubject('P.COG',this)">P.COG</button>
+
+            <button onclick="filterSubject('PHY.P',this)">PHY.P</button>
+
+            <button onclick="filterSubject('PSYCH',this)">Psychology</button>
+        </div>
+
+        <div class="subject-list" id="subjectList">
+
+            <div class="subject-card" data-name="HAP">
+                <div>
+                    <h3>HAP</h3>
+                    <p>Human Anatomy & Physiology</p>
+                </div>
+                <button onclick="openSubject('HAP')">Open →</button>
+            </div>
+
+            <div class="subject-card" data-name="CEU">
+                <div>
+                    <h3>CEU</h3>
+                    <p>Pharmaceutics</p>
+                </div>
+                <button onclick="openSubject('CEU')">Open →</button>
+            </div>
+
+            <div class="subject-card" data-name="PIOC&AC">
+                <div>
+                    <h3>PIOC&AC</h3>
+                    <p>Pharmaceutical Inorganic & Analytical Chemistry</p>
+                </div>
+                <button onclick="openSubject('PIOC&AC')">Open →</button>
+            </div>
+
+            <div class="subject-card" data-name="P.COG">
+                <div>
+                    <h3>P.COG</h3>
+                    <p>Pharmacognosy</p>
+                </div>
+                <button onclick="openSubject('P.COG')">Open →</button>
+            </div>
+
+            <div class="subject-card" data-name="PHY.P">
+                <div>
+                    <h3>PHY.P</h3>
+                    <p>PHY.P Study Resources</p>
+                </div>
+                <button onclick="openSubject('PHY.P')">Open →</button>
+            </div>
+
+            <div class="subject-card" data-name="PSYCH">
+                <div>
+                    <h3>Psychology</h3>
+                    <p>PSYCH • Study Resources</p>
+                </div>
+                <button onclick="openSubject('PSYCH')">Open →</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Detail Page -->
+
+    <div class="detail-page" id="detailPage">
+
+        <div class="detail-header">
+            <button class="back-btn" onclick="closeDetail()">‹</button>
+            <div>
+                <h2 id="detailTitle">Study Materials</h2>
+                <p id="detailSubtitle"
+                   style="color:#bdb8d9;font-size:12px;margin-top:4px;">
+                    Select your material
+                </p>
+            </div>
+        </div>
+
+        <div class="material-list" id="materialList"></div>
+
+    </div>
+
+    <footer>
+        VEDA CAMPUS • Learning Made Easy
+    </footer>
+
+</div>
+
+<script>
+
+const subjects = [
+    {
+        id: "HAP",
+        name: "HAP",
+        fullName: "Human Anatomy & Physiology"
+    },
+    {
+        id: "CEU",
+        name: "CEU",
+        fullName: "Pharmaceutics"
+    },
+    {
+        id: "PIOC&AC",
+        name: "PIOC&AC",
+        fullName: "Pharmaceutical Inorganic & Analytical Chemistry"
+    },
+    {
+        id: "P.COG",
+        name: "P.COG",
+        fullName: "Pharmacognosy"
+    },
+    {
+        id: "PHY.P",
+        name: "PHY.P",
+        fullName: "PHY.P Study Resources"
+    },
+    {
+        id: "PSYCH",
+        name: "Psychology",
+        fullName: "Psychology"
+    }
+];
+
+const categories = {
+    notes: {
+        title: "Subject Notes",
+        button: "Open Notes",
+        description: "Subject-wise notes"
+    },
+    questions: {
+        title: "Important Questions",
+        button: "View Questions",
+        description: "Important exam questions"
+    },
+    units: {
+        title: "Unit-wise Materials",
+        button: "Explore Units",
+        description: "Unit-wise study materials"
+    },
+    practicals: {
+        title: "Practical Materials",
+        button: "Open Practicals",
+        description: "Practical study resources"
+    },
+    books: {
+        title: "Reference Books",
+        button: "Explore Books",
+        description: "Books and references"
+    },
+    videos: {
+        title: "Video Lessons",
+        button: "Watch Videos",
+        description: "Subject video lessons"
+    }
+};
+
+let currentCategory = "";
+let currentSubject = "";
+
+function filterSubject(subject, button) {
+
+    document.querySelectorAll("#filters button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.querySelectorAll(".subject-card")
+        .forEach(card => {
+
+            if (
+                subject === "All" ||
+                card.dataset.name === subject
+            ) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+
+        });
+}
+
+function openCategory(category) {
+
+    currentCategory = category;
+    currentSubject = "";
+
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("detailPage").style.display = "block";
+
+    document.getElementById("detailTitle").innerText =
+        categories[category].title;
+
+    document.getElementById("detailSubtitle").innerText =
+        "Choose a subject";
+
+    showSubjectMaterials();
+}
+
+function openSubject(subject) {
+
+    currentSubject = subject;
+
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("detailPage").style.display = "block";
+
+    document.getElementById("detailTitle").innerText =
+        getSubjectName(subject);
+
+    document.getElementById("detailSubtitle").innerText =
+        "Choose a study category";
+
+    showSubjectCategories();
+}
+
+function getSubjectName(subject) {
+
+    const found = subjects.find(item => item.id === subject);
+
+    return found ? found.fullName : subject;
+}
+
+function showSubjectMaterials() {
+
+    const list = document.getElementById("materialList");
+
+    list.innerHTML = "";
+
+    subjects.forEach(subject => {
+
+        list.innerHTML += `
+            <div class="material-item">
+                <div>
+                    <h3>${subject.fullName}</h3>
+                    <p>${subject.name}</p>
+                </div>
+
+                <button class="material-btn"
+                    onclick="openMaterial('${subject.id}')">
+                    ${categories[currentCategory].button}
+                </button>
+            </div>
+        `;
+
+    });
+}
+
+function showSubjectCategories() {
+
+    const list = document.getElementById("materialList");
+
+    list.innerHTML = "";
+
+    Object.keys(categories).forEach(category => {
+
+        list.innerHTML += `
+            <div class="material-item">
+                <div>
+                    <h3>${categories[category].title}</h3>
+                    <p>${categories[category].description}</p>
+                </div>
+
+                <button class="material-btn"
+                    onclick="openSpecificCategory('${category}')">
+                    Explore
+                </button>
+            </div>
+        `;
+
+    });
+}
+
+function openSpecificCategory(category) {
+
+    currentCategory = category;
+
+    document.getElementById("detailTitle").innerText =
+        categories[category].title;
+
+    document.getElementById("detailSubtitle").innerText =
+        getSubjectName(currentSubject);
+
+    showMaterialDetails();
+}
+
+function openMaterial(subject) {
+
+    currentSubject = subject;
+
+    document.getElementById("detailTitle").innerText =
+        getSubjectName(subject);
+
+    document.getElementById("detailSubtitle").innerText =
+        categories[currentCategory].title;
+
+    showMaterialDetails();
+}
+
+function showMaterialDetails() {
+
+    const list = document.getElementById("materialList");
+
+    const subject = getSubjectName(currentSubject);
+
+    let items = [];
+
+    if (currentCategory === "notes") {
+        items = [
+            subject + " Complete Notes",
+            subject + " Chapter Notes",
+            subject + " Class Notes"
+        ];
+    }
+
+    else if (currentCategory === "questions") {
+        items = [
+            subject + " Important Questions",
+            subject + " Short Answer Questions",
+            subject + " Long Answer Questions",
+            subject + " Exam Preparation Questions"
+        ];
+    }
+
+    else if (currentCategory === "units") {
+        items = [
+            subject + " Unit 1",
+            subject + " Unit 2",
+            subject + " Unit 3",
+            subject + " Unit 4",
+            subject + " Unit 5"
+        ];
+    }
+
+    else if (currentCategory === "practicals") {
+        items = [
+            subject + " Practical Record",
+            subject + " Practical Manual",
+            subject + " Viva Questions"
+        ];
+    }
+
+    else if (currentCategory === "books") {
+        items = [
+            subject + " Reference Book 1",
+            subject + " Reference Book 2",
+            subject + " Recommended Textbooks"
+        ];
+    }
+
+    else if (currentCategory === "videos") {
+        items = [
+            subject + " Video Lesson 1",
+            subject + " Video Lesson 2",
+            subject + " Topic-wise Video Lessons"
+        ];
+    }
+
+    list.innerHTML = "";
+
+    items.forEach(item => {
+
+        list.innerHTML += `
+            <div class="material-item">
+                <div>
+                    <h3>${item}</h3>
+                    <p>Study resource</p>
+                </div>
+
+                <button class="material-btn"
+                    onclick="showNotUploaded()">
+                    ${categories[currentCategory].button}
+                </button>
+            </div>
+        `;
+
+    });
+
+}
+
+function showNotUploaded() {
+    alert("This study material has not been uploaded yet. It will be available soon.");
+}
+
+function closeDetail() {
+
+    document.getElementById("detailPage").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+}
+
+function goBack() {
+
+    const detail = document.getElementById("detailPage");
+
+    if (detail.style.display === "block") {
+        closeDetail();
+    } else {
+        window.location.href = "student-dashboard.html";
+    }
+}
+
+function searchMaterials() {
+
+    const value = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".subject-card")
+        .forEach(card => {
+
+            const name = card.innerText.toLowerCase();
+
+            if (name.includes(value)) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+
+        });
+
+}
+
+</script>
+
+</body>
+</html>
