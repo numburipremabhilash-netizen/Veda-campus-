@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications | VEDA CAMPUS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg,#080d24,#17113d,#090d22);
+    color: white;
+    padding-bottom: 35px;
+}
+
+header {
+    padding: 22px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.back {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ffffff25;
+    background: #ffffff12;
+    color: white;
+    border-radius: 14px;
+    font-size: 24px;
+}
+
+.header-text h2 {
+    font-size: 21px;
+}
+
+.header-text p {
+    color: #aaa8cf;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.container {
+    padding: 0 18px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.hero {
+    padding: 23px;
+    border-radius: 23px;
+    background: linear-gradient(125deg,#4931a6,#842dc1);
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px #0004;
+}
+
+.hero-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    font-size: 13px;
+    color: #eee7ff;
+    line-height: 1.6;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    padding: 17px;
+    border-radius: 18px;
+    background: #ffffff10;
+    border: 1px solid #ffffff18;
+}
+
+.stat-card p {
+    color: #aaa8ca;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font-size: 26px;
+    margin-top: 7px;
+}
+
+.section-title {
+    font-size: 17px;
+    margin: 20px 0 13px;
+}
+
+.filters {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter {
+    flex-shrink: 0;
+    padding: 10px 15px;
+    border-radius: 25px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    color: #d5d0ed;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.filter.active {
+    background: #7545d7;
+    color: white;
+    border-color: #a77aff;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0 15px;
+    gap: 10px;
+}
+
+.actions span {
+    font-size: 13px;
+    color: #aaa8ca;
+}
+
+.mark-btn {
+    background: #7545d7;
+    color: white;
+    border: none;
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 11px;
+}
+
+.notification {
+    display: flex;
+    gap: 13px;
+    padding: 16px;
+    border-radius: 18px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff15;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.notification.unread {
+    background: #7545d71c;
+    border-color: #9a70ee55;
+}
+
+.notify-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #ffffff14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.notify-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notify-content h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.notify-content p {
+    color: #bbb8d4;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.notify-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.notify-meta small {
+    color: #8986aa;
+    font-size: 10px;
+}
+
+.read-btn {
+    border: 1px solid #ffffff25;
+    background: #ffffff10;
+    color: #dcd5ff;
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 10px;
+}
+
+.unread-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #b58aff;
+    position: absolute;
+    right: 13px;
+    top: 13px;
+}
+
+.empty {
+    display: none;
+    text-align: center;
+    padding: 35px 10px;
+    color: #aaa8ca;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #777695;
+    font-size: 11px;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button class="back" onclick="history.back()">‹</button>
+    <div class="header-text">
+        <h2>Notifications</h2>
+        <p>VEDA CAMPUS · Updates & Announcements</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="hero">
+        <div class="hero-icon">🔔</div>
+        <h1>Stay Updated!</h1>
+        <p>
+            Never miss important college announcements,
+            examination updates and academic notifications.
+        </p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Notifications</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Unread Notifications</p>
+            <h2 id="unreadCount">0</h2>
+        </div>
+
+    </div>
+
+    <h3 class="section-title">Notification Categories</h3>
+
+    <div class="filters">
+
+        <button class="filter active"
+        onclick="filterCategory('all',this)">All</button>
+
+        <button class="filter"
+        onclick="filterCategory('college',this)">College</button>
+
+        <button class="filter"
+        onclick="filterCategory('exam',this)">Exams</button>
+
+        <button class="filter"
+        onclick="filterCategory('timetable',this)">Timetable</button>
+
+        <button class="filter"
+        onclick="filterCategory('attendance',this)">Attendance</button>
+
+        <button class="filter"
+        onclick="filterCategory('assignment',this)">Assignments</button>
+
+        <button class="filter"
+        onclick="filterCategory('circular',this)">Circulars</button>
+
+    </div>
+
+    <div class="actions">
+        <span id="listTitle">All Notifications</span>
+        <button class="mark-btn" onclick="markAllRead()">
+            Mark All as Read
+        </button>
+    </div>
+
+    <div id="notificationList"></div>
+
+    <div class="empty" id="emptyMessage">
+        No notifications found.
+    </div>
+
+</div>
+
+<footer>
+    © 2026 VEDA CAMPUS · Student Portal
+</footer>
+
+<script>
+
+const notifications = [
+
+    {
+        id: 1,
+        category: "college",
+        icon: "📢",
+        title: "Welcome to VEDA CAMPUS",
+        message: "Welcome to the VEDA CAMPUS student portal. Stay connected for college updates and academic information.",
+        date: "05 Dec 2026",
+        time: "09:00 AM"
+    },
+
+    {
+        id: 2,
+        category: "exam",
+        icon: "📝",
+        title: "Examination Updates",
+        message: "Check the examination section regularly for internal assessment and semester examination announcements.",
+        date: "05 Dec 2026",
+        time: "10:30 AM"
+    },
+
+    {
+        id: 3,
+        category: "timetable",
+        icon: "📅",
+        title: "Timetable Information",
+        message: "Students can check their class timetable through the My Timetable section.",
+        date: "04 Dec 2026",
+        time: "11:00 AM"
+    },
+
+    {
+        id: 4,
+        category: "attendance",
+        icon: "📊",
+        title: "Attendance Reminder",
+        message: "Regularly check your subject-wise attendance report through the My Attendance section.",
+        date: "04 Dec 2026",
+        time: "01:00 PM"
+    },
+
+    {
+        id: 5,
+        category: "assignment",
+        icon: "📚",
+        title: "Study Materials Update",
+        message: "Visit Study Materials to explore subject notes, unit-wise resources and practical materials.",
+        date: "03 Dec 2026",
+        time: "10:00 AM"
+    },
+
+    {
+        id: 6,
+        category: "circular",
+        icon: "📄",
+        title: "College Circulars",
+        message: "Important college circulars and official announcements will be available in this section.",
+        date: "03 Dec 2026",
+        time: "02:00 PM"
+    }
+
+];
+
+const STORAGE_KEY = "vedaReadNotifications";
+
+let readNotifications = JSON.parse(
+    localStorage.getItem(STORAGE_KEY) || "[]"
+);
+
+let currentCategory = "all";
+
+function updateStats() {
+
+    document.getElementById("totalCount").innerText =
+        notifications.length;
+
+    let unread = notifications.filter(item =>
+        !readNotifications.includes(item.id)
+    ).length;
+
+    document.getElementById("unreadCount").innerText = unread;
+}
+
+function renderNotifications() {
+
+    const list = document.getElementById("notificationList");
+
+    list.innerHTML = "";
+
+    let filtered = notifications.filter(item => {
+
+        return currentCategory === "all" ||
+        item.category === currentCategory;
+
+    });
+
+    document.getElementById("listTitle").innerText =
+        currentCategory === "all"
+        ? "All Notifications"
+        : currentCategory.charAt(0).toUpperCase() +
+          currentCategory.slice(1) + " Notifications";
+
+    if (filtered.length === 0) {
+
+        document.getElementById("emptyMessage").style.display = "block";
+        updateStats();
+        return;
+
+    }
+
+    document.getElementById("emptyMessage").style.display = "none";
+
+    filtered.forEach(item => {
+
+        let isRead = readNotifications.includes(item.id);
+
+        let card = document.createElement("div");
+
+        card.className = "notification" +
+            (isRead ? "" : " unread");
+
+        card.innerHTML = `
+
+            ${!isRead ? '<div class="unread-dot"></div>' : ''}
+
+            <div class="notify-icon">
+                ${item.icon}
+            </div>
+
+            <div class="notify-content">
+
+                <h3>${item.title}</h3>
+
+                <p>${item.message}</p>
+
+                <div class="notify-meta">
+
+                    <small>${item.date} · ${item.time}</small>
+
+                    <button class="read-btn">
+                        ${isRead ? "Read" : "Mark Read"}
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        card.querySelector(".read-btn").onclick = () => {
+
+            markRead(item.id);
+
+        };
+
+        list.appendChild(card);
+
+    });
+
+    updateStats();
+}
+
+function markRead(id) {
+
+    if (!readNotifications.includes(id)) {
+
+        readNotifications.push(id);
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(readNotifications)
+        );
+
+    }
+
+    renderNotifications();
+}
+
+function markAllRead() {
+
+    notifications.forEach(item => {
+
+        if (!readNotifications.includes(item.id)) {
+            readNotifications.push(item.id);
+        }
+
+    });
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(readNotifications)
+    );
+
+    renderNotifications();
+}
+
+function filterCategory(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".filter").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    renderNotifications();
+}
+
+renderNotifications();
+
+</script>
+
+</body>
+</html>
