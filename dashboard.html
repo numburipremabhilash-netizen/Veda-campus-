@@ -1,871 +1,915 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VEDA COLLEGE OF PHARMACY - Student Dashboard</title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDA </title>
+<meta name="theme-color" content="#10102d">
 
+<style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
-    background: #f1f4f9;
-}
-
-header {
-    background: #142d4e;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
     color: white;
-    padding: 22px;
-    text-align: center;
+    background: linear-gradient(135deg,#090d2b,#25205a,#391b68);
+    padding-bottom: 90px;
+    transition: background .4s;
 }
 
-header p {
-    margin-top: 7px;
-    color: #d5e4f7;
+body[data-theme="ai"] {
+    background: linear-gradient(135deg,#160c36,#382078,#087b91);
+}
+
+body[data-theme="games"] {
+    background: linear-gradient(135deg,#080c24,#25205a,#631c78);
+}
+
+body[data-theme="streak"] {
+    background: linear-gradient(135deg,#321344,#71305c,#d46b30);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 17px;
+}
+
+.logo-area h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.logo-area p {
+    font-size: 11px;
+    opacity: .75;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+.profile-button {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.4);
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
 }
 
 .container {
-    max-width: 1100px;
+    width: 100%;
+    max-width: 850px;
     margin: auto;
-    padding: 25px 15px;
+    padding: 0 15px;
 }
 
-.welcome {
-    background: linear-gradient(135deg,#173b65,#3475a9);
+.page {
+    display: none;
+    animation: appear .3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(8px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.glass {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.13);
+    border-radius: 19px;
+}
+
+.welcome-card {
+    padding: 23px 20px;
+    margin-bottom: 22px;
+    background: linear-gradient(
+        120deg,
+        rgba(125,90,255,.35),
+        rgba(255,255,255,.08)
+    );
+}
+
+.welcome-card p {
+    font-size: 13px;
+    opacity: .8;
+    margin-bottom: 7px;
+}
+
+.welcome-card h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.welcome-card small {
+    opacity: .8;
+}
+
+.section-title {
+    font-size: 19px;
+    margin: 23px 0 15px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px;
+}
+
+.service-card {
+    min-height: 112px;
+    padding: 17px 13px;
+    text-align: left;
     color: white;
-    padding: 30px;
-    border-radius: 12px;
-    margin-bottom: 25px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 17px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: .2s;
 }
 
-.welcome h2 {
+.service-card:active {
+    transform: scale(.97);
+}
+
+.service-icon {
+    font-size: 25px;
     margin-bottom: 10px;
 }
 
-.profile {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+.service-card h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
 }
 
-.profile h2 {
-    color: #173b65;
-    margin-bottom: 18px;
+.service-card p {
+    font-size: 11px;
+    opacity: .72;
+    line-height: 1.4;
 }
 
-.profile p {
-    margin: 12px 0;
-    color: #444;
-    word-break: break-word;
+.info-card {
+    margin-top: 20px;
+    padding: 18px;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-    gap: 18px;
+.info-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
 }
 
-.card {
-    background: white;
-    padding: 25px;
-    text-align: center;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+.info-card p {
+    font-size: 13px;
+    opacity: .8;
+    line-height: 1.6;
 }
 
-.card h3 {
-    color: #173b65;
-    margin-bottom: 12px;
+/* PROFILE */
+
+.profile-card {
+    padding: 20px;
+    margin-bottom: 20px;
 }
 
-.card p {
-    color: #777;
-    line-height: 1.5;
+.profile-card h2 {
+    margin-bottom: 16px;
 }
 
-.timetable-option {
-    border: 2px solid #173b65;
-    cursor: pointer;
-    width: 100%;
-    transition: 0.2s;
-}
-
-.timetable-option:hover {
-    background: #e5eef9;
-    transform: translateY(-3px);
-}
-
-.timetable-option h3 {
-    color: #173b65;
-}
-
-/* TIMETABLE PAGE */
-
-.timetable-section {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-    margin-bottom: 25px;
-}
-
-.timetable-section h2 {
-    text-align: center;
-    color: #173b65;
-    margin-bottom: 22px;
-}
-
-.timetable-title {
-    text-align: center;
-    margin-bottom: 22px;
-    color: #173b65;
-    line-height: 1.8;
-}
-
-.timetable-title p {
-    color: #666;
-}
-
-.back-btn {
-    background: #173b65;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 7px;
-    margin-bottom: 25px;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-.back-btn:hover {
-    background: #3475a9;
-}
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    min-width: 750px;
-    border-collapse: collapse;
-    text-align: center;
-}
-
-th, td {
-    border: 1px solid #cbd5e1;
-    padding: 14px 10px;
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,.15);
     font-size: 13px;
 }
 
-th {
-    background: #173b65;
+.profile-row span:first-child {
+    opacity: .7;
+}
+
+.profile-row span:last-child {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 13px;
     color: white;
+    background: rgba(255,75,75,.25);
+    border: 1px solid rgba(255,120,120,.4);
+    border-radius: 12px;
+    margin-top: 18px;
 }
 
-.day {
-    background: #e5eef9;
-    color: #173b65;
-    font-weight: bold;
+/* TIMETABLE */
+
+.back-button {
+    background: rgba(255,255,255,.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-bottom: 17px;
 }
 
-.break {
-    background: #fff3cd;
-    color: #856404;
-    font-weight: bold;
+.timetable-heading {
+    margin-bottom: 17px;
 }
 
-.lunch {
-    background: #fce4d6;
-    color: #9c3d10;
-    font-weight: bold;
+.timetable-heading h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
 }
 
-.lab {
-    background: #e0f2fe;
-    color: #075985;
-    font-weight: bold;
+.timetable-heading p {
+    font-size: 12px;
+    opacity: .7;
 }
 
-.sports {
-    background: #dcfce7;
-    color: #166534;
-    font-weight: bold;
+.day-card {
+    padding: 16px;
+    margin-bottom: 14px;
 }
 
-.subject-details {
-    margin-top: 30px;
+.day-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #d9d0ff;
 }
 
-.subject-details h3 {
-    color: #173b65;
+.period-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.period-row:last-child {
+    border-bottom: none;
+}
+
+.period-time {
+    flex: 0 0 75px;
+    font-size: 11px;
+    opacity: .7;
+    padding-top: 2px;
+}
+
+.period-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.period-details strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.period-details small {
+    display: block;
+    font-size: 11px;
+    opacity: .7;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.break-row {
+    background: rgba(255,255,255,.08);
+    border-radius: 9px;
+    padding: 10px;
+}
+
+.break-row .period-details strong {
+    color: #ffe19a;
+}
+
+/* FEATURE PAGES */
+
+.feature-page {
+    padding: 25px 20px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.big-icon {
+    font-size: 45px;
     margin-bottom: 15px;
 }
 
-.subject-details p {
-    padding: 12px 5px;
-    border-bottom: 1px solid #eee;
-    color: #444;
-    line-height: 1.6;
+.feature-page h2 {
+    margin-bottom: 10px;
 }
 
-.notice {
-    background: #eef5ff;
-    border-left: 4px solid #173b65;
-    padding: 15px;
-    margin-top: 20px;
-    color: #444;
+.feature-page p {
+    font-size: 13px;
     line-height: 1.6;
+    opacity: .8;
 }
 
-.logout {
-    display: block;
-    width: 180px;
-    margin: 30px auto;
-    padding: 14px;
-    background: #d62828;
-    color: white;
+/* BOTTOM NAV */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(12,12,42,.82);
+    border-top: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    z-index: 100;
+}
+
+.nav-item {
+    background: transparent;
+    color: rgba(255,255,255,.65);
+    font-size: 11px;
+    padding: 5px 2px;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
 }
 
-footer {
-    background: #142d4e;
+.nav-icon {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
     color: white;
-    text-align: center;
-    padding: 20px;
-    line-height: 1.8;
+    font-weight: bold;
 }
 
-[hidden] {
-    display: none !important;
+@media(min-width:600px) {
+    .services-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
 }
 
-@media(max-width:600px) {
-
-    .container {
-        padding: 18px 12px;
+@media(max-width:360px) {
+    .period-time {
+        flex-basis: 65px;
+        font-size: 10px;
     }
 
-    .welcome {
-        padding: 25px;
+    .period-details strong {
+        font-size: 12px;
     }
 
-    .profile,
-    .timetable-section {
-        padding: 18px;
+    .service-card {
+        padding: 14px 11px;
     }
-
 }
+</style>
+</head>
 
-</style></head><body><header>
-    <h1>VEDA COLLEGE OF PHARMACY</h1>
-    <p>Student Dashboard</p>
-</header><div class="container"><!-- DASHBOARD VIEW -->
+<body data-theme="home">
 
-<div id="dashboardView">
-
-    <div class="welcome">
-
-        <h2>
-            Welcome, <span id="studentName">Student</span>!
-        </h2>
-
-        <p>Welcome to your digital campus portal.</p>
-
+<header class="header">
+    <div class="logo-area">
+        <h2>VEDA CAMPUS</h2>
+        <p>VEDA COLLEGE OF PHARMACY</p>
     </div>
 
+    <button class="profile-button" onclick="showPage('profilePage')">
+        <span id="profileInitial">S</span>
+    </button>
+</header>
 
-    <!-- STUDENT PROFILE -->
+<main class="container">
 
-    <div class="profile">
+<!-- HOME -->
 
-        <h2>Student Profile</h2>
+<section id="homePage" class="page active">
 
-        <p><b>Name:</b> <span id="name">Loading...</span></p>
-
-        <p><b>Student ID:</b> <span id="studentId">Loading...</span></p>
-
-        <p><b>Email:</b> <span id="email">Loading...</span></p>
-
-        <p><b>Phone:</b> <span id="phone">Loading...</span></p>
-
-        <p><b>Course:</b> <span id="course">Loading...</span></p>
-
-        <p><b>Year:</b> <span id="year">Loading...</span></p>
-
+    <div class="welcome-card glass">
+        <p>WELCOME BACK</p>
+        <h2>Hello, <span id="studentName">Student</span></h2>
+        <small>Your campus. Your learning. Your future.</small>
     </div>
 
+    <h3 class="section-title">Student Services</h3>
 
-    <!-- DASHBOARD OPTIONS -->
+    <div class="services-grid">
 
-    <div class="cards">
-
-        <!-- FIRST OPTION -->
-
-        <button
-            class="card timetable-option"
-            id="openTimetableBtn"
-            type="button">
-
+        <button class="service-card" onclick="showPage('timetablePage')">
+            <div class="service-icon">📅</div>
             <h3>My Timetable</h3>
-
-            <p>View your weekly class timetable.</p>
-
+            <p>View your weekly class schedule</p>
         </button>
 
+        <button class="service-card" onclick="openService('attendance.html')">
+            <div class="service-icon">📊</div>
+            <h3>My Attendance</h3>
+            <p>Check your attendance report</p>
+        </button>
 
-        <div class="card">
-
-            <h3>Attendance</h3>
-
-            <p>Check your attendance details.</p>
-
-        </div>
-
-
-        <div class="card">
-
+        <button class="service-card" onclick="openService('study-materials.html')">
+            <div class="service-icon">📚</div>
             <h3>Study Materials</h3>
+            <p>Notes and learning resources</p>
+        </button>
 
-            <p>Access your academic notes.</p>
+        <button class="service-card" onclick="openService('digital-library.html')">
+            <div class="service-icon">📖</div>
+            <h3>Digital Library</h3>
+            <p>Explore digital textbooks</p>
+        </button>
 
-        </div>
+        <button class="service-card" onclick="openService('question-papers.html')">
+            <div class="service-icon">📝</div>
+            <h3>Previous Papers</h3>
+            <p>Practice previous question papers</p>
+        </button>
 
+        <button class="service-card" onclick="openService('important-questions.html')">
+            <div class="service-icon">⭐</div>
+            <h3>Important Questions</h3>
+            <p>Prepare important exam topics</p>
+        </button>
 
-        <div class="card">
+        <button class="service-card" onclick="openService('gallery.html')">
+            <div class="service-icon">🖼️</div>
+            <h3>College Gallery</h3>
+            <p>Explore campus memories</p>
+        </button>
 
-            <h3>Examination Results</h3>
-
-            <p>Check your examination results.</p>
-
-        </div>
-
-
-        <div class="card">
-
-            <h3>Student Information</h3>
-
-            <p>View your academic information.</p>
-
-        </div>
+        <button class="service-card" onclick="openService('notifications.html')">
+            <div class="service-icon">🔔</div>
+            <h3>Notifications</h3>
+            <p>College updates and announcements</p>
+        </button>
 
     </div>
 
-
-    <button class="logout" id="logoutBtn">
-        LOGOUT
-    </button>
-
-</div>
-
-
-<!-- SEPARATE TIMETABLE PAGE -->
-
-<div class="timetable-section" id="timetablePage" hidden>
-
-    <button class="back-btn" id="backToDashboardBtn">
-        ← Back to Dashboard
-    </button>
-
-    <h2>My Timetable</h2>
-
-    <div id="timetableList">
-        Loading timetable...
+    <div class="info-card glass">
+        <h3>Welcome to VEDA CAMPUS</h3>
+        <p>
+            Your student portal for timetable, attendance,
+            study materials and college updates.
+        </p>
     </div>
 
-</div>
+</section>
 
-</div><footer><p>VEDA CAMPUS - Veda College of Pharmacy</p>
 
-<p>© 2026 All Rights Reserved</p>
+<!-- TIMETABLE -->
 
-</footer><script type="module">
+<section id="timetablePage" class="page">
 
-import {
-    initializeApp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    <button class="back-button" onclick="showPage('homePage')">
+        ← Back to Student Services
+    </button>
 
+    <div class="timetable-heading">
+        <h2>My Timetable</h2>
+        <p>Weekly class schedule</p>
+        <p id="timetableYear" style="margin-top:6px;"></p>
+    </div>
+
+    <div id="timetableContainer"></div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profilePage" class="page">
+
+    <button class="back-button" onclick="showPage('homePage')">
+        ← Back
+    </button>
+
+    <div class="profile-card glass">
+        <h2>Student Profile</h2>
+
+        <div class="profile-row">
+            <span>Full Name</span>
+            <span id="name">Loading...</span>
+        </div>
+
+        <div class="profile-row">
+            <span>Email</span>
+            <span id="email">Loading...</span>
+        </div>
+
+        <div class="profile-row">
+            <span>Phone</span>
+            <span id="phone">Loading...</span>
+        </div>
+
+        <div class="profile-row">
+            <span>Course</span>
+            <span id="course">Loading...</span>
+        </div>
+
+        <div class="profile-row">
+            <span>Year</span>
+            <span id="year">Loading...</span>
+        </div>
+
+        <div class="profile-row">
+            <span>Username</span>
+            <span id="username">Loading...</span>
+        </div>
+
+        <button class="logout-button" onclick="logout()">
+            Logout
+        </button>
+    </div>
+
+</section>
+
+
+<!-- AI -->
+
+<section id="aiPage" class="page">
+    <div class="feature-page glass">
+        <div class="big-icon">🤖</div>
+        <h2>VEDA AI Tutor</h2>
+        <p>
+            Your pharmacy learning assistant.
+            Ask questions about Pharmaceutics, Chemistry,
+            Pharmacognosy and other pharmacy subjects.
+        </p>
+        <br>
+        <p>AI Tutor feature will be connected soon.</p>
+    </div>
+</section>
+
+
+<!-- GAMES -->
+
+<section id="gamesPage" class="page">
+    <div class="feature-page glass">
+        <div class="big-icon">🎮</div>
+        <h2>Learning Games</h2>
+        <p>
+            Test your pharmacy knowledge with quizzes,
+            daily challenges and educational games.
+        </p>
+        <br>
+        <p>Learning games will be available soon.</p>
+    </div>
+</section>
+
+
+<!-- STREAK -->
+
+<section id="streakPage" class="page">
+    <div class="feature-page glass">
+        <div class="big-icon">🔥</div>
+        <h2>Study Streak</h2>
+        <p>
+            Build your daily study habit.
+            Track study time, daily goals and achievements.
+        </p>
+        <br>
+        <p>Study tracker will be available soon.</p>
+    </div>
+</section>
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <button class="nav-item active" onclick="showPage('homePage','home')">
+        <span class="nav-icon">⌂</span>
+        HOME
+    </button>
+
+    <button class="nav-item" onclick="showPage('aiPage','ai')">
+        <span class="nav-icon">✦</span>
+        AI
+    </button>
+
+    <button class="nav-item" onclick="showPage('gamesPage','games')">
+        <span class="nav-icon">🎮</span>
+        GAMES
+    </button>
+
+    <button class="nav-item" onclick="showPage('streakPage','streak')">
+        <span class="nav-icon">🔥</span>
+        STREAK
+    </button>
+
+</nav>
+
+
+<!-- NORMAL JAVASCRIPT: NAVIGATION AND TIMETABLE -->
+
+<script>
+
+function showPage(pageId, theme) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    document.body.dataset.theme = theme || "home";
+
+    document.querySelectorAll(".nav-item").forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+    const navMap = {
+        homePage: 0,
+        aiPage: 1,
+        gamesPage: 2,
+        streakPage: 3
+    };
+
+    if (navMap[pageId] !== undefined) {
+        document.querySelectorAll(".nav-item")[navMap[pageId]]
+            .classList.add("active");
+    }
+
+    window.scrollTo(0,0);
+}
+
+
+function openService(page) {
+    window.location.href = page;
+}
+
+
+const timetable = [
+{
+    day:"Monday",
+    periods:[
+        ["9:00 - 10:00","CEU","Pharmaceutics"],
+        ["10:00 - 11:00","P.COG","Pharmacognosy"],
+        ["11:00 - 11:15","BREAK","Short Break"],
+        ["11:15 - 12:15","PIOC&AC","Pharmaceutical Inorganic & Analytical Chemistry"],
+        ["12:15 - 1:00","LUNCH","Lunch Break"],
+        ["1:00 - 4:00","HAP-A LAB / P.COG-B LAB","Practical Session"]
+    ]
+},
+{
+    day:"Tuesday",
+    periods:[
+        ["9:00 - 10:00","PIOC&AC","Pharmaceutical Inorganic & Analytical Chemistry"],
+        ["10:00 - 11:00","CEU","Pharmaceutics"],
+        ["11:00 - 11:15","BREAK","Short Break"],
+        ["11:15 - 12:15","HAP","Human Anatomy and Physiology"],
+        ["12:15 - 1:00","LUNCH","Lunch Break"],
+        ["1:00 - 4:00","HAP-B LAB / P.COG-A LAB","Practical Session"]
+    ]
+},
+{
+    day:"Wednesday",
+    periods:[
+        ["9:00 - 10:00","HAP","Human Anatomy and Physiology"],
+        ["10:00 - 11:00","PIOC&AC","Pharmaceutical Inorganic & Analytical Chemistry"],
+        ["11:00 - 11:15","BREAK","Short Break"],
+        ["11:15 - 12:15","PSYCH","Psychology"],
+        ["12:15 - 1:00","LUNCH","Lunch Break"],
+        ["1:00 - 4:00","CEU-A LAB / PIOC-B LAB","Practical Session"]
+    ]
+},
+{
+    day:"Thursday",
+    periods:[
+        ["9:00 - 10:00","CEU","Pharmaceutics"],
+        ["10:00 - 11:00","HAP","Human Anatomy and Physiology"],
+        ["11:00 - 11:15","BREAK","Short Break"],
+        ["11:15 - 12:15","P.COG","Pharmacognosy"],
+        ["12:15 - 1:00","LUNCH","Lunch Break"],
+        ["1:00 - 4:00","CEU-B LAB / PIOC-A LAB","Practical Session"]
+    ]
+},
+{
+    day:"Friday",
+    periods:[
+        ["9:00 - 10:00","P.COG","Pharmacognosy"],
+        ["10:00 - 11:00","PHY.P","Python Programming"],
+        ["11:00 - 11:15","BREAK","Short Break"],
+        ["11:15 - 12:15","SEMINAR","Seminar"],
+        ["12:15 - 1:00","LUNCH","Lunch Break"],
+        ["1:00 - 4:00","PSYCH","Psychology"]
+    ]
+},
+{
+    day:"Saturday",
+    periods:[
+        ["9:00 - 10:00","HAP","Human Anatomy and Physiology"],
+        ["10:00 - 11:00","PHY.P","Python Programming"],
+        ["11:00 - 11:15","BREAK","Short Break"],
+        ["11:15 - 12:15","TUT / LIB","Tutorial / Library"],
+        ["12:15 - 1:00","LUNCH","Lunch Break"],
+        ["1:00 - 4:00","SPORTS","Sports"]
+    ]
+}
+];
+
+
+const faculty = {
+    "HAP":"V. Hemanth",
+    "CEU":"A.T. Reddy",
+    "PIOC&AC":"N. Raja Kumari",
+    "P.COG":"B.V. Ramana",
+    "PSYCH":"Nayab Rasool",
+    "PHY.P":"V.V. Reddy"
+};
+
+
+function loadTimetable() {
+
+    const container = document.getElementById("timetableContainer");
+
+    container.innerHTML = "";
+
+    timetable.forEach(function(dayData) {
+
+        const dayCard = document.createElement("div");
+        dayCard.className = "day-card glass";
+
+        let html = '<h3 class="day-title">' + dayData.day + '</h3>';
+
+        dayData.periods.forEach(function(period) {
+
+            const code = period[1];
+
+            const isBreak = code === "BREAK" || code === "LUNCH";
+
+            const teacher = faculty[code];
+
+            html += `
+                <div class="period-row ${isBreak ? "break-row" : ""}">
+                    <div class="period-time">${period[0]}</div>
+                    <div class="period-details">
+                        <strong>${period[1]}</strong>
+                        <small>${period[2]}</small>
+                        ${teacher && !isBreak ? `<small>Faculty: ${teacher}</small>` : ""}
+                    </div>
+                </div>
+            `;
+
+        });
+
+        dayCard.innerHTML = html;
+        container.appendChild(dayCard);
+
+    });
+
+}
+
+loadTimetable();
+
+
+// LOGOUT FUNCTION
+
+async function logout() {
+
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    if (window.firebaseLogout) {
+        await window.firebaseLogout();
+    } else {
+        window.location.href = "login.html";
+    }
+
+}
+
+</script>
+
+
+<!-- FIREBASE: STUDENT PROFILE AND AUTHENTICATION -->
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
     getAuth,
     onAuthStateChanged,
     signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
+} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
     getFirestore,
     doc,
     getDoc
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+} from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-
-/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
-
     apiKey: "AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
-
     authDomain: "veda-campus-febaf.firebaseapp.com",
-
     projectId: "veda-campus-febaf",
-
     storageBucket: "veda-campus-febaf.firebasestorage.app",
-
     messagingSenderId: "936660734120",
-
     appId: "1:936660734120:web:3275da2767f8066c4c329d",
-
     measurementId: "G-YC5ZXCX6S7"
-
 };
 
-
 const app = initializeApp(firebaseConfig);
-
 const auth = getAuth(app);
-
 const db = getFirestore(app);
 
 
-/* YEAR MATCHING */
+window.firebaseLogout = async function() {
+    await signOut(auth);
+    window.location.replace("login.html");
+};
 
-function normalizeYear(value) {
 
-    const text = String(value || "")
-        .toLowerCase()
-        .trim();
-
-    if (/^(1st|first|1)\s*(year)?$/.test(text)) {
-        return "1st Year";
-    }
-
-    if (/^(2nd|second|2)\s*(year)?$/.test(text)) {
-        return "2nd Year";
-    }
-
-    if (/^(3rd|third|3)\s*(year)?$/.test(text)) {
-        return "3rd Year";
-    }
-
-    if (/^(4th|fourth|4)\s*(year)?$/.test(text)) {
-        return "4th Year";
-    }
-
-    return text;
-
-}
-
-
-/* LOAD TIMETABLE */
-
-function loadTimetable(year) {
-
-    const timetableList =
-        document.getElementById("timetableList");
-
-
-    if (normalizeYear(year) !== "1st Year") {
-
-        timetableList.innerHTML = `
-
-            <div class="notice">
-
-                Timetable is currently available
-                for B.Pharmacy 1st Year students only.
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    timetableList.innerHTML = `
-
-        <div class="timetable-title">
-
-            <h3>B.PHARMACY - I SEM</h3>
-
-            <h3>CLASS TIME TABLE</h3>
-
-            <p>Academic Year 2026-27</p>
-
-            <p>VEDA COLLEGE OF PHARMACY</p>
-
-        </div>
-
-
-        <div class="table-container">
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>Day</th>
-
-                    <th>10:00 - 10:55</th>
-
-                    <th>10:55 - 11:50</th>
-
-                    <th>11:50 - 12:05</th>
-
-                    <th>12:05 - 01:00</th>
-
-                    <th>01:00 - 02:00</th>
-
-                    <th>Afternoon Schedule</th>
-
-                </tr>
-
-            </thead>
-
-
-            <tbody>
-
-                <tr>
-
-                    <td class="day">Monday</td>
-
-                    <td>CEU</td>
-
-                    <td>P.COG</td>
-
-                    <td class="break">BREAK</td>
-
-                    <td>PIOC&AC</td>
-
-                    <td class="lunch">LUNCH</td>
-
-                    <td class="lab">
-                        HAP-A LAB / P.COG-B LAB
-                    </td>
-
-                </tr>
-
-
-                <tr>
-
-                    <td class="day">Tuesday</td>
-
-                    <td>PIOC&AC</td>
-
-                    <td>CEU</td>
-
-                    <td class="break">BREAK</td>
-
-                    <td>HAP</td>
-
-                    <td class="lunch">LUNCH</td>
-
-                    <td class="lab">
-                        HAP-B LAB / P.COG-A LAB
-                    </td>
-
-                </tr>
-
-
-                <tr>
-
-                    <td class="day">Wednesday</td>
-
-                    <td>HAP</td>
-
-                    <td>PIOC&AC</td>
-
-                    <td class="break">BREAK</td>
-
-                    <td>PSYCH</td>
-
-                    <td class="lunch">LUNCH</td>
-
-                    <td class="lab">
-                        CEU-A LAB / PIOC-B LAB
-                    </td>
-
-                </tr>
-
-
-                <tr>
-
-                    <td class="day">Thursday</td>
-
-                    <td>CEU</td>
-
-                    <td>HAP</td>
-
-                    <td class="break">BREAK</td>
-
-                    <td>P.COG</td>
-
-                    <td class="lunch">LUNCH</td>
-
-                    <td class="lab">
-                        CEU-B LAB / PIOC-A LAB
-                    </td>
-
-                </tr>
-
-
-                <tr>
-
-                    <td class="day">Friday</td>
-
-                    <td>P.COG</td>
-
-                    <td>PHY.P</td>
-
-                    <td class="break">BREAK</td>
-
-                    <td>SEMINAR</td>
-
-                    <td class="lunch">LUNCH</td>
-
-                    <td>PSYCH</td>
-
-                </tr>
-
-
-                <tr>
-
-                    <td class="day">Saturday</td>
-
-                    <td>HAP</td>
-
-                    <td>PHY.P</td>
-
-                    <td class="break">BREAK</td>
-
-                    <td>TUT/LIB</td>
-
-                    <td class="lunch">LUNCH</td>
-
-                    <td class="sports">SPORTS</td>
-
-                </tr>
-
-            </tbody>
-
-        </table>
-
-        </div>
-
-
-        <!-- FACULTY DETAILS -->
-
-        <div class="subject-details">
-
-            <h3>Subject & Faculty Details</h3>
-
-            <p>
-                <b>HAP:</b>
-                Human Anatomy and Physiology
-                — V. Hemanth
-            </p>
-
-            <p>
-                <b>CEU:</b>
-                Pharmaceutics
-                — A.T. Reddy
-            </p>
-
-            <p>
-                <b>PIOC&AC:</b>
-                Pharmaceutical Inorganic & Analytical Chemistry
-                — N. Raja Kumari
-            </p>
-
-            <p>
-                <b>P.COG:</b>
-                Pharmacognosy
-                — B.V. Ramana
-            </p>
-
-            <p>
-                <b>PSYCH:</b>
-                Psychology
-                — Nayab Rasool
-            </p>
-
-            <p>
-                <b>PHY.P:</b>
-                Python Programming
-                — V.V. Reddy
-            </p>
-
-        </div>
-
-
-        <div class="notice">
-
-            <b>Important:</b>
-
-            Please follow the official college timetable.
-            Practical batches A and B are displayed separately.
-
-        </div>
-
-    `;
-
-}
-
-
-/* OPEN TIMETABLE */
-
-document.getElementById("openTimetableBtn")
-.addEventListener("click", () => {
-
-    document.getElementById("dashboardView").hidden = true;
-
-    document.getElementById("timetablePage").hidden = false;
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});
-
-
-/* BACK TO DASHBOARD */
-
-document.getElementById("backToDashboardBtn")
-.addEventListener("click", () => {
-
-    document.getElementById("timetablePage").hidden = true;
-
-    document.getElementById("dashboardView").hidden = false;
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});
-
-
-/* STUDENT LOGIN AND PROFILE */
-
-onAuthStateChanged(auth, async (user) => {
+onAuthStateChanged(auth, async function(user) {
 
     if (!user) {
-
-        window.location.href = "login.html";
-
+        window.location.replace("login.html");
         return;
-
     }
-
-
-    document.getElementById("email").innerText =
-        user.email || "";
-
 
     try {
 
-        const docRef =
-            doc(db, "students", user.uid);
+        const studentRef = doc(db,"students",user.uid);
+        const studentSnap = await getDoc(studentRef);
 
-
-        const docSnap =
-            await getDoc(docRef);
-
-
-        if (docSnap.exists()) {
-
-            const student = docSnap.data();
-
-
-            document.getElementById("studentName").innerText =
-                student.name || "Student";
-
-
-            document.getElementById("name").innerText =
-                student.name || "";
-
-
-            document.getElementById("studentId").innerText =
-                student.studentId || "";
-
-
-            document.getElementById("phone").innerText =
-                student.phone || "";
-
-
-            document.getElementById("course").innerText =
-                student.course || "";
-
-
-            document.getElementById("year").innerText =
-                student.year || "";
-
-
-            loadTimetable(student.year);
-
-
-        } else {
-
-            document.getElementById("studentName").innerText =
-                "Student";
-
-
-            document.getElementById("name").innerText =
-                "Profile not found";
-
-
-            document.getElementById("timetableList").innerText =
-                "Student profile not found.";
-
+        if (!studentSnap.exists()) {
+            alert("Student profile not found.");
+            return;
         }
 
+        const student = studentSnap.data();
 
-    } catch (error) {
+        const fullName = student.name || "Student";
 
-        document.getElementById("name").innerText =
-            "Unable to load profile";
+        document.getElementById("studentName").textContent =
+            fullName.split(" ")[0];
 
+        document.getElementById("profileInitial").textContent =
+            fullName.charAt(0).toUpperCase();
 
-        document.getElementById("timetableList").innerText =
-            "Unable to load student information.";
+        document.getElementById("name").textContent =
+            fullName;
 
+        document.getElementById("email").textContent =
+            student.email || user.email || "-";
 
-        console.error("Profile Error:", error);
+        document.getElementById("phone").textContent =
+            student.phone || "-";
+
+        document.getElementById("course").textContent =
+            student.course || "-";
+
+        document.getElementById("year").textContent =
+            student.year || "-";
+
+        document.getElementById("username").textContent =
+            student.username || "-";
+
+        document.getElementById("timetableYear").textContent =
+            (student.year || "Student") + " Timetable";
+
+    } catch(error) {
+
+        console.error("Student profile error:",error);
+        alert("Unable to load student profile.");
 
     }
 
 });
 
+</script>
 
-/* LOGOUT */
-
-document.getElementById("logoutBtn")
-.addEventListener("click", async () => {
-
-    try {
-
-        await signOut(auth);
-
-        window.location.href = "login.html";
-
-    } catch (error) {
-
-        alert(error.message);
-
-    }
-
-});
-
-</script></body>
+</body>
 </html>
