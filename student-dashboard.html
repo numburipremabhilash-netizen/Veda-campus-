@@ -1,1 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDA CAMPUS - Student Dashboard</title>
 
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+
+body{
+ background:linear-gradient(135deg,#080e27,#17164b,#25134a);
+ color:white;
+ min-height:100vh;
+ padding-bottom:85px;
+}
+
+header{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.logo span{color:#a78bfa}
+
+.profile-btn{
+ width:43px;
+ height:43px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+ border:2px solid white;
+ color:white;
+ font-size:18px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.page{
+ display:none;
+ padding:10px 18px 25px;
+}
+
+.page.active{display:block}
+
+.welcome{
+ padding:24px;
+ border-radius:22px;
+ background:linear-gradient(135deg,#4931a5,#176b9d);
+ margin-bottom:22px;
+ box-shadow:0 8px 25px #0005;
+}
+
+.welcome h2{margin-bottom:8px}
+
+.section-title{
+ font-size:20px;
+ margin:20px 0 14px;
+}
+
+.services{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+
+.service{
+ background:rgba(255,255,255,.10);
+ border:1px solid rgba(255,255,255,.2);
+ backdrop-filter:blur(12px);
+ padding:20px 12px;
+ border-radius:18px;
+ text-align:center;
+ cursor:pointer;
+ min-height:105px;
+ transition:.2s;
+}
+
+.service:active{transform:scale(.96)}
+
+.service .icon{
+ font-size:27px;
+ margin-bottom:9px;
+}
+
+.service p{
+ font-size:14px;
+ font-weight:bold;
+}
+
+.glass{
+ background:rgba(255,255,255,.09);
+ border:1px solid rgba(255,255,255,.18);
+ backdrop-filter:blur(12px);
+ padding:18px;
+ border-radius:18px;
+ margin-bottom:15px;
+}
+
+button{cursor:pointer}
+
+.action-button{
+ background:linear-gradient(135deg,#8b5cf6,#2563eb);
+ color:white;
+ border:none;
+ padding:12px 18px;
+ border-radius:12px;
+ margin-top:12px;
+ font-weight:bold;
+ width:100%;
+}
+
+.secondary-button{
+ background:#ffffff18;
+ color:white;
+ border:1px solid #ffffff30;
+ padding:11px;
+ border-radius:11px;
+ width:100%;
+ margin-top:9px;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border-radius:11px;
+ border:1px solid #ffffff55;
+ background:#ffffff12;
+ color:white;
+ margin:10px 0;
+ outline:none;
+}
+
+select option{
+ background:#17164b;
+ color:white;
+}
+
+textarea{min-height:100px;resize:vertical}
+
+.profile-item{
+ padding:13px 0;
+ border-bottom:1px solid #ffffff22;
+}
+
+.profile-item span{
+ display:block;
+ color:#b9b9d8;
+ font-size:13px;
+ margin-bottom:5px;
+}
+
+.day-card{
+ background:rgba(255,255,255,.09);
+ border:1px solid #ffffff22;
+ border-radius:15px;
+ padding:15px;
+ margin-bottom:13px;
+}
+
+.day-card h3{
+ color:#a78bfa;
+ margin-bottom:10px;
+}
+
+.class-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:9px 0;
+ border-bottom:1px solid #ffffff18;
+ font-size:13px;
+}
+
+.class-row:last-child{border:0}
+
+.class-row span:last-child{
+ color:#c4b5fd;
+ text-align:right;
+}
+
+.timer{
+ font-size:42px;
+ font-weight:bold;
+ text-align:center;
+ margin:20px 0;
+}
+
+.progress-bg{
+ background:#ffffff25;
+ height:12px;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+
+.progress-fill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#f59e0b,#ec4899);
+ transition:.3s;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ background:rgba(12,13,42,.97);
+ border-top:1px solid #ffffff25;
+ padding:9px 4px;
+ z-index:100;
+}
+
+.nav-btn{
+ background:none;
+ border:none;
+ color:#aaaacb;
+ font-size:10px;
+ font-weight:bold;
+ padding:7px 2px;
+}
+
+.nav-btn .nav-icon{
+ display:block;
+ font-size:21px;
+ margin-bottom:5px;
+}
+
+.nav-btn.active{color:#a78bfa}
+
+.back-btn{
+ background:#ffffff18;
+ border:1px solid #ffffff30;
+ color:white;
+ padding:10px 16px;
+ border-radius:10px;
+ margin-bottom:18px;
+}
+
+.history-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 0;
+ border-bottom:1px solid #ffffff22;
+ font-size:13px;
+}
+
+.chat-person{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:14px 5px;
+ border-bottom:1px solid #ffffff20;
+ cursor:pointer;
+}
+
+.chat-avatar{
+ width:43px;
+ height:43px;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+ font-weight:bold;
+}
+
+.chat-content{flex:1}
+
+.chat-content p{
+ color:#b9b9d8;
+ font-size:12px;
+ margin-top:5px;
+}
+
+.chat-window{
+ display:none;
+}
+
+.chat-messages{
+ height:300px;
+ overflow-y:auto;
+ padding:12px;
+ background:#080e273d;
+ border-radius:13px;
+ margin:12px 0;
+}
+
+.message{
+ max-width:85%;
+ padding:11px;
+ border-radius:13px;
+ margin-bottom:10px;
+ font-size:13px;
+ line-height:1.5;
+ background:#ffffff18;
+}
+
+.message.mine{
+ margin-left:auto;
+ background:#6044b8;
+}
+
+.message-input{
+ display:flex;
+ gap:7px;
+}
+
+.message-input input{margin:0}
+
+.message-input button{
+ border:none;
+ border-radius:11px;
+ background:#8b5cf6;
+ color:white;
+ padding:0 17px;
+}
+
+.quiz-option{
+ background:#ffffff13;
+ border:1px solid #ffffff25;
+ color:white;
+ padding:13px;
+ border-radius:11px;
+ width:100%;
+ text-align:left;
+ margin-top:9px;
+}
+
+.quiz-option:active{background:#6545b9}
+
+.stat-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+
+.stat{
+ background:#ffffff12;
+ border-radius:13px;
+ padding:15px;
+ text-align:center;
+}
+
+.stat h2{
+ color:#c4b5fd;
+ margin-bottom:6px;
+}
+
+.stat p{
+ color:#b9b9d8;
+ font-size:12px;
+}
+
+.calendar{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+ margin-top:15px;
+}
+
+.calendar div{
+ background:#ffffff12;
+ border-radius:7px;
+ text-align:center;
+ padding:9px 2px;
+ font-size:12px;
+}
+
+.calendar .studied{
+ background:#6545b9;
+}
+
+.small-note{
+ font-size:12px;
+ color:#b9b9d8;
+ line-height:1.6;
+ margin-top:10px;
+}
+
+@media(min-width:650px){
+ body{max-width:650px;margin:auto}
+ .bottom-nav{
+  max-width:650px;
+  left:50%;
+  transform:translateX(-50%);
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">VEDA <span>CAMPUS</span></div>
+ <button class="profile-btn" onclick="openProfile()">S</button>
+</header>
+
+<!-- HOME -->
+
+<section id="homePage" class="page active">
+
+ <div class="welcome">
+  <h2>Welcome, <span id="welcomeName">Student</span></h2>
+  <p>Welcome to your digital campus.</p>
+  <p id="welcomeCourse" style="margin-top:8px">B.Pharmacy</p>
+ </div>
+
+ <h2 class="section-title">Student Services</h2>
+
+ <div class="services">
+
+  <div class="service" onclick="showPage('timetablePage')">
+   <div class="icon">📅</div>
+   <p>My Timetable</p>
+  </div>
+
+  <div class="service" onclick="openService('attendance.html')">
+   <div class="icon">📊</div>
+   <p>My Attendance</p>
+  </div>
+
+  <div class="service" onclick="openService('study-materials.html')">
+   <div class="icon">📚</div>
+   <p>Study Materials</p>
+  </div>
+
+  <div class="service" onclick="openService('digital-library.html')">
+   <div class="icon">📖</div>
+   <p>Digital Library</p>
+  </div>
+
+  <div class="service" onclick="openService('question-papers.html')">
+   <div class="icon">📝</div>
+   <p>Previous Papers</p>
+  </div>
+
+  <div class="service" onclick="openService('important-questions.html')">
+   <div class="icon">⭐</div>
+   <p>Important Questions</p>
+  </div>
+
+  <div class="service" onclick="openService('gallery.html')">
+   <div class="icon">🖼️</div>
+   <p>College Gallery</p>
+  </div>
+
+  <div class="service" onclick="openService('notifications.html')">
+   <div class="icon">🔔</div>
+   <p>Notifications</p>
+  </div>
+
+ </div>
+
+ <h2 class="section-title">Campus Highlights</h2>
+
+ <div class="glass">
+  <h3>🎓 Your Digital Campus</h3>
+  <p class="small-note">
+   Learn, practice, connect and grow with VEDA CAMPUS.
+  </p>
+ </div>
+
+</section>
+
+<!-- TIMETABLE -->
+
+<section id="timetablePage" class="page">
+
+ <button class="back-btn" onclick="showPage('homePage')">← Back</button>
+
+ <h2 class="section-title">My Timetable</h2>
+ <p class="small-note">Weekly Class Schedule</p>
+
+ <div id="timetableContainer"></div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section id="profilePage" class="page">
+
+ <button class="back-btn" onclick="showPage('homePage')">← Back</button>
+
+ <h2 class="section-title">Student Profile</h2>
+
+ <div class="glass">
+
+  <div class="profile-item">
+   <span>Full Name</span>
+   <strong id="profileName">Loading...</strong>
+  </div>
+
+  <div class="profile-item">
+   <span>Email Address</span>
+   <strong id="profileEmail">Loading...</strong>
+  </div>
+
+  <div class="profile-item">
+   <span>Phone Number</span>
+   <strong id="profilePhone">-</strong>
+  </div>
+
+  <div class="profile-item">
+   <span>Course</span>
+   <strong id="profileCourse">-</strong>
+  </div>
+
+  <div class="profile-item">
+   <span>Year</span>
+   <strong id="profileYear">-</strong>
+  </div>
+
+  <div class="profile-item">
+   <span>Username</span>
+   <strong id="profileUsername">-</strong>
+  </div>
+
+  <button class="action-button" onclick="logout()">Logout</button>
+
+ </div>
+</section>
+
+<!-- AI TUTOR -->
+
+<section id="aiPage" class="page">
+
+ <h2 class="section-title">✧ AI Pharmacy Tutor</h2>
+
+ <div class="glass">
+  <h3>Your Pharmacy Learning Assistant</h3>
+
+  <p class="small-note">
+   Ask pharmacy-related questions and learn concepts in simple language.
+  </p>
+
+  <select id="aiSubject">
+   <option>HAP</option>
+   <option>CEU</option>
+   <option>PIOC & AC</option>
+   <option>P.COG</option>
+   <option>PHY.P</option>
+   <option>PSYCH</option>
+  </select>
+
+  <select id="aiLanguage">
+   <option value="English">English</option>
+   <option value="Telugu">Telugu</option>
+   <option value="Both">Telugu + English</option>
+  </select>
+
+  <select id="aiAnswerType">
+   <option value="Simple Explanation">Simple Explanation</option>
+   <option value="2 Marks Answer">2 Marks Answer</option>
+   <option value="5 Marks Answer">5 Marks Answer</option>
+   <option value="10 Marks Answer">10 Marks Answer</option>
+   <option value="Definition">Definition</option>
+  </select>
+
+  <textarea id="aiQuestion" placeholder="Type your pharmacy doubt here..."></textarea>
+
+  <button class="action-button" onclick="askAI()">Ask AI Tutor</button>
+
+  <div id="aiReply" class="glass" style="display:none;margin-top:15px;line-height:1.7"></div>
+
+  <p class="small-note">
+   AI service requires secure backend connection. This screen is currently a demo.
+  </p>
+ </div>
+
+ <div class="glass">
+  <h3>💡 Learning Tips</h3>
+  <p class="small-note">
+   Ask one question at a time. Mention the topic and answer format you need.
+  </p>
+ </div>
+
+</section>
+
+<!-- GAMES AND STREAK -->
+
+<section id="gamesPage" class="page">
+
+ <h2 class="section-title">🎮 Games & Study Streak</h2>
+
+ <div class="glass">
+  <h3>🏆 Your Learning Points</h3>
+
+  <div class="stat-grid" style="margin-top:15px">
+   <div class="stat">
+    <h2 id="gamePoints">0</h2>
+    <p>Total Points</p>
+   </div>
+
+   <div class="stat">
+    <h2 id="gameLevel">1</h2>
+    <p>Learning Level</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="glass">
+  <h3>🧪 Daily Pharmacy Quiz</h3>
+  <p class="small-note">Test your pharmacy knowledge.</p>
+  <button class="action-button" onclick="startQuiz()">Start Quiz</button>
+  <div id="quizArea"></div>
+ </div>
+
+ <div class="glass">
+  <h3>⏱️ 60 Seconds Challenge</h3>
+  <p class="small-note">Answer pharmacy questions in a timed challenge.</p>
+  <button class="action-button" onclick="startChallenge()">Start Challenge</button>
+  <div id="challengeArea"></div>
+ </div>
+
+ <div class="glass">
+  <h3>💊 Guess the Drug</h3>
+  <p class="small-note">Identify the drug from its common use.</p>
+  <button class="action-button" onclick="guessDrug()">Play Guess the Drug</button>
+  <div id="drugArea"></div>
+ </div>
+
+ <div class="glass">
+  <h3>🔗 Match the Terms</h3>
+  <p class="small-note">Match pharmacy terms with their meanings.</p>
+  <button class="action-button" onclick="matchTerms()">Start Matching</button>
+  <div id="matchArea"></div>
+ </div>
+
+ <div class="glass">
+  <h3>🎡 Spin & Learn</h3>
+  <p class="small-note">Get a random pharmacy learning topic.</p>
+  <button class="action-button" onclick="spinLearn()">Spin & Learn</button>
+  <h3 id="spinResult" style="text-align:center;margin-top:15px"></h3>
+ </div>
+
+ <h2 class="section-title">🔥 Study Streak</h2>
+
+ <div class="glass">
+  <h3>Daily Study Goal</h3>
+  <h1 style="font-size:35px;margin-top:12px">30 Minutes</h1>
+
+  <div class="progress-bg">
+   <div class="progress-fill" id="goalProgress"></div>
+  </div>
+
+  <p id="goalText">0 / 30 minutes completed</p>
+ </div>
+
+ <div class="glass">
+
+  <h3>📖 Study Timer</h3>
+
+  <select id="studySubject">
+   <option>HAP</option>
+   <option>CEU</option>
+   <option>PIOC & AC</option>
+   <option>P.COG</option>
+   <option>PHY.P</option>
+   <option>PSYCH</option>
+   <option>Other</option>
+  </select>
+
+  <div class="timer" id="timerDisplay">00:00:00</div>
+
+  <button class="action-button" onclick="startStudy()">Start Study</button>
+  <button class="secondary-button" onclick="pauseStudy()">Pause</button>
+  <button class="secondary-button" onclick="resetStudy()">Reset</button>
+
+  <p id="timerStatus" class="small-note" style="text-align:center"></p>
+
+ </div>
+
+ <div class="glass">
+  <h3>📊 Study Statistics</h3>
+
+  <div class="stat-grid" style="margin-top:15px">
+
+   <div class="stat">
+    <h2 id="todayMinutes">0</h2>
+    <p>Today's Minutes</p>
+   </div>
+
+   <div class="stat">
+    <h2 id="streakCount">0</h2>
+    <p>Study Streak</p>
+   </div>
+
+  </div>
+ </div>
+
+ <div class="glass">
+  <h3>📅 Study Calendar</h3>
+  <div class="calendar" id="studyCalendar"></div>
+ </div>
+
+ <div class="glass">
+  <h3>🏅 Achievements</h3>
+  <p class="small-note" id="achievements">Start studying to unlock achievements.</p>
+ </div>
+
+ <div class="glass">
+  <h3>Study History</h3>
+  <div id="studyHistory">No study sessions yet.</div>
+ </div>
+
+</section>
+
+<!-- CHAT WITH FRIENDS -->
+
+<section id="chatPage" class="page">
+
+ <h2 class="section-title">💬 Chat With Friends</h2>
+
+ <div id="chatList">
+
+  <div class="glass">
+   <h3>Connect with classmates</h3>
+   <p class="small-note">
+    Chat with classmates, discuss subjects and share learning ideas.
+   </p>
+  </div>
+
+  <h3 class="section-title">Class Groups</h3>
+
+  <div class="glass">
+
+   <div class="chat-person" onclick="openChat('B.Pharmacy First Year Group')">
+    <div class="chat-avatar">B1</div>
+    <div class="chat-content">
+     <strong>B.Pharmacy First Year</strong>
+     <p>Class discussion group</p>
+    </div>
+   </div>
+
+   <div class="chat-person" onclick="openChat('Pharmacy Study Group')">
+    <div class="chat-avatar">PS</div>
+    <div class="chat-content">
+     <strong>Pharmacy Study Group</strong>
+     <p>Discuss pharmacy subjects</p>
+    </div>
+   </div>
+
+   <div class="chat-person" onclick="openChat('Exam Preparation Group')">
+    <div class="chat-avatar">EP</div>
+    <div class="chat-content">
+     <strong>Exam Preparation Group</strong>
+     <p>Study and revision discussions</p>
+    </div>
+   </div>
+
+  </div>
+
+  <div class="glass">
+   <h3>👥 Personal Chats</h3>
+   <p class="small-note">
+    Student directory and personal messaging will be connected through Firebase.
+   </p>
+  </div>
+
+ </div>
+
+ <div id="chatWindow" class="chat-window">
+
+  <button class="back-btn" onclick="closeChat()">← Back to Chats</button>
+
+  <h3 id="chatTitle">Chat</h3>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="message-input">
+   <input id="chatInput" placeholder="Type a message...">
+   <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <p class="small-note">
+   Demo messages are stored only on this device. Firebase real-time messaging is not connected yet.
+  </p>
+
+ </div>
+
+</section>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+ <button class="nav-btn active" id="navHome"
+ onclick="showTab('homePage','navHome')">
+  <span class="nav-icon">⌂</span>
+  HOME
+ </button>
+
+ <button class="nav-btn" id="navAI"
+ onclick="showTab('aiPage','navAI')">
+  <span class="nav-icon">✧</span>
+  AI TUTOR
+ </button>
+
+ <button class="nav-btn" id="navGames"
+ onclick="showTab('gamesPage','navGames')">
+  <span class="nav-icon">🎮</span>
+  GAMES & STREAK
+ </button>
+
+ <button class="nav-btn" id="navChat"
+ onclick="showTab('chatPage','navChat')">
+  <span class="nav-icon">💬</span>
+  CHAT
+ </button>
+
+</nav>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const allPages=[
+ "homePage",
+ "timetablePage",
+ "profilePage",
+ "aiPage",
+ "gamesPage",
+ "chatPage"
+];
+
+function showPage(pageId){
+
+ allPages.forEach(id=>{
+  document.getElementById(id).classList.remove("active");
+ });
+
+ const page=document.getElementById(pageId);
+
+ if(page)page.classList.add("active");
+
+ document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.classList.remove("active");
+ });
+
+ window.scrollTo(0,0);
+}
+
+function showTab(pageId,buttonId){
+
+ showPage(pageId);
+
+ document.getElementById(buttonId).classList.add("active");
+}
+
+function openProfile(){
+ showPage("profilePage");
+}
+
+function openService(fileName){
+ window.location.href=fileName;
+}
+
+/* TIMETABLE */
+
+const timetableData=[
+ {
+  day:"Monday",
+  classes:[
+   ["9:00 - 10:00","CEU"],
+   ["10:00 - 11:00","P.COG"],
+   ["11:00 - 11:15","BREAK"],
+   ["11:15 - 12:15","PIOC & AC"],
+   ["12:15 - 1:00","LUNCH"],
+   ["1:00 - 4:00","HAP-A LAB / P.COG-B LAB"]
+  ]
+ },
+ {
+  day:"Tuesday",
+  classes:[
+   ["9:00 - 10:00","PIOC & AC"],
+   ["10:00 - 11:00","CEU"],
+   ["11:00 - 11:15","BREAK"],
+   ["11:15 - 12:15","HAP"],
+   ["12:15 - 1:00","LUNCH"],
+   ["1:00 - 4:00","HAP-B LAB / P.COG-A LAB"]
+  ]
+ },
+ {
+  day:"Wednesday",
+  classes:[
+   ["9:00 - 10:00","HAP"],
+   ["10:00 - 11:00","PIOC & AC"],
+   ["11:00 - 11:15","BREAK"],
+   ["11:15 - 12:15","PSYCH"],
+   ["12:15 - 1:00","LUNCH"],
+   ["1:00 - 4:00","CEU-A LAB / PIOC-B LAB"]
+  ]
+ },
+ {
+  day:"Thursday",
+  classes:[
+   ["9:00 - 10:00","CEU"],
+   ["10:00 - 11:00","HAP"],
+   ["11:00 - 11:15","BREAK"],
+   ["11:15 - 12:15","P.COG"],
+   ["12:15 - 1:00","LUNCH"],
+   ["1:00 - 4:00","CEU-B LAB / PIOC-A LAB"]
+  ]
+ },
+ {
+  day:"Friday",
+  classes:[
+   ["9:00 - 10:00","P.COG"],
+   ["10:00 - 11:00","PHY.P"],
+   ["11:00 - 11:15","BREAK"],
+   ["11:15 - 12:15","SEMINAR"],
+   ["12:15 - 1:00","LUNCH"],
+   ["1:00 - 4:00","PSYCH"]
+  ]
+ },
+ {
+  day:"Saturday",
+  classes:[
+   ["9:00 - 10:00","HAP"],
+   ["10:00 - 11:00","PHY.P"],
+   ["11:00 - 11:15","BREAK"],
+   ["11:15 - 12:15","TUT / LIB"],
+   ["12:15 - 1:00","LUNCH"],
+   ["1:00 - 4:00","SPORTS"]
+  ]
+ }
+];
+
+function loadTimetable(){
+
+ const container=document.getElementById("timetableContainer");
+
+ container.innerHTML="";
+
+ timetableData.forEach(day=>{
+
+  let html=`<div class="day-card"><h3>${day.day}</h3>`;
+
+  day.classes.forEach(item=>{
+   html+=`
+    <div class="class-row">
+     <span>${item[0]}</span>
+     <span>${item[1]}</span>
+    </div>`;
+  });
+
+  html+="</div>";
+
+  container.innerHTML+=html;
+
+ });
+}
+
+/* AI DEMO */
+
+function askAI(){
+
+ const question=document.getElementById("aiQuestion").value.trim();
+ const subject=document.getElementById("aiSubject").value;
+ const language=document.getElementById("aiLanguage").value;
+ const type=document.getElementById("aiAnswerType").value;
+ const reply=document.getElementById("aiReply");
+
+ if(!question){
+  alert("Please enter your question.");
+  return;
+ }
+
+ reply.style.display="block";
+
+ reply.innerHTML=`
+  <h3>Question Received</h3>
+  <p style="margin-top:10px"><b>Subject:</b> ${escapeHTML(subject)}</p>
+  <p style="margin-top:8px"><b>Answer Type:</b> ${escapeHTML(type)}</p>
+  <p style="margin-top:8px"><b>Language:</b> ${escapeHTML(language)}</p>
+  <p style="margin-top:12px">${escapeHTML(question)}</p>
+  <p class="small-note">
+   Your question is ready. Connect the secure AI backend to receive a real answer.
+  </p>
+ `;
+}
+
+function escapeHTML(value){
+
+ return String(value).replace(/[&<>"']/g,function(char){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#039;"
+  }[char];
+ });
+}
+
+/* GAME POINTS */
+
+function getPoints(){
+ return Number(localStorage.getItem("vedaGamePoints")||0);
+}
+
+function addPoints(points){
+
+ const total=getPoints()+points;
+
+ localStorage.setItem("vedaGamePoints",total);
+
+  updatePoints();
+}
+
+function updatePoints(){
+
+ const points=getPoints();
+
+ document.getElementById("gamePoints").textContent=points;
+
+ document.getElementById("gameLevel").textContent=
+  Math.floor(points/100)+1;
+}
+
+/* QUIZ */
+
+const quizQuestions=[
+ {
+  question:"Which organ pumps blood?",
+  options:["Lungs","Heart","Kidney","Liver"],
+  answer:"Heart"
+ },
+ {
+  question:"What is the basic unit of life?",
+  options:["Tissue","Organ","Cell","Atom"],
+  answer:"Cell"
+ },
+ {
+  question:"Which is a solid dosage form?",
+  options:["Syrup","Tablet","Injection","Solution"],
+  answer:"Tablet"
+ },
+ {
+  question:"Ascorbic acid is which vitamin?",
+  options:["A","B12","C","D"],
+  answer:"C"
+ },
+ {
+  question:"Which system controls body activities?",
+  options:["Nervous","Digestive","Skeletal","Respiratory"],
+  answer:"Nervous"
+ }
+];
+
+let quizIndex=0;
+let quizScore=0;
+
+function startQuiz(){
+
+ quizIndex=0;
+ quizScore=0;
+
+ showQuizQuestion();
+}
+
+function showQuizQuestion(){
+
+ const area=document.getElementById("quizArea");
+
+ if(quizIndex>=quizQuestions.length){
+
+  area.innerHTML=`
+   <div class="glass">
+    <h3>Quiz Completed!</h3>
+    <p>Your Score: ${quizScore}/${quizQuestions.length}</p>
+    <button class="action-button" onclick="startQuiz()">Play Again</button>
+   </div>
+  `;
+
+  addPoints(quizScore*10);
+
+  return;
+ }
+
+ const q=quizQuestions[quizIndex];
+
+ let html=`
+  <div class="glass">
+   <p>Question ${quizIndex+1} of ${quizQuestions.length}</p>
+   <h3 style="margin:12px 0">${q.question}</h3>
+ `;
+
+ q.options.forEach(option=>{
+  html+=`
+   <button class="quiz-option"
+   onclick="checkQuizAnswer('${option}')">
+   ${option}
+   </button>
+  `;
+ });
+
+ html+="</div>";
+
+ area.innerHTML=html;
+}
+
+function checkQuizAnswer(answer){
+
+ if(answer===quizQuestions[quizIndex].answer){
+  quizScore++;
+ }
+
+ quizIndex++;
+
+ showQuizQuestion();
+}
+  /* 60 SECOND CHALLENGE */
+
+let challengeTime=null;
+let challengeInterval=null;
+let challengeScore=0;
+
+function startChallenge(){
+
+ clearInterval(challengeInterval);
+
+ challengeTime=60;
+ challengeScore=0;
+
+ showChallengeQuestion();
+
+ challengeInterval=setInterval(()=>{
+
+  challengeTime--;
+
+  const timer=document.getElementById("challengeTimer");
+
+  if(timer)timer.textContent=challengeTime;
+
+  if(challengeTime<=0){
+
+   clearInterval(challengeInterval);
+   challengeInterval=null;
+
+   document.getElementById("challengeArea").innerHTML=`
+    <div class="glass">
+     <h3>Challenge Finished!</h3>
+     <p>Your Score: ${challengeScore}</p>
+    </div>
+   `;
+
+   addPoints(challengeScore*5);
+  }
+
+ },1000);
+}
+
+function showChallengeQuestion(){
+
+ const area=document.getElementById("challengeArea");
+
+ const q=quizQuestions[
+  Math.floor(Math.random()*quizQuestions.length)
+ ];
+
+ let html=`
+  <div class="glass">
+   <h3>Time: <span id="challengeTimer">60</span> seconds</h3>
+   <p style="margin-top:12px">${q.question}</p>
+ `;
+
+ q.options.forEach(option=>{
+  html+=`
+   <button class="quiz-option"
+   onclick="answerChallenge('${option}','${q.answer}')">
+   ${option}
+   </button>
+  `;
+ });
+
+ html+="</div>";
+
+ area.innerHTML=html;
+}
+
+function answerChallenge(answer,correct){
+
+ if(!challengeInterval)return;
+
+ if(answer===correct){
+  challengeScore++;
+ }
+
+ showChallengeQuestion();
+}
+
+/* GUESS THE DRUG */
+
+const drugs=[
+ {
+  clue:"Commonly used to reduce fever and mild pain.",
+  options:["Paracetamol","Amoxicillin","Omeprazole"],
+  answer:"Paracetamol"
+ },
+ {
+  clue:"Commonly used to reduce stomach acid.",
+  options:["Ibuprofen","Omeprazole","Cetirizine"],
+  answer:"Omeprazole"
+ },
+ {
+  clue:"An antihistamine commonly used for allergy symptoms.",
+  options:["Cetirizine","Paracetamol","Metformin"],
+  answer:"Cetirizine"
+ }
+];
+
+let currentDrug=null;
+
+function guessDrug(){
+
+ currentDrug=drugs[
+  Math.floor(Math.random()*drugs.length)
+ ];
+
+ let html=`
+  <div class="glass">
+   <p>${currentDrug.clue}</p>
+ `;
+
+ currentDrug.options.forEach(option=>{
+  html+=`
+   <button class="quiz-option"
+   onclick="answerDrug('${option}')">
+   ${option}
+   </button>
+  `;
+ });
+
+ html+="</div>";
+
+ document.getElementById("drugArea").innerHTML=html;
+}
+
+function answerDrug(answer){
+
+ const correct=answer===currentDrug.answer;
+
+ document.getElementById("drugArea").innerHTML=
+  correct?
+  "<p style='margin-top:12px'>Correct answer! +10 points</p>":
+  "<p style='margin-top:12px'>Correct answer: "+currentDrug.answer+"</p>";
+
+ if(correct)addPoints(10);
+}
+
+/* MATCH THE TERMS */
+
+const terms=[
+ ["Tablet","Solid dosage form"],
+ ["Cell","Basic unit of life"],
+ ["Heart","Pumps blood"],
+ ["Vitamin C","Ascorbic acid"]
+];
+
+let matchIndex=0;
+let matchScore=0;
+
+function matchTerms(){
+
+ matchIndex=0;
+ matchScore=0;
+
+ showMatchQuestion();
+}
+
+function showMatchQuestion(){
+
+ const area=document.getElementById("matchArea");
+
+ if(matchIndex>=terms.length){
+
+  area.innerHTML=`
+   <div class="glass">
+    <h3>Matching Completed!</h3>
+    <p>Your Score: ${matchScore}/${terms.length}</p>
+   </div>
+  `;
+
+  addPoints(matchScore*10);
+
+  return;
+ }
+
+ const current=terms[matchIndex];
+
+ let options=terms.map(t=>t[1]);
+
+ options.sort(()=>Math.random()-.5);
+
+ let html=`
+  <div class="glass">
+   <h3>Match this term:</h3>
+   <h2 style="margin:15px 0;color:#c4b5fd">
+    ${current[0]}
+   </h2>
+ `;
+
+ options.forEach(option=>{
+  html+=`
+   <button class="quiz-option"
+   onclick="answerMatch('${option}')">
+   ${option}
+   </button>
+  `;
+ });
+
+ html+="</div>";
+
+ area.innerHTML=html;
+}
+
+function answerMatch(answer){
+
+ if(answer===terms[matchIndex][1]){
+  matchScore++;
+ }
+
+ matchIndex++;
+
+ showMatchQuestion();
+}
+
+/* SPIN AND LEARN */
+
+const topics=[
+ "What is Pharmaceutics?",
+ "Explain the human digestive system.",
+ "What are dosage forms?",
+ "What is Pharmacognosy?",
+ "Explain vitamins.",
+ "What is Pharmaceutical Chemistry?",
+ "What are medicinal plants?"
+];
+
+function spinLearn(){
+
+ const topic=topics[
+  Math.floor(Math.random()*topics.length)
+ ];
+
+ document.getElementById("spinResult").textContent=topic;
+  }
+  /* STUDY TIMER */
+
+let studyInterval=null;
+let studySeconds=0;
+
+function getToday(){
+
+ const d=new Date();
+
+ return d.getFullYear()+"-"+
+ String(d.getMonth()+1).padStart(2,"0")+"-"+
+ String(d.getDate()).padStart(2,"0");
+}
+
+function getStudyData(){
+
+ try{
+
+  return JSON.parse(localStorage.getItem("vedaStudyData"))||{
+   days:{},
+   history:[]
+  };
+
+ }catch(e){
+
+  return {
+   days:{},
+   history:[]
+  };
+ }
+}
+
+function saveStudyData(data){
+
+ localStorage.setItem(
+  "vedaStudyData",
+  JSON.stringify(data)
+ );
+}
+
+function formatTime(seconds){
+
+ const h=Math.floor(seconds/3600);
+
+ const m=Math.floor((seconds%3600)/60);
+
+ const s=seconds%60;
+
+ return [h,m,s].map(n=>
+  String(n).padStart(2,"0")
+ ).join(":");
+}
+
+function updateTimerDisplay(){
+
+ document.getElementById("timerDisplay").textContent=
+  formatTime(studySeconds);
+}
+
+function startStudy(){
+
+ if(studyInterval)return;
+
+ document.getElementById("timerStatus").textContent=
+  "Study session running...";
+
+ studyInterval=setInterval(()=>{
+
+  studySeconds++;
+
+  const data=getStudyData();
+
+  const today=getToday();
+
+  const subject=document.getElementById("studySubject").value;
+
+  data.days[today]=(data.days[today]||0)+1;
+
+  const last=data.history[data.history.length-1];
+
+  if(last && last.date===today && last.subject===subject){
+
+   last.seconds++;
+
+  }else{
+
+   data.history.push({
+    date:today,
+    subject:subject,
+    seconds:1
+   });
+
+  }
+
+  saveStudyData(data);
+
+  updateTimerDisplay();
+
+  refreshStudyStats();
+
+ },1000);
+}
+
+function pauseStudy(){
+
+ clearInterval(studyInterval);
+
+ studyInterval=null;
+
+ document.getElementById("timerStatus").textContent=
+  "Study paused.";
+}
+
+function resetStudy(){
+
+ pauseStudy();
+
+ studySeconds=0;
+
+ updateTimerDisplay();
+
+ document.getElementById("timerStatus").textContent=
+  "Timer reset.";
+}
+
+/* STUDY STATISTICS */
+
+function refreshStudyStats(){
+
+ const data=getStudyData();
+
+ const today=getToday();
+
+ const seconds=data.days[today]||0;
+
+ const minutes=Math.floor(seconds/60);
+
+ document.getElementById("todayMinutes").textContent=
+  minutes;
+
+ const progress=Math.min((seconds/1800)*100,100);
+
+ document.getElementById("goalProgress").style.width=
+  progress+"%";
+
+ document.getElementById("goalText").textContent=
+  minutes+" / 30 minutes completed";
+
+ let streak=0;
+
+ const date=new Date();
+
+ while(true){
+
+  const key=date.getFullYear()+"-"+
+  String(date.getMonth()+1).padStart(2,"0")+"-"+
+  String(date.getDate()).padStart(2,"0");
+
+  if((data.days[key]||0)>0){
+
+   streak++;
+
+   date.setDate(date.getDate()-1);
+
+  }else{
+
+   break;
+  }
+ }
+
+ document.getElementById("streakCount").textContent=
+  streak;
+
+ renderStudyHistory(data);
+
+ renderCalendar(data);
+
+ renderAchievements(streak);
+}
+
+/* STUDY HISTORY */
+
+function renderStudyHistory(data){
+
+ const history=document.getElementById("studyHistory");
+
+ if(data.history.length===0){
+
+  history.textContent="No study sessions yet.";
+
+  return;
+ }
+
+ history.innerHTML="";
+
+ data.history.slice().reverse().slice(0,10).forEach(item=>{
+
+  const row=document.createElement("div");
+
+  row.className="history-row";
+
+  const name=document.createElement("span");
+
+  name.textContent=item.date+" - "+item.subject;
+
+  const time=document.createElement("strong");
+
+  time.textContent=Math.floor(item.seconds/60)+" min";
+
+  row.appendChild(name);
+
+  row.appendChild(time);
+
+  history.appendChild(row);
+
+ });
+}
+
+/* STUDY CALENDAR */
+
+function renderCalendar(data){
+
+ const calendar=document.getElementById("studyCalendar");
+
+ calendar.innerHTML="";
+
+ const today=new Date();
+
+ const year=today.getFullYear();
+
+ const month=today.getMonth();
+
+ const first=new Date(year,month,1).getDay();
+
+ const days=new Date(year,month+1,0).getDate();
+
+ for(let i=0;i<first;i++){
+
+  calendar.appendChild(document.createElement("div"));
+
+ }
+
+ for(let day=1;day<=days;day++){
+
+  const date=year+"-"+
+  String(month+1).padStart(2,"0")+"-"+
+  String(day).padStart(2,"0");
+
+  const cell=document.createElement("div");
+
+  cell.textContent=day;
+
+  if(data.days[date]>0){
+
+   cell.classList.add("studied");
+
+  }
+
+  calendar.appendChild(cell);
+
+ }
+}
+
+/* ACHIEVEMENTS */
+
+function renderAchievements(streak){
+
+ const achievements=[];
+
+ if(streak>=1)
+  achievements.push("First Study Day");
+
+ if(streak>=7)
+  achievements.push("7 Day Streak");
+
+ if(streak>=15)
+  achievements.push("15 Day Streak");
+
+ if(streak>=30)
+  achievements.push("30 Day Streak");
+
+ if(streak>=100)
+  achievements.push("100 Day Streak");
+
+ document.getElementById("achievements").textContent=
+  achievements.length?
+  achievements.join(" | "):
+  "Start studying to unlock achievements.";
+
+    }
+  /* CHAT WITH FRIENDS */
+
+let currentChat="Class Group";
+
+function openChat(name){
+
+ currentChat=name;
+
+ const title=document.getElementById("chatGroupTitle");
+
+ if(title)title.textContent=name;
+
+ loadChatMessages();
+}
+
+function getChatData(){
+
+ try{
+
+  return JSON.parse(localStorage.getItem("vedaChatMessages"))||{};
+
+ }catch(e){
+
+  return {};
+ }
+}
+
+function saveChatData(data){
+
+ localStorage.setItem(
+  "vedaChatMessages",
+  JSON.stringify(data)
+ );
+}
+
+function loadChatMessages(){
+
+ const area=document.getElementById("chatMessages");
+
+ if(!area)return;
+
+ const data=getChatData();
+
+ const messages=data[currentChat]||[];
+
+ area.innerHTML="";
+
+ if(messages.length===0){
+
+  area.textContent="No messages yet. Start the conversation!";
+
+  return;
+ }
+
+ messages.forEach(message=>{
+
+  const box=document.createElement("div");
+
+  box.className="chat-message";
+
+  const sender=document.createElement("strong");
+
+  sender.textContent=message.sender;
+
+  const content=document.createElement("p");
+
+  content.textContent=message.text;
+
+  box.appendChild(sender);
+
+  box.appendChild(content);
+
+  area.appendChild(box);
+
+ });
+
+ area.scrollTop=area.scrollHeight;
+}
+
+function sendChatMessage(){
+
+ const input=document.getElementById("chatInput");
+
+ if(!input)return;
+
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ const data=getChatData();
+
+ if(!data[currentChat]){
+
+  data[currentChat]=[];
+
+ }
+
+ data[currentChat].push({
+
+  sender:window.currentStudentName||"Student",
+
+  text:message,
+
+  time:new Date().toISOString()
+
+ });
+
+ saveChatData(data);
+
+ input.value="";
+
+ loadChatMessages();
+}
+
+/* INITIALIZE STUDY FEATURES */
+
+function initializeStudyFeatures(){
+
+ if(document.getElementById("timerDisplay")){
+
+  updateTimerDisplay();
+
+ }
+
+ if(document.getElementById("studyCalendar")){
+
+  refreshStudyStats();
+
+ }
+
+ if(document.getElementById("gamePoints")){
+
+  updatePoints();
+
+ }
+
+}
+
+/* INITIALIZE CHAT */
+
+function initializeChat(){
+
+ loadChatMessages();
+
+}
+
+/* PAGE INITIALIZATION */
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+ initializeStudyFeatures();
+
+ initializeChat();
+
+});
+</script>
+
+
+<!-- FIREBASE AUTHENTICATION -->
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+
+const firebaseConfig={
+
+ apiKey:"AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+
+ authDomain:"veda-campus-febaf.firebaseapp.com",
+
+ projectId:"veda-campus-febaf",
+
+ storageBucket:"veda-campus-febaf.firebasestorage.app",
+
+ messagingSenderId:"936660734120",
+
+ appId:"1:936660734120:web:3275da2767f8066c4c329d",
+
+ measurementId:"G-YC5ZXCX6S7"
+
+};
+
+
+const app=initializeApp(firebaseConfig);
+
+const auth=getAuth(app);
+
+const db=getFirestore(app);
+
+
+onAuthStateChanged(auth,async(user)=>{
+
+ if(!user){
+
+  window.location.href="login.html";
+
+  return;
+ }
+
+ try{
+
+  const studentRef=doc(db,"students",user.uid);
+
+  const studentSnap=await getDoc(studentRef);
+
+  if(!studentSnap.exists()){
+
+   alert("Student profile not found.");
+
+   await signOut(auth);
+
+   window.location.href="login.html";
+
+   return;
+  }
+
+  const student=studentSnap.data();
+
+  window.currentStudentName=student.name||"Student";
+
+  const nameElement=document.getElementById("studentName");
+
+  const emailElement=document.getElementById("studentEmail");
+
+  const phoneElement=document.getElementById("studentPhone");
+
+  const courseElement=document.getElementById("studentCourse");
+
+  const yearElement=document.getElementById("studentYear");
+
+  const usernameElement=document.getElementById("studentUsername");
+
+  if(nameElement)nameElement.textContent=student.name||"Student";
+
+  if(emailElement)emailElement.textContent=student.email||user.email;
+
+  if(phoneElement)phoneElement.textContent=student.phone||"Not provided";
+
+  if(courseElement)courseElement.textContent=student.course||"B.Pharmacy";
+
+  if(yearElement)yearElement.textContent=student.year||"1st Year";
+
+  if(usernameElement)usernameElement.textContent=student.username||"";
+
+ }catch(error){
+
+  console.error("Student profile error:",error);
+
+  alert("Unable to load student profile. Please try again.");
+
+ }
+
+});
+
+
+window.logout=async function(){
+
+ try{
+
+  await signOut(auth);
+
+  window.location.href="login.html";
+
+ }catch(error){
+
+  alert("Logout failed. Please try again.");
+
+  console.error(error);
+
+ }
+
+};
+
+</script>
+
+</body>
+</html>
