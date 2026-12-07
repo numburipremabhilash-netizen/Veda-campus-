@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d2b">
 <title>VEDA College of Pharmacy</title>
 
 <style>
@@ -246,11 +247,33 @@ body {
     -webkit-backdrop-filter: blur(12px);
 }
 
+/* Teacher Login */
+.teacher-login {
+    margin-top: 13px;
+    padding: 10px 22px;
+    border: 1px solid #ffd15b;
+    border-radius: 25px;
+    color: #ffe29a;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+    background: rgba(8,13,43,0.55);
+    box-shadow: 0 0 12px rgba(255,209,91,0.25);
+    transition: 0.3s;
+}
+
+.teacher-login:active {
+    transform: scale(0.96);
+    background: rgba(255,209,91,0.2);
+}
+
+/* Footer */
 .footer {
     width: 100%;
     text-align: center;
     margin-top: 16px;
-    padding: 12px 10px;
+    padding: 12px 10px 16px;
     border-top: 1px solid #a36aff;
     background: rgba(9,8,35,0.45);
     backdrop-filter: blur(10px);
@@ -261,12 +284,47 @@ body {
     letter-spacing: 1.5px;
 }
 
-.footer p {
+.footer > p {
     margin-top: 5px;
     font-size: 10px;
     font-style: italic;
     letter-spacing: 1px;
     color: #e0d0ff;
+}
+
+/* Developer Credit - At The Bottom */
+.developer-name {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    text-align: center;
+}
+
+.developer-name span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #e0d0ff;
+    font-weight: bold;
+}
+
+.developer-name h2 {
+    margin-top: 7px;
+    font-size: clamp(17px, 4.5vw, 22px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #ffd15b;
+    text-shadow: 0 0 12px rgba(255,209,91,0.7);
+}
+
+.developer-name .quote {
+    margin-top: 8px;
+    font-size: 11px;
+    font-style: italic;
+    color: #ffffff;
+    letter-spacing: 0.4px;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px black;
 }
 
 @media(max-height: 700px) {
@@ -304,7 +362,12 @@ body {
 
     .footer {
         margin-top: 10px;
-        padding: 9px;
+        padding: 9px 10px 12px;
+    }
+
+    .developer-name {
+        margin-top: 10px;
+        padding-top: 9px;
     }
 }
 </style>
@@ -386,9 +449,23 @@ body {
         + &nbsp; Register Now
     </a>
 
+    <a href="teacher-login.html" class="teacher-login">
+        👨‍🏫 &nbsp; TEACHER LOGIN
+    </a>
+
     <div class="footer">
+
         <h3>VEDA COLLEGE OF PHARMACY</h3>
         <p>Building Better Pharmacists</p>
+
+        <div class="developer-name">
+            <span>DEVELOPED BY</span>
+            <h2>NAMBURI PREM ABHILASH</h2>
+            <p class="quote">
+                “From Vision to Reality — One Line at a Time.”
+            </p>
+        </div>
+
     </div>
 
 </div>
