@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><title>VEDA Admin Login</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f5f2ff;font-family:system-ui,Arial;background:radial-gradient(ellipse at 12% 0%,#6947a855,transparent 38%),radial-gradient(ellipse at 95% 80%,#286eb044,transparent 35%),linear-gradient(145deg,#080d1b,#141a31)}
+.glass{background:linear-gradient(135deg,#ffffff19,#ffffff08);border:1px solid #ffffff20;backdrop-filter:blur(24px);box-shadow:0 22px 65px #0008}
+.card{width:min(450px,100%);margin:7vh auto;padding:28px;border-radius:26px}.logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#a278ff,#477fe7);font-size:24px;font-weight:900}
+.kicker{font-size:10px;letter-spacing:2px;color:#e9c77a;font-weight:800;margin-top:20px}h1{font-size:27px;margin:8px 0}p,.muted{font-size:12px;color:#a8aec8;line-height:1.6}
+label{display:block;font-size:11px;margin:14px 0 7px;color:#d9d7eb}input,select{width:100%;padding:13px;border-radius:12px;background:#0e1730;border:1px solid #ffffff25;color:#fff;outline:none}
+button{cursor:pointer}.primary{width:100%;margin-top:17px;padding:14px;border:0;border-radius:12px;background:linear-gradient(110deg,#9569f6,#4b7fe8);color:white;font-weight:800}
+.msg{font-size:11px;min-height:18px;margin-top:12px;color:#ff9eaa;line-height:1.5}.foot{text-align:center;color:#7f86a4;font-size:9px;letter-spacing:1.5px;margin-top:25px}
+.app{width:min(1100px,100%);margin:auto;padding:20px 16px 55px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;gap:11px;align-items:center}.brand b{font-size:13px;letter-spacing:1.5px}.brand small{display:block;color:#e9c77a;font-size:9px;letter-spacing:2px;margin-top:4px}
+.hero,.panel,.tile{border-radius:22px;padding:21px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.tile strong{font-size:23px;display:block}.tile span{font-size:11px;color:#a8aec8}.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h2{font-size:16px;margin:0 0 5px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{padding:12px;border-radius:12px;background:#e9c77a12;border:1px solid #e9c77a35;color:#ead9ae;font-size:10px;line-height:1.6;margin-top:12px}
+.teacher{padding:11px;border-radius:12px;background:#ffffff09;border:1px solid #ffffff12;margin:8px 0;font-size:12px}.teacher small{display:block;color:#a8aec8;margin-top:4px}
+.logout{padding:10px 13px;border-radius:12px;border:1px solid #ffffff25;background:#ffffff0c;color:#fff}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.grid{gap:8px}.tile{padding:13px}.tile strong{font-size:19px}.row{grid-template-columns:1fr}}
+</style></head><body>
+<main class="card glass"><div class="logo">V</div><div class="kicker">VEDA COLLEGE OF PHARMACY</div><h1>Admin Login</h1><p>Sign in to manage teacher accounts and portal access.</p>
+<form id="f"><label>Admin username</label><input id="u" autocomplete="username" required placeholder="Enter username"><label>Password</label><input id="p" type="password" autocomplete="current-password" required placeholder="Enter password"><button class="primary" id="b">Secure Login</button><div class="msg" id="m"></div></form><div class="foot">VEDA CAMPUS • ADMIN PORTAL</div></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",authDomain:"veda-campus-febaf.firebaseapp.com",projectId:"veda-campus-febaf",storageBucket:"veda-campus-febaf.firebasestorage.app",messagingSenderId:"936660734120",appId:"1:936660734120:web:3275da2767f8066c4c329d",measurementId:"G-YC5ZXCX6S7"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),m=document.getElementById('m');
+onAuthStateChanged(auth,async user=>{if(!user)return;try{let s=await getDoc(doc(db,'admins',user.uid));if(s.exists()&&s.data().active===true)location.replace('admin-dashboard.html')}catch(e){}});
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();let b=document.getElementById('b');b.disabled=true;m.textContent='Checking account…';
+let u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value,email=u.includes('@')?u:u+'@veda-campus.local';
+try{let c=await signInWithEmailAndPassword(auth,email,p),s=await getDoc(doc(db,'admins',c.user.uid));if(!s.exists()||s.data().active!==true){m.textContent='Account is not authorised as an active admin.';b.disabled=false;return}location.replace('admin-dashboard.html')}
+catch(x){m.textContent=x.code==='auth/invalid-credential'?'Username or password is incorrect.':('Login failed: '+x.code);b.disabled=false}});
+</script></body></html>
