@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d2b">
+<title>VEDA - Teacher Dashboard</title>
+<style>
+:root{
+  --bg:#080d2b;--panel:rgba(255,255,255,.12);--line:rgba(210,175,255,.42);
+  --gold:#ffd15b;--purple:#8c35ff;--text:#fff;--muted:#e0d0ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{min-height:100vh;background:var(--bg);color:var(--text)}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:url("veda-campus-bg.jpg") center/cover no-repeat}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(5,10,35,.68)}
+.app{width:100%;max-width:1100px;margin:auto;padding:18px 16px 100px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;border:1px solid var(--line);border-radius:18px;background:rgba(10,13,48,.58);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 20px rgba(151,70,255,.18)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:43px;height:43px;border-radius:50%;background:#fff;color:#101a4a;border:2px solid var(--gold);display:grid;place-items:center;font-size:21px}
+.brand strong{display:block;letter-spacing:1px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn,.logout{border:1px solid var(--line);background:rgba(255,255,255,.10);color:white;border-radius:12px;padding:10px 12px;cursor:pointer}
+.logout{border-color:rgba(255,209,91,.65);color:#ffe29a;font-weight:700}
+.hero{margin:22px 0 18px;padding:23px 20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(101,0,236,.28),rgba(255,255,255,.12));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 24px rgba(151,70,255,.20)}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800}
+.hero h1{font-size:clamp(23px,5vw,34px);margin:8px 0 5px}
+.hero p{color:#eee5ff;font-size:13px;line-height:1.5}
+.teacher-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.pill{font-size:11px;padding:7px 10px;border-radius:20px;background:rgba(8,13,43,.45);border:1px solid rgba(255,255,255,.2);color:#fff}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}
+.section-title h2{font-size:17px}.section-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{min-height:142px;text-align:left;padding:17px;border-radius:19px;border:1px solid var(--line);background:rgba(255,255,255,.13);color:white;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 18px rgba(255,255,255,.04);cursor:pointer;transition:.2s}
+.tile:active{transform:scale(.98)}
+.tile .tile-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(140,53,255,.28);border:1px solid rgba(210,175,255,.35);font-size:21px;margin-bottom:13px}
+.tile strong{display:block;font-size:14px}.tile small{display:block;color:#e0d0ff;font-size:11px;margin-top:5px;line-height:1.4}
+.panel{margin-top:18px;padding:18px;border-radius:19px;border:1px solid var(--line);background:rgba(10,13,48,.60);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.panel h3{font-size:15px;margin-bottom:8px}.panel p{font-size:12px;color:var(--muted);line-height:1.6}
+.panel .empty{margin-top:12px;padding:13px;border-radius:12px;background:rgba(255,255,255,.07);font-size:12px;color:#f0d9ff}
+.view{display:none}.view.active{display:block}
+.back-home{border:0;background:none;color:#ffe29a;font-weight:700;margin-bottom:15px;cursor:pointer}
+.profile-row{display:flex;align-items:center;gap:13px;margin:12px 0}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6500ec,#a12cff);border:2px solid #d9b5ff;font-size:22px}
+.profile-row strong{display:block}.profile-row small{color:var(--muted)}
+.footer{text-align:center;margin-top:25px;color:#e0d0ff;font-size:10px;letter-spacing:1.2px}
+.nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(94%,520px);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px;border:1px solid var(--line);border-radius:18px;background:rgba(8,13,43,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 30px #0008}
+.nav button{border:0;border-radius:12px;background:transparent;color:#d9c9f5;padding:8px 3px;font-size:10px;cursor:pointer}
+.nav button span{display:block;font-size:18px;margin-bottom:3px}
+.nav button.active{background:linear-gradient(100deg,rgba(101,0,236,.75),rgba(161,44,255,.65));color:white}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#080d2b;z-index:10;color:#ffe29a;font-weight:700}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding-top:25px}.tile{min-height:155px}}
+</style>
+</head>
+<body>
+<div id="loading">VEDA • VERIFYING TEACHER...</div>
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">⚕</div>
+      <div><strong>VEDA CAMPUS</strong><small>TEACHER PORTAL</small></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="profileTop" aria-label="Profile">♙</button>
+      <button class="logout" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="homeView">
+      <div class="hero">
+        <div class="eyebrow">FACULTY DASHBOARD</div>
+        <h1>Welcome, <span id="teacherName">Teacher</span></h1>
+        <p>Your teaching workspace at VEDA College of Pharmacy.</p>
+        <div class="teacher-meta">
+          <span class="pill" id="departmentPill">Department: —</span>
+          <span class="pill" id="subjectPill">Subject: —</span>
+        </div>
+      </div>
+
+      <div class="section-title"><h2>Teacher Services</h2><span>YOUR WORKSPACE</span></div>
+      <div class="grid">
+        <button class="tile" data-view="attendanceView"><div class="tile-icon">✓</div><strong>Attendance</strong><small>Open attendance workspace</small></button>
+        <button class="tile" data-view="classesView"><div class="tile-icon">▤</div><strong>My Classes</strong><small>View assigned classes</small></button>
+        <button class="tile" data-view="studentsView"><div class="tile-icon">♙</div><strong>Student Details</strong><small>Student information workspace</small></button>
+        <button class="tile" data-view="timetableView"><div class="tile-icon">▦</div><strong>Timetable</strong><small>View teaching schedule</small></button>
+        <button class="tile" data-view="profileView"><div class="tile-icon">◎</div><strong>My Profile</strong><small>View your faculty profile</small></button>
+      </div>
+      <div class="panel"><h3>VEDA Faculty Notice</h3><p>Use the teacher portal to manage your assigned academic activities. Features will be connected step by step.</p></div>
+    </section>
+
+    <section class="view" id="attendanceView">
+      <button class="back-home" data-view="homeView">← Dashboard</button>
+      <div class="panel"><h3>Attendance</h3><p>Teacher attendance workspace.</p><div class="empty">Attendance marking module will be connected next. It will show only the classes assigned to your teacher account.</div></div>
+    </section>
+
+    <section class="view" id="classesView">
+      <button class="back-home" data-view="homeView">← Dashboard</button>
+      <div class="panel"><h3>My Classes</h3><p>Classes assigned to your account.</p><div class="empty" id="classesList">No class assignments are listed in your teacher profile yet.</div></div>
+    </section>
+
+    <section class="view" id="studentsView">
+      <button class="back-home" data-view="homeView">← Dashboard</button>
+      <div class="panel"><h3>Student Details</h3><p>Student records will be available here according to your assigned classes and access permissions.</p><div class="empty">Student details module will be connected after class assignments are configured.</div></div>
+    </section>
+
+    <section class="view" id="timetableView">
+      <button class="back-home" data-view="homeView">← Dashboard</button>
+      <div class="panel"><h3>My Timetable</h3><p>Your teaching schedule.</p><div class="empty">No timetable is connected to this dashboard yet.</div></div>
+    </section>
+
+    <section class="view" id="profileView">
+      <button class="back-home" data-view="homeView">← Dashboard</button>
+      <div class="panel">
+        <h3>My Teacher Profile</h3>
+        <div class="profile-row"><div class="avatar">⚕</div><div><strong id="profileName">Teacher</strong><small id="profileEmail">—</small></div></div>
+        <p id="profileDepartment">Department: —</p>
+        <p id="profileSubject">Subject: —</p>
+        <p id="profileUsername">Username: —</p>
+      </div>
+    </section>
+  </main>
+  <div class="footer">VEDA COLLEGE OF PHARMACY • BUILDING BETTER PHARMACISTS</div>
+</div>
+
+<nav class="nav" id="bottomNav" hidden>
+  <button class="active" data-view="homeView"><span>⌂</span>Home</button>
+  <button data-view="attendanceView"><span>✓</span>Attendance</button>
+  <button data-view="classesView"><span>▤</span>Classes</button>
+  <button data-view="profileView"><span>♙</span>Profile</button>
+</nav>
+
+<script>
+function switchView(viewId){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===viewId));
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===viewId));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-view]").forEach(button=>{
+  button.addEventListener("click",()=>switchView(button.dataset.view));
+});
+document.getElementById("profileTop").addEventListener("click",()=>switchView("profileView"));
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+  authDomain:"veda-campus-febaf.firebaseapp.com",
+  projectId:"veda-campus-febaf",
+  storageBucket:"veda-campus-febaf.firebasestorage.app",
+  messagingSenderId:"936660734120",
+  appId:"1:936660734120:web:3275da2767f8066c4c329d",
+  measurementId:"G-YC5ZXCX6S7"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const loading=document.getElementById("loading");
+const appView=document.getElementById("app");
+const nav=document.getElementById("bottomNav");
+
+onAuthStateChanged(auth,async user=>{
+  if(!user){
+    window.location.replace("teacher-login.html");
+    return;
+  }
+  try{
+    const snap=await getDoc(doc(db,"teachers",user.uid));
+    if(!snap.exists()||snap.data().active!==true){
+      await signOut(auth);
+      window.location.replace("teacher-login.html");
+      return;
+    }
+    const data=snap.data();
+    const name=data.name||data.fullName||data.teacherName||"Teacher";
+    const department=data.department||data.course||"Not assigned";
+    const subject=data.subject||"Not assigned";
+    document.getElementById("teacherName").textContent=name;
+    document.getElementById("departmentPill").textContent="Department: "+department;
+    document.getElementById("subjectPill").textContent="Subject: "+subject;
+    document.getElementById("profileName").textContent=name;
+    document.getElementById("profileEmail").textContent=user.email||"";
+    document.getElementById("profileDepartment").textContent="Department: "+department;
+    document.getElementById("profileSubject").textContent="Subject: "+subject;
+    document.getElementById("profileUsername").textContent="Username: "+(data.username||"Not set");
+    const assigned=data.classes||data.assignedClasses;
+    if(Array.isArray(assigned)&&assigned.length){
+      const list=document.getElementById("classesList");
+      list.textContent=assigned.join(" • ");
+    }
+    loading.style.display="none";
+    appView.hidden=false;
+    nav.hidden=false;
+  }catch(error){
+    console.error("Teacher dashboard verification failed:",error);
+    loading.textContent="Unable to verify teacher account. Please check your connection or contact the administrator.";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+  const button=document.getElementById("logoutBtn");
+  button.disabled=true;
+  button.textContent="Signing out...";
+  try{await signOut(auth);window.location.replace("teacher-login.html");}
+  catch(error){console.error(error);button.disabled=false;button.textContent="Logout";alert("Unable to logout. Please try again.");}
+});
+</script>
+</body>
+</html>
