@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d2b">
+<title>VEDA College of Pharmacy - Teacher Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+html,body{width:100%;min-height:100%}
+body{color:white;background:#080d2b}
+.page{min-height:100svh;width:100%;position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 0;isolation:isolate}
+.page:before{content:"";position:fixed;inset:0;z-index:-2;background-image:url("veda-campus-bg.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+.page:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(5,10,35,.30)}
+.top{text-align:center;width:100%;padding:0 12px}
+.tagline{font-size:13px;font-style:italic;letter-spacing:2px;text-shadow:0 2px 8px black}
+.logo{width:88px;height:88px;margin:30px auto 10px;border-radius:50%;background:rgba(255,255,255,.95);border:3px solid #e3b54d;box-shadow:0 0 20px #a35aff;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#101a4a}
+.symbol{font-size:29px}.logo strong{font-size:12px;letter-spacing:1px}.logo small{font-size:6px}
+.college-name{font-family:Georgia,serif;font-size:clamp(23px,6vw,32px);font-weight:bold;line-height:1.12;text-shadow:0 3px 12px black}
+.college-name span{color:#ffd15b}
+.subtitle{margin-top:7px;font-family:Georgia,serif;font-size:11px;font-style:italic;text-shadow:0 2px 8px black}
+.login-card{width:86%;max-width:340px;margin:17px auto 0;padding:19px 16px;border-radius:21px;background:rgba(255,255,255,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(210,175,255,.85);box-shadow:0 0 18px rgba(151,70,255,.45),inset 0 0 20px rgba(255,255,255,.08)}
+.card-heading{text-align:center;margin:0 0 17px}.card-heading h2{font-size:21px;color:#fff;letter-spacing:.4px}.card-heading p{font-size:11px;color:#f0d9ff;margin-top:5px}
+.input-box{height:46px;display:flex;align-items:center;border:1.5px solid #c09aff;border-radius:12px;margin-bottom:12px;background:rgba(255,255,255,.13)}
+.input-icon{width:42px;min-width:42px;text-align:center;font-size:17px;border-right:1px solid rgba(220,190,255,.55)}
+.input-box input{width:100%;min-width:0;height:100%;padding:0 10px;background:transparent;border:none;outline:none;color:white;font-size:13px}
+.input-box input::placeholder{color:rgba(255,255,255,.95)}
+.show-password{padding:9px;color:white;cursor:pointer;font-size:16px}
+.options{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:13px 0;font-size:11px}
+.options a{color:#f0d9ff;text-decoration:none;font-weight:bold}
+.login-btn{width:100%;height:46px;border:none;border-radius:30px;color:white;font-size:16px;font-weight:bold;letter-spacing:2px;background:linear-gradient(100deg,#6500ec,#a12cff);box-shadow:0 0 18px #8c35ff;cursor:pointer}
+.login-btn:active{transform:scale(.98)}.login-btn:disabled{opacity:.7;cursor:wait}
+.message{display:none;margin-top:12px;padding:10px;border-radius:10px;background:rgba(70,12,35,.72);border:1px solid rgba(255,170,190,.55);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.back-link{margin-top:15px;color:#ffe29a;text-decoration:none;font-size:12px;font-weight:bold;border:1px solid #ffd15b;border-radius:25px;padding:10px 18px;background:rgba(8,13,43,.55);box-shadow:0 0 12px rgba(255,209,91,.2)}
+.footer{width:100%;text-align:center;margin-top:16px;padding:12px 10px 16px;border-top:1px solid #a36aff;background:rgba(9,8,35,.45);backdrop-filter:blur(10px)}
+.footer h3{font-size:11px;letter-spacing:1.5px}.footer>p{margin-top:5px;font-size:10px;font-style:italic;letter-spacing:1px;color:#e0d0ff}
+.developer-name{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);text-align:center}
+.developer-name span{display:block;font-size:10px;letter-spacing:3px;color:#e0d0ff;font-weight:bold}
+.developer-name h2{margin-top:7px;font-size:clamp(17px,4.5vw,22px);font-weight:900;letter-spacing:1.5px;color:#ffd15b;text-shadow:0 0 12px rgba(255,209,91,.7)}
+.developer-name .quote{margin-top:8px;font-size:11px;font-style:italic;color:#fff;letter-spacing:.4px;line-height:1.5;text-shadow:0 2px 8px black}
+@media(max-height:700px){.logo{width:68px;height:68px;margin-top:12px}.symbol{font-size:22px}.college-name{font-size:23px}.login-card{margin-top:10px;padding:14px}.input-box{height:40px;margin-bottom:8px}.options{margin:9px 0}.footer{margin-top:10px;padding:9px 10px 12px}.developer-name{margin-top:10px;padding-top:9px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div class="tagline">Learn • Practice • Excel</div>
+    <div class="logo"><div class="symbol">⚕</div><strong>VEDA</strong><small>COLLEGE OF PHARMACY</small></div>
+    <div class="college-name">VEDA <span>COLLEGE</span><br><span>OF PHARMACY</span></div>
+    <p class="subtitle">Your College. Your Learning. Your Future.</p>
+  </div>
+  <div class="login-card">
+    <div class="card-heading"><h2>Teacher Login</h2><p>Secure access for VEDA faculty</p></div>
+    <form id="teacherLoginForm">
+      <div class="input-box"><div class="input-icon">♟</div><input type="text" id="username" placeholder="Teacher Username" autocomplete="username" required></div>
+      <div class="input-box"><div class="input-icon">🔒</div><input type="password" id="password" placeholder="Password" autocomplete="current-password" required><span class="show-password" id="togglePassword" role="button" tabindex="0" aria-label="Show password">◉</span></div>
+      <div class="options"><a href="#" id="forgotUsername">Forgot Username?</a><a href="#" id="forgotPassword">Forgot Password?</a></div>
+      <button class="login-btn" id="loginButton" type="submit">⇥ &nbsp; LOGIN</button>
+      <div class="message" id="message" role="alert"></div>
+    </form>
+  </div>
+  <a href="login.html" class="back-link">← &nbsp; BACK TO STUDENT LOGIN</a>
+  <div class="footer">
+    <h3>VEDA COLLEGE OF PHARMACY</h3><p>Building Better Pharmacists</p>
+    <div class="developer-name"><span>DEVELOPED BY</span><h2>NAMBURI PREM ABHILASH</h2><p class="quote">“From Vision to Reality — One Line at a Time.”</p></div>
+  </div>
+</div>
+<script>
+const passwordInput=document.getElementById("password");
+const toggle=document.getElementById("togglePassword");
+function togglePassword(){passwordInput.type=passwordInput.type==="password"?"text":"password";}
+toggle.addEventListener("click",togglePassword);
+toggle.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();togglePassword();}});
+function showMessage(text){const box=document.getElementById("message");box.textContent=text;box.style.display="block";}
+document.getElementById("forgotUsername").addEventListener("click",e=>{e.preventDefault();showMessage("Please contact your college administrator to recover your teacher username.");});
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+const firebaseConfig={
+  apiKey:"AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+  authDomain:"veda-campus-febaf.firebaseapp.com",
+  projectId:"veda-campus-febaf",
+  storageBucket:"veda-campus-febaf.firebasestorage.app",
+  messagingSenderId:"936660734120",
+  appId:"1:936660734120:web:3275da2767f8066c4c329d",
+  measurementId:"G-YC5ZXCX6S7"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const form=document.getElementById("teacherLoginForm"),button=document.getElementById("loginButton"),usernameInput=document.getElementById("username"),messageBox=document.getElementById("message");
+document.getElementById("forgotPassword").addEventListener("click",async e=>{
+  e.preventDefault();
+  const username=usernameInput.value.trim().toLowerCase();
+  if(!username){showMessage("Enter your teacher username first.");return;}
+  if(!/^[a-z0-9._-]+$/.test(username)){showMessage("Enter a valid teacher username.");return;}
+  try{await sendPasswordResetEmail(auth,username+"@veda-campus.local");showMessage("Password reset link sent to the email address registered for this teacher account.");}
+  catch(error){console.error(error);showMessage("Could not send reset link. Check the username or contact your administrator.");}
+});
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const username=usernameInput.value.trim().toLowerCase(),password=document.getElementById("password").value;
+  if(!/^[a-z0-9._-]+$/.test(username)){showMessage("Use only lowercase letters, numbers, dots, underscores or hyphens in the username.");return;}
+  button.disabled=true;button.textContent="PLEASE WAIT...";messageBox.style.display="none";
+  try{
+    const credential=await signInWithEmailAndPassword(auth,username+"@veda-campus.local",password);
+    const teacherSnap=await getDoc(doc(db,"teachers",credential.user.uid));
+    if(!teacherSnap.exists()){await signOut(auth);throw new Error("Teacher profile not found. Please contact the administrator.");}
+    if(teacherSnap.data().active!==true){await signOut(auth);throw new Error("Your teacher account is not active. Please contact the administrator.");}
+    window.location.replace("teacher-dashboard.html");
+  }catch(error){
+    console.error("Teacher login error:",error);
+    let msg=error.message||"Login failed. Please try again.";
+    if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(error.code))msg="Incorrect teacher username or password.";
+    else if(error.code==="auth/too-many-requests")msg="Too many attempts. Please try again later.";
+    else if(error.code==="auth/network-request-failed")msg="Network error. Check your internet connection.";
+    showMessage(msg);button.disabled=false;button.textContent="⇥  LOGIN";
+  }
+});
+</script>
+</body>
+</html>
