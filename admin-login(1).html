@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d2b">
+<title>VEDA Admin Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+html,body{width:100%;min-height:100%}
+body{color:#fff;background:#080d2b}
+.page{min-height:100svh;width:100%;display:flex;flex-direction:column;align-items:center;padding:12px 0;isolation:isolate}
+.page:before{content:"";position:fixed;inset:0;z-index:-2;background:url("veda-campus-bg.jpg") center/cover no-repeat}
+.page:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(5,10,35,.38)}
+.top{text-align:center;width:100%;padding:0 12px}
+.tagline{font-size:13px;font-style:italic;letter-spacing:2px;text-shadow:0 2px 8px #000}
+.logo{width:88px;height:88px;margin:30px auto 10px;border-radius:50%;background:rgba(255,255,255,.95);border:3px solid #e3b54d;box-shadow:0 0 20px #a35aff;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#101a4a}
+.symbol{font-size:29px}.logo strong{font-size:12px;letter-spacing:1px}.logo small{font-size:6px}
+.college-name{font-family:Georgia,serif;font-size:clamp(23px,6vw,32px);font-weight:bold;line-height:1.12;text-shadow:0 3px 12px #000}
+.college-name span{color:#ffd15b}
+.subtitle{margin-top:7px;font-family:Georgia,serif;font-size:11px;font-style:italic;text-shadow:0 2px 8px #000}
+.login-card{width:86%;max-width:360px;margin:22px auto 0;padding:19px 16px;border-radius:21px;background:rgba(255,255,255,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(232,211,154,.9);box-shadow:0 0 18px rgba(232,211,154,.25),inset 0 0 20px rgba(255,255,255,.08)}
+.heading{text-align:center;margin-bottom:16px}.heading h2{color:#f2dfaf;font-size:21px;letter-spacing:1px}.heading p{font-size:11px;margin-top:5px;color:#f5edda}
+.input-box{height:46px;display:flex;align-items:center;border:1.5px solid #e8d39a;border-radius:12px;margin-bottom:12px;background:rgba(255,255,255,.13)}
+.input-icon{width:42px;min-width:42px;text-align:center;font-size:17px;border-right:1px solid rgba(232,211,154,.55)}
+.input-box input{width:100%;min-width:0;height:100%;padding:0 10px;background:transparent;border:0;outline:0;color:#fff;font-size:14px}
+.input-box input::placeholder{color:rgba(255,255,255,.95)}
+.show-password{padding:9px;color:#fff;cursor:pointer;font-size:16px}
+.login-btn{width:100%;height:46px;border:1px solid #e8d39a;border-radius:30px;color:#17152a;font-size:15px;font-weight:bold;letter-spacing:1.5px;background:linear-gradient(100deg,#e8d39a,#f7e9c2);box-shadow:0 0 16px rgba(232,211,154,.3);cursor:pointer;margin-top:5px}
+.login-btn:disabled{opacity:.7;cursor:wait}
+.message{display:none;margin-top:12px;padding:10px;border-radius:10px;background:rgba(80,15,30,.55);font-size:12px;line-height:1.4;color:#fff}
+.back-link{margin-top:18px;color:#f2dfaf;text-decoration:none;font-size:13px;font-weight:bold}
+.footer{width:100%;text-align:center;margin-top:auto;padding:18px 10px 14px;border-top:1px solid #a36aff;background:rgba(9,8,35,.45);backdrop-filter:blur(10px)}
+.footer h3{font-size:13px;letter-spacing:1.2px}.footer p{font-size:11px;font-style:italic;margin-top:5px;color:#ddd}
+@media(max-width:360px){.logo{margin-top:20px}.login-card{margin-top:16px}.college-name{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div class="tagline">Learn • Practice • Excel</div>
+    <div class="logo"><div class="symbol">⚕</div><strong>VEDA</strong><small>COLLEGE OF PHARMACY</small></div>
+    <div class="college-name">VEDA <span>COLLEGE</span><br><span>OF PHARMACY</span></div>
+    <p class="subtitle">Your College. Your Learning. Your Future.</p>
+  </div>
+
+  <div class="login-card">
+    <div class="heading">
+      <h2>COLLEGE ADMINISTRATIVE PORTAL</h2>
+      <p>Secure access for authorized administrators</p>
+    </div>
+    <form id="adminLoginForm">
+      <div class="input-box">
+        <div class="input-icon">♟</div>
+        <input id="username" type="text" placeholder="Admin Username" autocomplete="username" required>
+      </div>
+      <div class="input-box">
+        <div class="input-icon">🔒</div>
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <span class="show-password" id="togglePassword" role="button" tabindex="0" aria-label="Show password">◉</span>
+      </div>
+      <button class="login-btn" id="loginButton" type="submit">LOGIN TO ADMIN PORTAL</button>
+      <div class="message" id="message" role="alert"></div>
+    </form>
+  </div>
+
+  <a href="login.html" class="back-link">← BACK TO MAIN LOGIN</a>
+
+  <div class="footer">
+    <h3>VEDA COLLEGE OF PHARMACY</h3>
+    <p>Building Better Pharmacists</p>
+  </div>
+</div>
+
+<script>
+const passwordInput=document.getElementById("password");
+const toggle=document.getElementById("togglePassword");
+function togglePassword(){passwordInput.type=passwordInput.type==="password"?"text":"password";}
+toggle.addEventListener("click",togglePassword);
+toggle.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();togglePassword();}});
+function showMessage(message){const box=document.getElementById("message");box.textContent=message;box.style.display="block";}
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+  authDomain:"veda-campus-febaf.firebaseapp.com",
+  projectId:"veda-campus-febaf",
+  storageBucket:"veda-campus-febaf.firebasestorage.app",
+  messagingSenderId:"936660734120",
+  appId:"1:936660734120:web:3275da2767f8066c4c329d",
+  measurementId:"G-YC5ZXCX6S7"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const form=document.getElementById("adminLoginForm");
+const button=document.getElementById("loginButton");
+const usernameInput=document.getElementById("username");
+
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const username=usernameInput.value.trim().toLowerCase();
+  const password=passwordInput.value;
+  if(!/^[a-z0-9._-]+$/.test(username)){
+    showMessage("Use lowercase letters, numbers, dots, underscores or hyphens in the username.");
+    return;
+  }
+  button.disabled=true;
+  button.textContent="VERIFYING...";
+  try{
+    await setPersistence(auth,browserLocalPersistence);
+    const credential=await signInWithEmailAndPassword(auth,username+"@veda-campus.local",password);
+    const adminSnap=await getDoc(doc(db,"admins",credential.user.uid));
+    if(!adminSnap.exists()||adminSnap.data().active!==true){
+      await signOut(auth);
+      throw new Error("This account is not an active administrator. Contact the college administrator.");
+    }
+    window.location.replace("admin-dashboard.html");
+  }catch(error){
+    console.error("Admin login error:",error);
+    let message=error.message||"Admin login failed. Please try again.";
+    if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(error.code)){
+      message="Incorrect admin username or password.";
+    }else if(error.code==="auth/too-many-requests"){
+      message="Too many attempts. Please try again later.";
+    }else if(error.code==="auth/network-request-failed"){
+      message="Network error. Check your internet connection.";
+    }else if(error.code==="permission-denied"){
+      message="Permission denied. Check the Firestore admin access rules.";
+    }
+    showMessage(message);
+    button.disabled=false;
+    button.textContent="LOGIN TO ADMIN PORTAL";
+  }
+});
+</script>
+</body>
+</html>
