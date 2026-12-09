@@ -374,10 +374,18 @@ body.ai-open .bottom-nav{display:none}body.ai-open .app{padding-bottom:0}
   <button class="primary" onclick="firebaseLogout()" style="margin-top:14px">Logout</button><p class="demo-note">Profile photo is currently saved in this browser only.</p>
 </section>
 
+
 <section class="page" id="notifications">
-  <div class="page-title"><div class="eyebrow">CAMPUS UPDATES</div><h1>Notifications</h1><p class="sub">Important reminders and updates.</p></div>
-  <div class="row"><div class="row-icon">📢</div><div class="row-main"><strong>No new notifications</strong><small>Official college updates will appear here when published.</small></div></div>
+  <div class="page-title">
+    <div class="eyebrow">CAMPUS UPDATES</div>
+    <h1>Notifications</h1>
+    <p class="sub" id="notificationCount">Loading announcements...</p>
+  </div>
+  <div id="notificationList" class="list">
+    <p class="sub">Loading notifications...</p>
+  </div>
 </section>
+  
 
 <section class="page" id="gallery">
   <div class="page-title"><div class="eyebrow">CAMPUS MOMENTS</div><h1>Gallery</h1><p class="sub">College events, celebrations and campus memories.</p></div>
