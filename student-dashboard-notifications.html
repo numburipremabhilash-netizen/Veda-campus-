@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDA CAMPUS | Student Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+:root{
+    --bg:#080d1c;
+    --card:#121d34;
+    --card2:#1b2945;
+    --purple:#805cff;
+    --blue:#398bff;
+    --green:#20d6a0;
+    --text:#ffffff;
+    --muted:#a6b2ca;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    color:white;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px;
+    background:#101a30;
+    border-bottom:1px solid #293957;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:bold;
+    color:#a995ff;
+    letter-spacing:1px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile-small{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#805cff,#398bff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:18px;
+}
+
+.page{
+    display:none;
+    animation:fade .25s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(5px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.welcome{
+    background:linear-gradient(120deg,#5536b9,#1768ba);
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:0 8px 30px #0005;
+}
+
+.welcome h1{
+    font-size:25px;
+    margin-bottom:9px;
+}
+
+.welcome p{
+    color:#e0e6ff;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.section-title{
+    font-size:19px;
+    margin:23px 0 14px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.card{
+    background:linear-gradient(145deg,#17243d,#101a30);
+    padding:18px;
+    border-radius:17px;
+    border:1px solid #293957;
+    min-width:0;
+}
+
+.card h3{
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+}
+
+.card-icon{
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.action-card{
+    cursor:pointer;
+    transition:.2s;
+}
+
+.action-card:active{
+    transform:scale(.97);
+}
+
+.action-card:hover{
+    border-color:#8060ff;
+}
+
+.big-card{
+    padding:22px;
+    border-radius:20px;
+    background:linear-gradient(130deg,#202d4c,#17213a);
+    border:1px solid #344467;
+    margin-bottom:15px;
+}
+
+.primary-btn{
+    background:linear-gradient(100deg,#805cff,#398bff);
+    padding:12px 18px;
+    border-radius:11px;
+    font-weight:bold;
+    margin-top:12px;
+}
+
+.secondary-btn{
+    background:#263956;
+    padding:10px 15px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.input{
+    width:100%;
+    padding:13px;
+    margin:8px 0;
+    background:#0c1528;
+    border:1px solid #344665;
+    color:white;
+    border-radius:10px;
+    outline:none;
+}
+
+textarea.input{
+    min-height:100px;
+    resize:vertical;
+}
+
+.muted{
+    color:var(--muted);
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:20px;
+    background:#26365c;
+    color:#bbaaff;
+    font-size:11px;
+}
+
+.progress{
+    width:100%;
+    height:9px;
+    background:#26334b;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+.progress-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#805cff,#20d6a0);
+}
+
+.list-item{
+    padding:14px;
+    background:#17243d;
+    border:1px solid #293957;
+    border-radius:12px;
+    margin:9px 0;
+}
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#101a30;
+    border-top:1px solid #293957;
+    display:flex;
+    justify-content:space-around;
+    padding:10px 4px;
+    z-index:200;
+}
+
+.nav-btn{
+    background:transparent;
+    color:#91a0bd;
+    font-size:11px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    min-width:55px;
+}
+
+.nav-btn span{
+    font-size:20px;
+}
+
+.nav-btn.active{
+    color:#a995ff;
+}
+
+main{
+    padding-bottom:90px;
+}
+
+.chat-box{
+    height:350px;
+    overflow-y:auto;
+    background:#0d172b;
+    border:1px solid #293957;
+    border-radius:15px;
+    padding:12px;
+}
+
+.chat-message{
+    padding:11px;
+    border-radius:12px;
+    margin:8px 0;
+    max-width:90%;
+    font-size:14px;
+    line-height:1.5;
+    white-space:pre-wrap;
+}
+
+.user-message{
+    background:#5941a8;
+    margin-left:auto;
+}
+
+.ai-message{
+    background:#1b2a45;
+    margin-right:auto;
+}
+
+.timer{
+    font-size:45px;
+    text-align:center;
+    font-weight:bold;
+    margin:20px;
+    color:#a995ff;
+}
+
+.quiz-option{
+    display:block;
+    width:100%;
+    padding:13px;
+    text-align:left;
+    margin:8px 0;
+    border-radius:10px;
+    background:#263956;
+}
+
+.quiz-option:hover{
+    background:#5941a8;
+}
+
+footer{
+    text-align:center;
+    color:#667693;
+    padding:20px;
+    font-size:12px;
+}
+
+@media(min-width:700px){
+    .grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:360px){
+    .logo{
+        font-size:17px;
+    }
+
+    .nav-btn{
+        font-size:10px;
+        min-width:45px;
+    }
+
+    .nav-btn span{
+        font-size:18px;
+    }
+}
+
+</style>
+<style>
+.veda-game-categories .card{min-height:190px}.veda-study-category{border:1px solid rgba(95,145,255,.45)}.veda-fun-category{border:1px solid rgba(190,110,255,.4)}
+.ttt-board{display:grid;grid-template-columns:repeat(3, minmax(65px,1fr));gap:8px;max-width:320px;margin:18px auto}.ttt-cell{height:85px;border:1px solid rgba(120,150,255,.45);border-radius:14px;background:rgba(255,255,255,.07);color:inherit;font-size:32px;font-weight:800}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VEDA CAMPUS</div>
+
+    <div class="header-right">
+        <span id="headerStudentName">Student</span>
+
+        <div class="profile-small" id="headerProfile">
+            S
+        </div>
+    </div>
+</header>
+
+<main>
+<div class="container">
+ <!-- HOME PAGE -->
+<section id="homePage" class="page active">
+
+    <div class="welcome">
+        <span class="badge">STUDENT PORTAL</span>
+        <h1>Welcome, <span id="studentName">Student</span> 👋</h1>
+        <p>Your learning journey starts here. Learn, explore and achieve more with VEDA CAMPUS.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">🎓</div>
+            <h3>My Course</h3>
+            <p id="studentCourse">Loading course...</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📚</div>
+            <h3>My Year</h3>
+            <p id="studentYear">Loading year...</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔥</div>
+            <h3>Study Streak</h3>
+            <p><span id="homeStreak">0</span> Days</p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Academic Dashboard</h2>
+
+    <div class="grid">
+
+        <div class="card action-card" onclick="openPage('timetablePage')">
+            <div class="card-icon">🗓️</div>
+            <h3>My Timetable</h3>
+            <p>View your daily class timetable.</p>
+        </div>
+
+        <div class="card action-card" onclick="location.href='attendance.html'">
+            <div class="card-icon">📊</div>
+            <h3>My Attendance</h3>
+            <p>View your complete subject-wise attendance.</p>
+        </div>
+
+        <div class="card action-card" onclick="location.href='study-materials.html'">
+            <div class="card-icon">📖</div>
+            <h3>Study Materials</h3>
+            <p>Access your study notes and materials.</p>
+        </div>
+
+        <div class="card action-card" onclick="location.href='digital-library.html'">
+            <div class="card-icon">📚</div>
+            <h3>Digital Library</h3>
+            <p>Explore your digital learning library.</p>
+        </div>
+
+        <div class="card action-card" onclick="location.href='question-papers.html'">
+            <div class="card-icon">📝</div>
+            <h3>Question Papers</h3>
+            <p>Practice previous examination papers.</p>
+        </div>
+
+        <div class="card action-card" onclick="location.href='important-questions.html'">
+            <div class="card-icon">⭐</div>
+            <h3>Important Questions</h3>
+            <p>Prepare important exam questions.</p>
+        </div>
+
+        <div class="card action-card" onclick="location.href='gallery.html'">
+            <div class="card-icon">🖼️</div>
+            <h3>College Gallery</h3>
+            <p>Explore college memories and events.</p>
+        </div>
+
+        <div class="card action-card" onclick="openPage('notificationsPage')">
+            <div class="card-icon">🔔</div>
+            <h3>Notifications</h3>
+            <p>Check the latest college updates.</p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Smart Learning</h2>
+
+    <div class="big-card">
+        <div class="card-icon">🤖</div>
+        <h2>VEDA AI Tutor</h2>
+        <p class="muted">Your personal AI study assistant. Ask questions, understand difficult topics and prepare for exams.</p>
+        <button class="primary-btn" onclick="openPage('aiPage')">
+            Open AI Tutor →
+        </button>
+    </div>
+
+    <div class="grid">
+
+        <div class="card action-card" onclick="openPage('gamesPage')">
+            <div class="card-icon">🎮</div>
+            <h3>Learning Games</h3>
+            <p>Learn through fun quizzes and challenges.</p>
+        </div>
+
+        <div class="card action-card" onclick="openPage('timerPage')">
+            <div class="card-icon">⏱️</div>
+            <h3>Study Timer</h3>
+            <p>Track your focused study sessions.</p>
+        </div>
+
+        <div class="card action-card" onclick="openPage('chatPage')">
+            <div class="card-icon">💬</div>
+            <h3>Student Chat</h3>
+            <p>Open the student chat section.</p>
+        </div>
+
+        <div class="card action-card" onclick="openPage('profilePage')">
+            <div class="card-icon">👤</div>
+            <h3>My Profile</h3>
+            <p>View your student information.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TIMETABLE PAGE -->
+
+<section id="timetablePage" class="page">
+
+    <h2 class="section-title">🗓️ My Timetable</h2>
+
+    <div class="big-card">
+        <h3>Your Class Schedule</h3>
+        <p class="muted">View your college timetable below.</p>
+
+        <button class="primary-btn"
+        onclick="location.href='timetable.html'">
+            View Full Timetable →
+        </button>
+    </div>
+
+    <div id="timetableContent">
+        <div class="list-item">
+            <p class="muted">Your timetable will be available here.</p>
+        </div>
+    </div>
+
+    <button class="secondary-btn" onclick="openPage('homePage')">
+        ← Back to Home
+    </button>
+
+</section>
+
+
+<!-- PROFILE PAGE -->
+
+<section id="profilePage" class="page">
+
+    <h2 class="section-title">👤 My Profile</h2>
+
+    <div class="big-card">
+        <div class="profile-small" style="width:70px;height:70px;font-size:28px;margin-bottom:15px"
+        id="profileAvatar">S</div>
+
+        <h2 id="profileName">Student Name</h2>
+        <p class="muted" id="profileEmail">Student Email</p>
+    </div>
+
+    <div class="card">
+        <h3>Student Information</h3>
+
+        <div class="list-item">
+            <p class="muted">Student Name</p>
+            <p id="infoName">-</p>
+        </div>
+
+        <div class="list-item">
+            <p class="muted">Email</p>
+            <p id="infoEmail">-</p>
+        </div>
+
+        <div class="list-item">
+            <p class="muted">Course / Branch</p>
+            <p id="infoCourse">-</p>
+        </div>
+
+        <div class="list-item">
+            <p class="muted">Year</p>
+            <p id="infoYear">-</p>
+        </div>
+
+        <div class="list-item">
+            <p class="muted">Roll Number</p>
+            <p id="infoRoll">-</p>
+        </div>
+    </div>
+
+    <button class="secondary-btn" onclick="logoutStudent()">
+        Logout
+    </button>
+
+</section>
+
+
+<!-- AI TUTOR PAGE -->
+
+<section id="aiPage" class="page">
+
+    <div class="welcome">
+        <span class="badge">POWERED BY AI</span>
+        <h1>🤖 VEDA AI Tutor</h1>
+        <p>Your personal pharmacy learning assistant.</p>
+    </div>
+
+    <div class="big-card">
+        <h3>What can I help you with?</h3>
+        <p class="muted">
+            Ask about pharmacy subjects, definitions, mechanisms,
+            pharmacology, pharmaceutics and exam preparation.
+        </p>
+
+        <div class="grid" style="margin-top:15px">
+
+            <button class="secondary-btn"
+            onclick="setAIPrompt('Explain Pharmacology in simple words')">
+                💊 Pharmacology
+            </button>
+
+            <button class="secondary-btn"
+            onclick="setAIPrompt('Explain Pharmaceutics with examples')">
+                🧪 Pharmaceutics
+            </button>
+
+            <button class="secondary-btn"
+            onclick="setAIPrompt('Explain Human Anatomy and Physiology')">
+                🫀 Human Anatomy
+            </button>
+
+            <button class="secondary-btn"
+            onclick="setAIPrompt('Help me prepare for pharmacy exams')">
+                📝 Exam Preparation
+            </button>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Ask VEDA AI</h3>
+
+        <div class="chat-box" id="aiChatBox">
+            <div class="chat-message ai-message">
+                Hello! 👋 I am VEDA AI Tutor.
+
+                Ask me any pharmacy-related question. I will help you understand it in simple language.
+            </div>
+        </div>
+
+        <textarea
+        id="aiInput"
+        class="input"
+        placeholder="Ask your question here..."></textarea>
+
+        <button class="primary-btn" id="aiSendBtn" onclick="askAI()">
+            Send Question →
+        </button>
+
+        <p class="muted" style="margin-top:12px;font-size:11px">
+            AI-generated educational information. Verify important medical information with your textbooks and teachers.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- GAMES HUB PAGE -->
+<section id="gamesPage" class="page">
+  <div class="welcome"><span class="badge">VEDA GAMES</span><h1>🎮 Games Zone</h1><p>Choose how you want to play today.</p></div>
+  <div class="grid veda-game-categories">
+    <div class="card action-card veda-study-category" onclick="openPage('studyGamesPage')"><div class="card-icon">📚</div><h3>Study Games</h3><p>Learn • Play • Improve</p><button class="primary-btn">Explore Study Games →</button></div>
+    <div class="card action-card veda-fun-category" onclick="openPage('entertainmentGamesPage')"><div class="card-icon">🎉</div><h3>Entertainment Games</h3><p>Play • Enjoy • Relax</p><button class="primary-btn">Explore Games →</button></div>
+  </div>
+  <div class="big-card" style="margin-top:18px"><h3>🌟 Daily Game Challenge</h3><p id="dailyGameChallenge">Answer 5 pharmacy questions today.</p><p class="muted">Preview challenge. Verified rewards require a trusted server-side score system.</p></div>
+  <div class="big-card"><h3>🏆 Game Leaderboard</h3><p class="muted">Demo rankings on this device. Not a live college leaderboard.</p><div class="list-item">🥇 Ananya — 420 XP</div><div class="list-item">🥈 Rahul — 380 XP</div><div class="list-item">🥉 You — <span id="gamePoints">0 XP</span></div></div>
+</section>
+
+<!-- STUDY GAMES CATEGORY -->
+<section id="studyGamesPage" class="page">
+ <div class="welcome"><h1>📚 Study Games</h1><p>Build pharmacy knowledge through quick challenges.</p></div>
+ <div class="grid">
+  <div class="card action-card" onclick="openPage('quizPage')"><div class="card-icon">🧠</div><h3>Pharmacy Quiz</h3><p>Test your subject knowledge.</p></div>
+  <div class="card action-card" onclick="openPage('guessPage')"><div class="card-icon">💊</div><h3>Guess the Drug</h3><p>Identify medicines from clues.</p></div>
+  <div class="card action-card" onclick="openPage('matchPage')"><div class="card-icon">🔗</div><h3>Match the Terms</h3><p>Match pharmacy terms with meanings.</p></div>
+  <div class="card action-card" onclick="openPage('spinPage')"><div class="card-icon">🎡</div><h3>Spin & Learn</h3><p>Get a random learning challenge.</p></div>
+  <div class="card action-card" onclick="openPage('studyExtraPage')"><div class="card-icon">🧪</div><h3>Chemistry Match</h3><p>Practice chemistry facts and formulas.</p></div>
+  <div class="card action-card" onclick="openPage('studyExtraPage')"><div class="card-icon">🖼️</div><h3>Identify the Image</h3><p>Recognize pharmacy and science items.</p></div>
+  <div class="card action-card" onclick="openPage('studyExtraPage')"><div class="card-icon">🔤</div><h3>Pharmacy Word Puzzle</h3><p>Explore important pharmacy terms.</p></div>
+  <div class="card action-card" onclick="openPage('studyExtraPage')"><div class="card-icon">🏥</div><h3>Medical Case Challenge</h3><p>Think through educational case questions.</p></div>
+  <div class="card action-card" onclick="openPage('studyExtraPage')"><div class="card-icon">🔢</div><h3>Calculation Challenge</h3><p>Practice basic pharmacy calculations.</p></div>
+ </div>
+ <div class="big-card" style="margin-top:16px"><h3>🏆 Your Learning Points</h3><h1 id="studyGamePoints">0 XP</h1><p class="muted">Existing quiz activities continue to use the current learning-points logic.</p></div>
+ <button class="secondary-btn" onclick="openPage('gamesPage')">← Back to Games</button>
+</section>
+
+<section id="studyExtraPage" class="page"><h2 class="section-title">📚 Study Challenge</h2><div class="big-card"><p>This study activity is planned for the next game update. Existing Pharmacy Quiz, Guess the Drug, Match the Terms and Spin & Learn are available now.</p></div><button class="secondary-btn" onclick="openPage('studyGamesPage')">← Back to Study Games</button></section>
+
+<!-- ENTERTAINMENT GAMES CATEGORY -->
+<section id="entertainmentGamesPage" class="page">
+ <div class="welcome"><h1>🎉 Entertainment Games</h1><p>Take a break and enjoy some mini games.</p></div>
+ <div class="grid">
+  <div class="card action-card" onclick="openPage('ticTacToePage')"><div class="card-icon">❌⭕</div><h3>Tic Tac Toe</h3><p>Play against a friend on this device.</p></div>
+  <div class="card action-card" onclick="openPage('rpsPage')"><div class="card-icon">✊</div><h3>Rock Paper Scissors</h3><p>Challenge the computer.</p></div>
+  <div class="card action-card" onclick="openPage('reactionPage')"><div class="card-icon">⚡</div><h3>Reaction Test</h3><p>Test how quickly you can react.</p></div>
+  <div class="card action-card" onclick="openPage('funComingPage')"><div class="card-icon">🧠</div><h3>Memory Match</h3><p>Train your memory.</p></div>
+  <div class="card action-card" onclick="openPage('funComingPage')"><div class="card-icon">🔢</div><h3>2048 & Number Puzzle</h3><p>Combine numbers and solve puzzles.</p></div>
+  <div class="card action-card" onclick="openPage('funComingPage')"><div class="card-icon">🐍</div><h3>Snake Game</h3><p>Classic arcade fun.</p></div>
+  <div class="card action-card" onclick="openPage('funComingPage')"><div class="card-icon">🏎️</div><h3>Mini Racing</h3><p>A quick racing challenge.</p></div>
+  <div class="card action-card" onclick="openPage('funComingPage')"><div class="card-icon">🌀</div><h3>Maze Runner</h3><p>Find your way out of the maze.</p></div>
+  <div class="card action-card" onclick="openPage('funComingPage')"><div class="card-icon">🫧</div><h3>Bubble Shooter</h3><p>Match colourful bubbles.</p></div>
+  <div class="card action-card" onclick="openPage('funComingPage')"><div class="card-icon">🧱</div><h3>Brick Breaker</h3><p>Break the blocks.</p></div>
+ </div>
+ <div class="big-card" style="margin-top:16px"><h3>🎁 Daily Rewards & Winning Streak</h3><p>Play regularly and track your personal game progress. Rewards shown here are a preview, not verified VEDA Score credits.</p><p>👥 Challenge a Friend — multiplayer invite feature planned.</p></div>
+ <button class="secondary-btn" onclick="openPage('gamesPage')">← Back to Games</button>
+</section>
+
+<section id="ticTacToePage" class="page"><h2 class="section-title">❌⭕ Tic Tac Toe</h2><div class="big-card"><p id="tttStatus">X's turn</p><div id="tttBoard" class="ttt-board"></div><button class="primary-btn" onclick="resetTTT()">Play Again</button></div><button class="secondary-btn" onclick="openPage('entertainmentGamesPage')">← Back to Entertainment</button></section>
+<section id="rpsPage" class="page"><h2 class="section-title">✊ Rock Paper Scissors</h2><div class="big-card" style="text-align:center"><p id="rpsResult">Choose your move!</p><div class="grid"><button class="primary-btn" onclick="playRPS('Rock')">✊ Rock</button><button class="primary-btn" onclick="playRPS('Paper')">✋ Paper</button><button class="primary-btn" onclick="playRPS('Scissors')">✌️ Scissors</button></div><p id="rpsScore">You 0 — 0 Computer</p></div><button class="secondary-btn" onclick="openPage('entertainmentGamesPage')">← Back to Entertainment</button></section>
+<section id="reactionPage" class="page"><h2 class="section-title">⚡ Reaction Test</h2><div class="big-card" style="text-align:center"><p id="reactionMessage">Tap Start, then wait for green.</p><button id="reactionPad" class="primary-btn" style="min-height:120px;width:100%" onclick="reactionTap()">START</button><p id="reactionBest">Best: —</p></div><button class="secondary-btn" onclick="openPage('entertainmentGamesPage')">← Back to Entertainment</button></section>
+<section id="funComingPage" class="page"><h2 class="section-title">🎮 Coming Soon</h2><div class="big-card"><p>This mini game is planned for a future VEDA Games update. Tic Tac Toe, Rock Paper Scissors and Reaction Test are playable now.</p></div><button class="secondary-btn" onclick="openPage('entertainmentGamesPage')">← Back to Entertainment</button></section>
+
+<!-- CHAT PAGE -->
+
+<section id="chatPage" class="page">
+
+    <h2 class="section-title">💬 Student Chat</h2>
+
+    <div class="big-card">
+        <h3>Student Communication</h3>
+        <p class="muted">
+            Student chat demonstration. Messages in this version are stored locally on this device.
+        </p>
+    </div>
+
+    <div class="chat-box" id="studentChatBox"></div>
+
+    <input class="input" id="studentChatInput"
+    placeholder="Write a message...">
+
+    <button class="primary-btn" onclick="sendStudentMessage()">
+        Send →
+    </button>
+
+</section>
+
+
+<!-- STUDY TIMER PAGE -->
+
+<section id="timerPage" class="page">
+
+    <div class="welcome">
+        <h1>⏱️ Study Timer</h1>
+        <p>Focus on learning and track your study time.</p>
+    </div>
+
+    <div class="big-card">
+        <div class="timer" id="timerDisplay">30:00</div>
+
+        <button class="primary-btn" onclick="startTimer()">
+            Start
+        </button>
+
+        <button class="secondary-btn" onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button class="secondary-btn" onclick="resetTimer()">
+            Reset
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>🔥 Study Statistics</h3>
+        <p>Total study minutes: <span id="studyMinutes">0</span></p>
+        <p>Study streak: <span id="studyStreak">0</span> days</p>
+    </div>
+
+</section>
+
+
+<!-- QUIZ PAGE -->
+
+<section id="quizPage" class="page">
+
+    <h2 class="section-title">🧠 Pharmacy Quiz</h2>
+
+    <div class="big-card">
+        <p id="quizNumber" class="badge">Question 1</p>
+        <h3 id="quizQuestion" style="margin-top:18px">
+            Loading question...
+        </h3>
+
+        <div id="quizOptions"></div>
+
+        <p id="quizResult" style="margin-top:15px"></p>
+
+        <button class="primary-btn" onclick="nextQuestion()">
+            Next Question →
+        </button>
+    </div>
+
+</section>
+
+
+<!-- GUESS THE DRUG PAGE -->
+
+<section id="guessPage" class="page">
+
+    <h2 class="section-title">💊 Guess the Drug</h2>
+
+    <div class="big-card">
+        <span class="badge">DRUG CHALLENGE</span>
+
+        <h3 style="margin-top:18px">Identify the medicine</h3>
+
+        <p id="drugHint" class="muted" style="margin-top:15px">
+            Loading clue...
+        </p>
+
+        <input id="drugAnswer" class="input"
+        placeholder="Enter medicine name">
+
+        <button class="primary-btn" onclick="checkDrug()">
+            Check Answer
+        </button>
+
+        <p id="drugResult" style="margin-top:15px"></p>
+
+        <button class="secondary-btn" onclick="nextDrug()">
+            Next Drug
+        </button>
+    </div>
+
+</section>
+
+
+<!-- MATCH TERMS PAGE -->
+
+<section id="matchPage" class="page">
+
+    <h2 class="section-title">🔗 Match the Terms</h2>
+
+    <div class="big-card">
+        <h3>Match the pharmacy term with its meaning.</h3>
+
+        <div id="matchContent"></div>
+
+        <p id="matchResult" style="margin-top:15px"></p>
+
+    </div>
+
+</section>
+
+
+<!-- SPIN & LEARN PAGE -->
+
+<section id="spinPage" class="page">
+
+    <h2 class="section-title">🎡 Spin & Learn</h2>
+
+    <div class="big-card" style="text-align:center">
+
+        <div style="font-size:65px;margin:20px">🎡</div>
+
+        <h3 id="spinChallenge">
+            Ready for a challenge?
+        </h3>
+
+        <button class="primary-btn" onclick="spinLearn()">
+            SPIN NOW
+        </button>
+
+    </div>
+
+</section>
+ <!-- ACHIEVEMENTS PAGE -->
+
+<section id="achievementsPage" class="page">
+
+    <div class="welcome">
+        <h1>🏆 My Achievements</h1>
+        <p>Keep learning and unlock new achievements!</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">🌟</div>
+            <h3>First Step</h3>
+            <p>Start your first learning session.</p>
+            <span class="badge" id="firstBadge">Locked</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔥</div>
+            <h3>Study Streak</h3>
+            <p>Maintain your daily study streak.</p>
+            <span class="badge" id="streakBadge">Locked</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>Quiz Master</h3>
+            <p>Complete pharmacy quiz challenges.</p>
+            <span class="badge" id="quizBadge">Locked</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💎</div>
+            <h3>100 XP Club</h3>
+            <p>Earn 100 learning points.</p>
+            <span class="badge" id="xpBadge">Locked</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NOTIFICATIONS PAGE -->
+
+<section id="notificationsPage" class="page">
+
+    <h2 class="section-title">🔔 Notifications</h2>
+
+    <div class="big-card">
+        <h3>College Updates</h3>
+        <p class="muted">
+            Your college announcements and updates will be available here.
+        </p>
+    </div>
+
+    <p class="muted" id="notificationCount" style="margin:0 0 12px">
+        Loading announcements...
+    </p>
+
+    <div id="notificationList">
+        <div class="list-item">
+            <p>Loading notifications...</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- STUDY HISTORY PAGE -->
+
+<section id="historyPage" class="page">
+
+    <h2 class="section-title">📅 Study History</h2>
+
+    <div class="big-card">
+        <h3>Your Study Progress</h3>
+        <h1 id="historyMinutes">0 Minutes</h1>
+        <p class="muted">Total recorded study time.</p>
+    </div>
+
+    <div id="studyHistoryList"></div>
+
+</section>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <button class="nav-btn active" onclick="openPage('homePage',this)">
+        <span>🏠</span>
+        Home
+    </button>
+
+    <button class="nav-btn" onclick="openPage('aiPage',this)">
+        <span>🤖</span>
+        AI Tutor
+    </button>
+
+    <button class="nav-btn" onclick="openPage('gamesPage',this)">
+        <span>🎮</span>
+        Games
+    </button>
+
+    <button class="nav-btn" onclick="openPage('timerPage',this)">
+        <span>⏱️</span>
+        Study
+    </button>
+
+    <button class="nav-btn" onclick="openPage('profilePage',this)">
+        <span>👤</span>
+        Profile
+    </button>
+
+</nav>
+
+</div>
+</main>
+
+<footer>
+    © 2026 VEDA CAMPUS | Student Learning Portal
+</footer>
+ 
+ <script type="module">
+
+// =====================================
+// 1. FIREBASE IMPORTS
+// =====================================
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    collection,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+import {
+    initializeAppCheck,
+    ReCaptchaEnterpriseProvider
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
+
+import {
+    getAI,
+    getGenerativeModel,
+    GoogleAIBackend
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js";
+
+
+// =====================================
+// 2. FIREBASE CONFIGURATION
+// =====================================
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+
+    authDomain: "veda-campus-febaf.firebaseapp.com",
+
+    projectId: "veda-campus-febaf",
+
+    storageBucket: "veda-campus-febaf.firebasestorage.app",
+
+    messagingSenderId: "936660734120",
+
+    appId: "1:936660734120:web:3275da2767f8066c4c329d"
+
+};
+
+
+// IMPORTANT:
+
+const RECAPTCHA_SITE_KEY = "6LcA2EAuAAAAABbWJcOnupd_xS6PvQnsFozfFEx-";
+
+// =====================================
+// 3. INITIALIZE FIREBASE
+// =====================================
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+// =====================================
+// 4. APP CHECK
+// =====================================
+
+let appCheck;
+
+try {
+
+    appCheck = initializeAppCheck(app, {
+
+        provider: new ReCaptchaEnterpriseProvider(
+            RECAPTCHA_SITE_KEY
+        ),
+
+        isTokenAutoRefreshEnabled: true
+
+    });
+
+} catch(error) {
+
+    console.error("App Check error:",error);
+
+}
+
+
+// =====================================
+// 5. GEMINI AI
+// =====================================
+
+const ai = getAI(app, {
+
+    backend: new GoogleAIBackend()
+
+});
+
+const model = getGenerativeModel(ai, {
+
+    model: "gemini-4-hydrogen",
+
+    systemInstruction: `
+    You are VEDA AI Tutor, an educational assistant
+    for pharmacy students.
+
+    Explain concepts in simple English.
+    Give examples wherever useful.
+    Help with Pharmacology, Pharmaceutics,
+    Pharmacognosy, Pharmaceutical Chemistry,
+    Human Anatomy and Physiology.
+
+    Never invent medical facts.
+    For medicine-related questions, remind students
+    to verify important information with textbooks
+    and qualified teachers.
+    `
+
+});
+
+
+// =====================================
+// 6. STUDENT PROFILE
+// =====================================
+
+let currentStudent = null;
+
+function setText(id,value){
+
+    const element = document.getElementById(id);
+
+    if(element){
+
+        element.textContent = value || "-";
+
+    }
+
+}
+
+
+async function loadStudentProfile(user){
+
+    try{
+
+        const studentRef = doc(db,"students",user.uid);
+
+        const studentSnap = await getDoc(studentRef);
+
+        if(!studentSnap.exists()){
+
+            alert("Student profile not found in Firestore.");
+
+            return;
+
+        }
+
+        const data = studentSnap.data();
+
+        currentStudent = data;
+
+        const name =
+            data.name ||
+            data.fullName ||
+            data.studentName ||
+            "Student";
+
+        const email = user.email || "-";
+
+        const course =
+            data.course ||
+            data.branch ||
+            data.department ||
+            "-";
+
+        const year =
+            data.year ||
+            data.currentYear ||
+            "-";
+
+        const roll =
+            data.rollNumber ||
+            data.rollNo ||
+            data.hallTicketNumber ||
+            "-";
+
+
+        setText("studentName",name);
+
+        setText("headerStudentName",name);
+
+        setText("headerProfile",name.charAt(0).toUpperCase());
+
+        setText("profileAvatar",name.charAt(0).toUpperCase());
+
+        setText("profileName",name);
+
+        setText("profileEmail",email);
+
+        setText("infoName",name);
+
+        setText("infoEmail",email);
+
+        setText("infoCourse",course);
+
+        setText("infoYear",year);
+
+        setText("infoRoll",roll);
+
+        setText("studentCourse",course);
+
+        setText("studentYear",year);
+
+    }catch(error){
+
+        console.error("Profile error:",error);
+
+        alert("Unable to load student profile.");
+
+    }
+
+}
+
+
+// =====================================
+// 7. STUDENT NOTIFICATIONS
+// =====================================
+
+let stopStudentNotifications = null;
+
+function startStudentNotifications(uid) {
+    if (stopStudentNotifications) {
+        stopStudentNotifications();
+    }
+
+    const list = document.getElementById("notificationList");
+    const count = document.getElementById("notificationCount");
+
+    if (!list) return;
+
+    stopStudentNotifications = onSnapshot(
+        collection(db, "notifications"),
+        (snapshot) => {
+            const items = snapshot.docs.map((itemDoc) => ({
+                id: itemDoc.id,
+                ...itemDoc.data()
+            }));
+
+            const visible = items
+                .filter((item) => {
+                    const audience = String(item.audience || "")
+                        .toLowerCase()
+                        .replace(/\\s+/g, "");
+
+                    return item.published === true &&
+                        ["everyone", "all", "allstudents", "students"].includes(audience);
+                })
+                .sort((a, b) => {
+                    const dateA = a.createdAt && typeof a.createdAt.toDate === "function"
+                        ? a.createdAt.toDate().getTime() : 0;
+                    const dateB = b.createdAt && typeof b.createdAt.toDate === "function"
+                        ? b.createdAt.toDate().getTime() : 0;
+                    return dateB - dateA;
+                });
+
+            if (count) {
+                const unread = visible.filter((item) =>
+                    !Array.isArray(item.readBy) || !item.readBy.includes(uid)
+                ).length;
+
+                count.textContent =
+                    `${visible.length} announcement(s) · ${unread} unread`;
+            }
+
+            list.replaceChildren();
+
+            if (visible.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "list-item";
+                empty.textContent = "No announcements published yet.";
+                list.appendChild(empty);
+                return;
+            }
+
+            visible.forEach((item) => {
+                const card = document.createElement("div");
+                card.className = "list-item";
+
+                const title = document.createElement("h3");
+                title.textContent = item.title || "VEDA CAMPUS Announcement";
+
+                const message = document.createElement("p");
+                message.style.marginTop = "8px";
+                message.style.whiteSpace = "pre-wrap";
+                message.textContent = item.message || "";
+
+                const date = document.createElement("small");
+                date.className = "muted";
+                date.style.display = "block";
+                date.style.marginTop = "10px";
+
+                const createdAt = item.createdAt &&
+                    typeof item.createdAt.toDate === "function"
+                    ? item.createdAt.toDate() : null;
+
+                date.textContent = createdAt
+                    ? createdAt.toLocaleString("en-IN")
+                    : "Recently published";
+
+                card.append(title, message, date);
+                list.appendChild(card);
+            });
+        },
+        (error) => {
+            console.error("Student notifications error:", error);
+            if (count) count.textContent = "Notifications could not be loaded.";
+            list.textContent = "Unable to load announcements: " + error.code;
+        }
+    );
+}
+
+
+// =====================================
+// 8. AUTHENTICATION
+// =====================================
+
+onAuthStateChanged(auth,async(user)=>{
+
+    if(user){
+
+        await loadStudentProfile(user);
+        startStudentNotifications(user.uid);
+
+    }else{
+
+        window.location.href = "login.html";
+
+    }
+
+});
+
+
+window.logoutStudent = async function(){
+
+    try{
+
+        await signOut(auth);
+
+        window.location.href = "login.html";
+
+    }catch(error){
+
+        alert("Logout failed: "+error.message);
+
+    }
+
+};
+
+
+// =====================================
+// 8. PAGE NAVIGATION
+// =====================================
+
+window.openPage = function(pageId,button=null){
+
+    document.querySelectorAll(".page").forEach(page=>{
+
+        page.classList.remove("active");
+
+    });
+
+    const page = document.getElementById(pageId);
+
+    if(page){
+
+        page.classList.add("active");
+
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn=>{
+
+        btn.classList.remove("active");
+
+    });
+
+    if(button){
+
+        button.classList.add("active");
+
+    }else{
+
+        const navButtons = document.querySelectorAll(".nav-btn");
+
+        navButtons.forEach(btn=>{
+
+            if(btn.getAttribute("onclick")?.includes(pageId)){
+
+                btn.classList.add("active");
+
+            }
+
+        });
+
+    }
+
+    window.scrollTo(0,0);
+
+};
+
+
+// =====================================
+// 9. AI TUTOR
+// =====================================
+
+window.setAIPrompt = function(prompt){
+
+    document.getElementById("aiInput").value = prompt;
+
+};
+
+
+window.askAI = async function(){
+
+    const input = document.getElementById("aiInput");
+
+    const chat = document.getElementById("aiChatBox");
+
+    const sendButton = document.getElementById("aiSendBtn");
+
+    const question = input.value.trim();
+
+    if(!question){
+
+        alert("Please enter your question.");
+
+        return;
+
+    }
+
+    const userMessage = document.createElement("div");
+
+    userMessage.className = "chat-message user-message";
+
+    userMessage.textContent = question;
+
+    chat.appendChild(userMessage);
+
+    input.value = "";
+
+    const loading = document.createElement("div");
+
+    loading.className = "chat-message ai-message";
+
+    loading.textContent = "VEDA AI is thinking...";
+
+    chat.appendChild(loading);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    sendButton.disabled = true;
+
+    try{
+
+        const result = await model.generateContent(question);
+
+        const response = result.response.text();
+
+        loading.textContent = response;
+
+    }catch(error){
+
+        console.error("AI error:",error);
+
+        loading.textContent =
+            "Sorry! AI Tutor is temporarily unavailable. Please check Firebase AI Logic and App Check configuration.";
+
+    }
+
+    sendButton.disabled = false;
+
+    chat.scrollTop = chat.scrollHeight;
+
+};
+
+
+// =====================================
+// 10. LEARNING POINTS
+// =====================================
+
+let points = Number(localStorage.getItem("vedaPoints") || 0);
+
+function updatePoints(amount){
+
+    points += amount;
+
+    localStorage.setItem("vedaPoints",points);
+
+    setText("gamePoints",points+" XP");
+
+    setText("xpBadge",points>=100?"Unlocked":"Locked");
+
+}
+
+setText("gamePoints",points+" XP");
+
+
+// =====================================
+// 11. PHARMACY QUIZ
+// =====================================
+
+const quizQuestions = [
+
+    {
+        question:"Which organ is mainly responsible for drug metabolism?",
+
+        options:["Heart","Liver","Lungs","Kidney"],
+
+        answer:1
+    },
+
+    {
+        question:"Which route of administration is commonly used for tablets?",
+
+        options:["Oral","Intravenous","Intramuscular","Topical"],
+
+        answer:0
+    },
+
+    {
+        question:"What does BP stand for in pharmacy?",
+
+        options:["British Pharmacopoeia","Basic Pharmacy","Blood Product","Body Pressure"],
+
+        answer:0
+    },
+
+    {
+        question:"Which organ primarily filters blood to form urine?",
+
+        options:["Liver","Heart","Kidney","Stomach"],
+
+        answer:2
+    },
+
+    {
+        question:"What is the study of drugs called?",
+
+        options:["Anatomy","Pharmacology","Physiology","Pathology"],
+
+        answer:1
+    }
+
+];
+
+let quizIndex = 0;
+
+let quizAnswered = false;
+
+let quizScore = 0;
+
+
+function showQuiz(){
+
+    const q = quizQuestions[quizIndex];
+
+    quizAnswered = false;
+
+    setText("quizNumber",
+        "Question "+(quizIndex+1)+" / "+quizQuestions.length
+    );
+
+    setText("quizQuestion",q.question);
+
+    setText("quizResult","");
+
+    const options = document.getElementById("quizOptions");
+
+    options.innerHTML = "";
+
+    q.options.forEach((option,index)=>{
+
+        const btn = document.createElement("button");
+
+        btn.className = "quiz-option";
+
+        btn.textContent = option;
+
+        btn.onclick = ()=>checkQuiz(index);
+
+        options.appendChild(btn);
+
+    });
+
+}
+
+
+function checkQuiz(index){
+
+    if(quizAnswered)return;
+
+    quizAnswered = true;
+
+    const correct = quizQuestions[quizIndex].answer;
+
+    if(index===correct){
+
+        setText("quizResult","Correct answer! +10 XP 🎉");
+
+        quizScore++;
+
+        updatePoints(10);
+
+    }else{
+
+        setText(
+            "quizResult",
+            "Incorrect. Correct answer: "+
+            quizQuestions[quizIndex].options[correct]
+        );
+
+    }
+
+}
+
+
+window.nextQuestion = function(){
+
+    quizIndex++;
+
+    if(quizIndex>=quizQuestions.length){
+
+        quizIndex = 0;
+
+        alert("Quiz completed! Your score: "+quizScore);
+
+        setText("quizBadge","Unlocked");
+
+        quizScore = 0;
+
+    }
+
+    showQuiz();
+
+};
+
+showQuiz();
+
+
+// =====================================
+// 12. GUESS THE DRUG
+// =====================================
+
+const drugs = [
+
+    {
+        hint:"This medicine is commonly used to reduce fever and mild pain.",
+
+        answer:"paracetamol"
+    },
+
+    {
+        hint:"This medicine belongs to the proton pump inhibitor class.",
+
+        answer:"omeprazole"
+    },
+
+    {
+        hint:"This medicine is an antihistamine commonly used for allergies.",
+
+        answer:"cetirizine"
+    },
+
+    {
+        hint:"This medicine is a commonly used NSAID.",
+
+        answer:"ibuprofen"
+    }
+
+];
+
+let drugIndex = 0;
+
+
+function showDrug(){
+
+    setText("drugHint",drugs[drugIndex].hint);
+
+    setText("drugResult","");
+
+    document.getElementById("drugAnswer").value = "";
+
+}
+
+
+window.checkDrug = function(){
+
+    const answer = document
+        .getElementById("drugAnswer")
+        .value
+        .trim()
+        .toLowerCase();
+
+    if(!answer){
+
+        alert("Enter your answer.");
+
+        return;
+
+    }
+
+    if(answer===drugs[drugIndex].answer){
+
+        setText("drugResult","Correct! +10 XP 🎉");
+
+        updatePoints(10);
+
+    }else{
+
+        setText("drugResult","Try again! Think carefully.");
+
+    }
+
+};
+
+
+window.nextDrug = function(){
+
+    drugIndex = (drugIndex+1)%drugs.length;
+
+    showDrug();
+
+};
+
+showDrug();
+
+
+// =====================================
+// 13. MATCH THE TERMS
+// =====================================
+
+const matchTerms = [
+
+    {
+        term:"Pharmacology",
+        meaning:"Study of drugs"
+    },
+
+    {
+        term:"Anatomy",
+        meaning:"Study of body structure"
+    },
+
+    {
+        term:"Pharmacognosy",
+        meaning:"Study of medicines from natural sources"
+    }
+
+];
+
+let selectedTerm = null;
+
+let matchedCount = 0;
+
+
+function showMatch(){
+
+    const box = document.getElementById("matchContent");
+
+    box.innerHTML = "";
+
+    matchTerms.forEach((item,index)=>{
+
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+
+        button.textContent = item.term;
+
+        button.onclick = ()=>{
+
+            selectedTerm = index;
+
+            document.querySelectorAll(".term-meaning").forEach(el=>{
+
+                el.style.background="#263956";
+
+            });
+
+        };
+
+        box.appendChild(button);
+
+    });
+
+    matchTerms.forEach((item,index)=>{
+
+        const button = document.createElement("button");
+
+        button.className = "quiz-option term-meaning";
+
+        button.textContent = item.meaning;
+
+        button.onclick = ()=>{
+
+            if(selectedTerm===null){
+
+                alert("First select a term.");
+
+                return;
+
+            }
+
+            if(selectedTerm===index){
+
+                button.textContent = "✅ "+item.meaning;
+
+                button.disabled = true;
+
+                matchedCount++;
+
+                updatePoints(5);
+
+                setText("matchResult","Correct match! +5 XP");
+
+                if(matchedCount===matchTerms.length){
+
+                    setText("matchResult","All terms matched! 🎉");
+
+                }
+
+            }else{
+
+                setText("matchResult","Wrong match. Try again.");
+
+            }
+
+            selectedTerm = null;
+
+        };
+
+        box.appendChild(button);
+
+    });
+
+}
+
+showMatch();
+
+
+// =====================================
+// 14. SPIN & LEARN
+// =====================================
+
+const challenges = [
+
+    "Explain Pharmacology in simple words.",
+
+    "Write five uses of Pharmaceutics.",
+
+    "Define Bioavailability.",
+
+    "Explain the importance of Pharmacognosy.",
+
+    "Name five pharmaceutical dosage forms.",
+
+    "Explain drug absorption."
+
+];
+
+
+window.spinLearn = function(){
+
+    const index = Math.floor(Math.random()*challenges.length);
+
+    setText("spinChallenge",challenges[index]);
+
+    updatePoints(5);
+
+};
+
+
+// =====================================
+// 15. STUDY TIMER
+// =====================================
+
+let timerSeconds = 30*60;
+
+let timerInterval = null;
+
+let totalMinutes = Number(
+    localStorage.getItem("vedaStudyMinutes") || 0
+);
+
+
+function updateTimerDisplay(){
+
+    const min = Math.floor(timerSeconds/60);
+
+    const sec = timerSeconds%60;
+
+    setText(
+        "timerDisplay",
+        String(min).padStart(2,"0")+":"+
+        String(sec).padStart(2,"0")
+    );
+
+}
+
+window.startTimer = function(){
+
+    if(timerInterval)return;
+
+    timerInterval = setInterval(()=>{
+
+        if(timerSeconds>0){
+
+            timerSeconds--;
+
+            updateTimerDisplay();
+
+        }else{
+
+            clearInterval(timerInterval);
+
+            timerInterval = null;
+
+            totalMinutes += 30;
+
+            localStorage.setItem(
+                "vedaStudyMinutes",
+                totalMinutes
+            );
+
+            updateStudyStats();
+
+            updatePoints(20);
+
+            alert("Study session completed! +20 XP 🎉");
+
+        }
+
+    },1000);
+
+};
+
+
+window.pauseTimer = function(){
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+};
+
+
+window.resetTimer = function(){
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    timerSeconds = 30*60;
+
+    updateTimerDisplay();
+
+};
+
+
+function updateStudyStats(){
+
+    setText("studyMinutes",totalMinutes);
+
+    setText("historyMinutes",totalMinutes+" Minutes");
+
+    setText("homeStreak",localStorage.getItem("vedaStreak")||"0");
+
+    setText("studyStreak",localStorage.getItem("vedaStreak")||"0");
+
+    setText("xpBadge",points>=100?"Unlocked":"Locked");
+
+}
+
+updateTimerDisplay();
+
+updateStudyStats();
+
+
+// =====================================
+// 16. STUDY STREAK
+// =====================================
+
+function updateStreak(){
+
+    const today = new Date().toDateString();
+
+    const previous = localStorage.getItem("vedaLastStudyDate");
+
+    let streak = Number(localStorage.getItem("vedaStreak")||0);
+
+    if(previous!==today){
+
+        if(previous){
+
+            const difference =
+                (new Date(today)-new Date(previous))/86400000;
+
+            if(difference>1){
+
+                streak=0;
+
+            }
+
+        }
+
+        streak++;
+
+        localStorage.setItem("vedaStreak",streak);
+
+        localStorage.setItem("vedaLastStudyDate",today);
+
+    }
+
+    setText("homeStreak",streak);
+
+    setText("studyStreak",streak);
+
+    setText("streakBadge",streak>=3?"Unlocked":"Locked");
+
+}
+
+updateStreak();
+
+
+// =====================================
+// 17. STUDENT CHAT - LOCAL DEMO
+// =====================================
+
+window.sendStudentMessage = function(){
+
+    const input = document.getElementById("studentChatInput");
+
+    const box = document.getElementById("studentChatBox");
+
+    const message = input.value.trim();
+
+    if(!message)return;
+
+    const messages = JSON.parse(
+        localStorage.getItem("vedaChatMessages")||"[]"
+    );
+
+    messages.push(message);
+
+    localStorage.setItem(
+        "vedaChatMessages",
+        JSON.stringify(messages)
+    );
+
+    const item = document.createElement("div");
+
+    item.className = "chat-message user-message";
+
+    item.textContent = message;
+
+    box.appendChild(item);
+
+    input.value = "";
+
+    box.scrollTop = box.scrollHeight;
+
+};
+
+
+function loadStudentChat(){
+
+    const box = document.getElementById("studentChatBox");
+
+    const messages = JSON.parse(
+        localStorage.getItem("vedaChatMessages")||"[]"
+    );
+
+    messages.forEach(message=>{
+
+        const item = document.createElement("div");
+
+        item.className = "chat-message user-message";
+
+        item.textContent = message;
+
+        box.appendChild(item);
+
+    });
+
+}
+
+loadStudentChat();
+
+
+// =====================================
+// 18. ACHIEVEMENTS
+// =====================================
+
+function updateAchievements(){
+
+    setText("firstBadge","Unlocked");
+
+    setText("xpBadge",points>=100?"Unlocked":"Locked");
+
+    setText(
+        "quizBadge",
+        quizScore>0?"Unlocked":"Locked"
+    );
+
+    const streak = Number(
+        localStorage.getItem("vedaStreak")||0
+    );
+
+    setText(
+        "streakBadge",
+        streak>=3?"Unlocked":"Locked"
+    );
+
+}
+
+updateAchievements();
+
+
+// =====================================
+// 19. INITIALIZE DASHBOARD
+// =====================================
+
+setText("gamePoints",points+" XP");
+
+console.log("VEDA CAMPUS Dashboard initialized.");
+
+
+// VEDA Games mini-game logic (local preview only)
+let tttTurn='X',tttCells=Array(9).fill(''),rpsYou=0,rpsCpu=0,reactionState='idle',reactionStart=0,reactionTimer=null;
+function drawTTT(){const b=document.getElementById('tttBoard');if(!b)return;b.innerHTML='';tttCells.forEach((v,i)=>{const x=document.createElement('button');x.className='ttt-cell';x.textContent=v;x.onclick=()=>tttMove(i);b.appendChild(x);});}
+function tttMove(i){if(tttCells[i]||tttWinner())return;tttCells[i]=tttTurn;drawTTT();const w=tttWinner();const st=document.getElementById('tttStatus');if(w){st.textContent=w==='draw'?'It is a draw!':w+' wins!';return;}tttTurn=tttTurn==='X'?'O':'X';st.textContent=tttTurn+"'s turn";}
+function tttWinner(){const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(const a of wins)if(tttCells[a[0]]&&tttCells[a[0]]===tttCells[a[1]]&&tttCells[a[1]]===tttCells[a[2]])return tttCells[a[0]];return tttCells.every(Boolean)?'draw':null;}
+function resetTTT(){tttTurn='X';tttCells=Array(9).fill('');document.getElementById('tttStatus').textContent="X's turn";drawTTT();}
+function playRPS(v){const opts=['Rock','Paper','Scissors'],c=opts[Math.floor(Math.random()*3)];let msg='Draw!';if((v==='Rock'&&c==='Scissors')||(v==='Paper'&&c==='Rock')||(v==='Scissors'&&c==='Paper')){rpsYou++;msg='You win!';}else if(v!==c){rpsCpu++;msg='Computer wins!';}document.getElementById('rpsResult').textContent='You: '+v+' • Computer: '+c+' — '+msg;document.getElementById('rpsScore').textContent='You '+rpsYou+' — '+rpsCpu+' Computer';}
+function reactionTap(){const pad=document.getElementById('reactionPad'),msg=document.getElementById('reactionMessage');if(reactionState==='idle'){reactionState='waiting';pad.textContent='WAIT...';pad.style.background='';msg.textContent='Wait for the green signal...';reactionTimer=setTimeout(()=>{reactionState='ready';reactionStart=performance.now();pad.textContent='TAP NOW!';pad.style.background='#159447';},1000+Math.random()*3500);}else if(reactionState==='waiting'){clearTimeout(reactionTimer);reactionState='idle';pad.textContent='TOO SOON — TRY AGAIN';pad.style.background='';msg.textContent='False start! Tap to try again.';}else if(reactionState==='ready'){const ms=Math.round(performance.now()-reactionStart);reactionState='idle';pad.textContent='START';pad.style.background='';msg.textContent='Your reaction time: '+ms+' ms';const old=Number(localStorage.getItem('vedaReactionBest')||0);if(!old||ms<old)localStorage.setItem('vedaReactionBest',ms);document.getElementById('reactionBest').textContent='Best: '+localStorage.getItem('vedaReactionBest')+' ms';}}
+function initVedaGames(){drawTTT();const best=localStorage.getItem('vedaReactionBest');if(best)document.getElementById('reactionBest').textContent='Best: '+best+' ms';const pts=document.getElementById('studyGamePoints');if(pts)pts.textContent=(typeof points!=='undefined'?points:0)+' XP';}
+initVedaGames();
+
+</script>
+
+</body>
+</html>
