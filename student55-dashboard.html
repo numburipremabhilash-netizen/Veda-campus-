@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>VEDA Campus — Student Portal</title>
+<style>
+:root{
+  --bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:rgba(255,255,255,.09);
+  --text:#f4f7ff;--muted:#9ba9c5;--blue:#668cff;--cyan:#42d6d0;--purple:#9a78ff;
+  --green:#53d6a0;--orange:#ffbd70;--red:#ff788b;--radius:22px;
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 85% -10%,rgba(102,140,255,.18),transparent 38%),var(--bg)}
+button{font:inherit;cursor:pointer;color:inherit;border:0}
+.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:100px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 20px 16px;position:sticky;top:0;z-index:5;background:rgba(11,16,32,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.8px;font-size:19px;line-height:1.05}.brand span{display:block;color:#9d8aff}
+.top-actions{display:flex;align-items:center;gap:10px}.score-chip{font-size:12px;font-weight:800;color:#d8ceff;background:rgba(154,120,255,.14);border:1px solid rgba(154,120,255,.25);padding:9px 10px;border-radius:13px;white-space:nowrap}.icon-btn{width:42px;height:42px;border:1px solid var(--line);background:var(--panel);border-radius:15px;display:grid;place-items:center;font-size:18px;position:relative}
+.dot{position:absolute;width:7px;height:7px;background:var(--red);border-radius:50%;right:8px;top:8px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--purple),var(--blue))}
+.page{display:none;padding:22px 18px 28px;animation:fade .22s ease}.page.active{display:block}
+@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--cyan);font-weight:800}
+h1{font-size:27px;line-height:1.18;margin:8px 0 7px;letter-spacing:-.7px}h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+.hero{padding:23px;border-radius:27px;background:linear-gradient(120deg,#293d82,#5140a2 58%,#146f91);position:relative;overflow:hidden;margin:8px 0 22px;box-shadow:0 16px 45px rgba(39,62,145,.22)}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-58px;top:-78px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}
+.hero h1{font-size:25px;max-width:80%}.hero .sub{color:#e0e7ff;max-width:82%}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;position:relative;z-index:1}
+.pill{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);padding:8px 12px;border-radius:99px;font-size:11px;font-weight:700}
+.hero-symbol{font-size:40px;filter:drop-shadow(0 5px 12px #171c5c)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 13px}.section-head button{background:none;color:var(--cyan);font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(145deg,rgba(25,37,62,.98),rgba(17,26,45,.98));border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0}
+.stat{display:flex;align-items:center;justify-content:space-between}.stat-icon{width:38px;height:38px;border-radius:13px;background:rgba(102,140,255,.15);display:grid;place-items:center;font-size:18px}
+.stat-value{font-size:23px;font-weight:850;margin:14px 0 3px}.stat-label{font-size:12px;color:var(--muted)}
+.progress{height:7px;background:#29344d;border-radius:20px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.list{display:grid;gap:10px}.row{display:flex;align-items:center;gap:12px;padding:13px;background:rgba(24,35,59,.72);border:1px solid var(--line);border-radius:16px}
+.row-icon{width:40px;height:40px;border-radius:13px;background:#253455;display:grid;place-items:center;font-size:19px;flex:none}
+.row-main{flex:1;min-width:0}.row-main strong{display:block;font-size:13px}.row-main small{color:var(--muted);font-size:11px;display:block;margin-top:4px}
+.tag{font-size:10px;padding:6px 9px;border-radius:99px;background:rgba(83,214,160,.12);color:var(--green);font-weight:800;white-space:nowrap}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick{padding:13px 5px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center}.quick b{display:block;font-size:21px;margin-bottom:7px}.quick span{font-size:10px;color:var(--muted)}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 7px calc(10px + env(safe-area-inset-bottom));background:rgba(14,21,39,.95);border-top:1px solid var(--line);backdrop-filter:blur(20px);z-index:10}
+.navbtn{background:none;color:#8492ad;display:grid;justify-items:center;gap:4px;font-size:10px;padding:5px 0}.navbtn span{font-size:20px}.navbtn.active{color:#a99aff}.navbtn.active span{filter:drop-shadow(0 0 8px #816bff)}
+.page-title{margin-bottom:20px}.wide-card{margin-bottom:12px}
+.attendance-number{font-size:37px;font-weight:900;letter-spacing:-1px}.muted{color:var(--muted)}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:13px 8px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}
+.subject-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:7px}
+.ai-page{padding:0!important;min-height:calc(100vh - 150px);position:relative}
+.ai-head{display:flex;align-items:center;justify-content:space-between;padding:17px 18px;border-bottom:1px solid var(--line)}
+.ai-brand{display:flex;align-items:center;gap:11px}.ai-orb{width:39px;height:39px;border-radius:50%;background:conic-gradient(from 30deg,#4be0d2,#668cff,#b18aff,#4be0d2);display:grid;place-items:center;box-shadow:0 0 22px rgba(102,140,255,.35);color:#10172a;font-size:20px}
+.ai-head small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.ai-scroll{padding:22px 17px 130px;max-width:680px;margin:auto}
+.ai-welcome{text-align:center;padding:45px 12px 30px}
+.big-orb{width:100px;height:100px;border-radius:50%;margin:0 auto 22px;background:conic-gradient(from 10deg,#42d6d0,#668cff,#a17cff,#f0a7ff,#42d6d0);display:grid;place-items:center;font-size:44px;color:#111a31;box-shadow:0 0 0 12px rgba(102,140,255,.06),0 0 55px rgba(102,140,255,.25);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px);box-shadow:0 0 0 17px rgba(102,140,255,.04),0 0 65px rgba(102,140,255,.3)}}
+.ai-welcome h1{font-size:25px}.ai-welcome p{max-width:390px;margin:8px auto 0}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:23px}.suggestion{padding:12px;text-align:left;border-radius:15px;background:var(--panel);border:1px solid var(--line);font-size:11px;color:#dbe4ff}
+.chat-msg{display:flex;margin:15px 0;gap:9px;align-items:flex-start}.chat-msg.user{justify-content:flex-end}.bubble{max-width:86%;padding:13px 15px;border-radius:18px;background:var(--panel2);border:1px solid var(--line);font-size:13px;line-height:1.6;white-space:pre-wrap}.user .bubble{background:linear-gradient(135deg,#4058a7,#5c4a9c);border:0;border-bottom-right-radius:5px}.bot .bubble{border-bottom-left-radius:5px}.mini-orb{width:27px;height:27px;border-radius:50%;background:conic-gradient(#42d6d0,#668cff,#a17cff,#42d6d0);flex:none}
+.ai-input-wrap{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);padding:12px 15px calc(13px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(11,16,32,.98) 18%);z-index:8}
+.ai-input{display:flex;align-items:flex-end;gap:8px;padding:8px;background:#17233b;border:1px solid rgba(155,169,197,.22);border-radius:22px;max-width:680px;margin:auto}
+.ai-input textarea{flex:1;resize:none;max-height:110px;min-height:40px;background:transparent;color:var(--text);border:0;outline:0;padding:10px 8px;font:13px inherit}
+.send{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#668cff,#9876ff);font-size:18px;font-weight:900}
+.demo-note{text-align:center;color:#7f8ca7;font-size:9px;margin:7px 0 0}
+.primary{padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));font-weight:800;font-size:12px}
+.profile-head{display:flex;align-items:center;gap:15px;padding:18px}.profile-big{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--blue));font-size:25px;font-weight:900}
+@media(min-width:600px){.page{padding:28px}.hero{padding:30px}.ai-scroll{padding-top:30px}.ai-welcome{padding-top:65px}}
+
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.service-tile{min-height:118px;padding:15px 8px 13px;border-radius:23px;background:linear-gradient(145deg,rgba(28,42,70,.98),rgba(16,25,44,.98));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:transform .15s,border-color .15s}
+.service-tile:active{transform:scale(.97);border-color:rgba(102,140,255,.6)}
+.service-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#2d426c,#202e4d);font-size:23px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 5px 16px rgba(0,0,0,.18)}
+.service-tile strong{font-size:11px;line-height:1.3;color:#eaf0ff}
+.ai-tile-icon{background:radial-gradient(circle at 30% 25%,#f7fbff,#b9c9ff 38%,#8b79ff 72%,#4b61cf);color:#fff}
+.bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(760px,100%);z-index:10;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:rgba(13,20,38,.96);border-top:1px solid var(--line);backdrop-filter:blur(18px)}
+.nav-item{background:transparent;color:#8492af;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;font-size:9px;font-weight:700}
+.nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:#a9baff}
+.nav-item.active svg{filter:drop-shadow(0 0 6px rgba(102,140,255,.5))}
+.nav-ai-orb{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff,#c4d3ff 38%,#987cff 72%,#4c62d1);box-shadow:0 0 13px rgba(130,139,255,.3)}
+.nav-ai-orb svg{width:17px;height:17px;stroke:#fff;stroke-width:1.8;fill:none}
+.ai-page{padding-bottom:0}
+body.ai-open .bottom-nav{display:none}body.ai-open .app{padding-bottom:0}
+.avatar-button{padding:0;overflow:hidden}
+.profile-card{align-items:center}
+.photo-wrap{position:relative;width:72px;height:72px;flex:none}
+.student-photo{width:72px;height:72px;object-fit:cover;border-radius:22px;border:2px solid rgba(255,255,255,.18)}
+.photo-wrap .profile-big{width:72px;height:72px;border-radius:22px}
+.photo-edit{position:absolute;right:-5px;bottom:-5px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#668cff;border:2px solid #121a2e;font-size:12px;cursor:pointer}
+.change-photo{display:inline-block;margin-top:8px;color:#9fafff;font-size:11px;font-weight:700;cursor:pointer}
+.profile-info{min-width:0}
+
+
+.tool-input{display:block;width:100%;margin:9px 0 13px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:#0e172a;color:var(--text);font:inherit;font-size:13px;outline:none}.tool-input:focus{border-color:var(--blue)}.back-home{width:100%;margin:4px 0 18px;padding:12px 15px;border:1px solid rgba(102,140,255,.25);border-radius:14px;background:rgba(102,140,255,.12);color:#cbd7ff;font-weight:800;font-size:12px;text-align:left}.tool-item{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:12px}
+
+/* Streaks-only styles */
+.streak-filters{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:15px}
+.streak-filter{padding:10px 5px;border-radius:12px;background:#202d49;color:var(--muted);font-size:11px;font-weight:800}
+.streak-filter.active{background:linear-gradient(135deg,#536fca,#8a69d9);color:white}
+.streak-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:end}
+.streak-rank-card{padding:12px 5px;text-align:center;border:1px solid var(--line);border-radius:15px;background:rgba(102,140,255,.08);min-width:0}
+.streak-rank-card.first{background:linear-gradient(145deg,rgba(245,190,91,.2),rgba(102,140,255,.12));border-color:rgba(245,190,91,.35);transform:translateY(-5px)}
+.streak-crown{font-size:22px}.streak-avatar{width:38px;height:38px;border-radius:50%;margin:5px auto 7px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--blue));font-weight:900}
+.streak-rank-card strong{display:block;font-size:11px;overflow-wrap:anywhere}.streak-rank-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.streak-badge{text-align:center;padding:17px 8px}.streak-badge div{font-size:29px;margin-bottom:8px}.streak-badge strong{display:block;font-size:11px}.streak-badge small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+
+
+/* VEDA Games section */
+.game-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 28px}
+.game-category{min-height:165px;padding:18px 13px;border-radius:23px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:7px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.game-category>span{font-size:30px;margin-bottom:3px}.game-category strong{font-size:12px;letter-spacing:.35px}.game-category small{font-size:10px;color:#e0e7ff}.game-category b{font-size:10px;margin-top:8px}
+.study-category{background:linear-gradient(145deg,#294d83,#4250a0 60%,#604a9d)}.fun-category{background:linear-gradient(145deg,#7a3d79,#814a9b 55%,#3f5c9a)}
+.game-section{scroll-margin-top:18px;margin:26px 0}.game-section .section-head{margin-bottom:8px}.game-count{font-size:9px;font-weight:800;color:var(--cyan);padding:6px 9px;border-radius:99px;background:rgba(66,214,208,.1)}.game-intro{margin:0 2px 13px}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game-card{min-height:126px;padding:14px 10px;border-radius:19px;background:linear-gradient(145deg,rgba(28,42,70,.98),rgba(16,25,44,.98));border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;transition:transform .15s,border-color .15s}
+.game-card:active{transform:scale(.97);border-color:rgba(102,140,255,.65)}.game-card>span{font-size:25px;margin-bottom:3px}.game-card strong{font-size:12px}.game-card small{font-size:10px;color:var(--muted);line-height:1.35}
+.game-extras{display:grid;grid-template-columns:1fr;gap:10px;margin:26px 0 16px}.game-extra{display:flex;align-items:center;gap:12px}.game-extra h3{margin-bottom:4px}
+@media(min-width:560px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game-extras{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar" id="topbar">
+  <div class="brand">VEDA <span>CAMPUS</span></div>
+  <div class="top-actions">
+    <span id="vedaScoreDisplay" class="score-chip">✨ 0</span>
+    <button class="icon-btn" onclick="showPage('notifications')" aria-label="Notifications" title="Notifications">🔔<i class="dot"></i></button>
+    <button class="avatar avatar-button" id="topAvatar" onclick="showPage('profile')" aria-label="Open student profile" title="Student profile">S</button>
+  </div>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="page-title" style="margin:4px 2px 20px">
+    <div class="eyebrow">VEDA CAMPUS</div>
+    <h1 style="font-size:29px">Welcome, <span id="welcomeName">Student</span> 👋</h1>
+    <p class="sub">Your learning space starts here.</p>
+  </div>
+
+  <div class="section-head" style="margin-top:8px"><h2>Your next class</h2></div>
+  <div class="hero" style="margin-top:0">
+    <div class="eyebrow" style="color:#d4e0ff">UPCOMING CLASS</div>
+    <h1 style="font-size:23px">Pharmacology – I</h1>
+    <p class="sub">10:00 AM · Room 204</p>
+    <div class="hero-row"><span class="pill">📚 Dr. Faculty</span><span class="hero-symbol">💊</span></div>
+  </div>
+
+  <div class="section-head"><h2>Student Services</h2></div>
+  <div class="service-grid">
+    <button class="service-tile" onclick="showPage('timetable')"><span class="service-icon">🗓️</span><strong>My Timetable</strong></button>
+    <button class="service-tile" onclick="showPage('attendance')"><span class="service-icon">📊</span><strong>My Attendance</strong></button>
+    <button class="service-tile" onclick="showPage('gallery')"><span class="service-icon">🖼️</span><strong>Gallery</strong></button>
+    <button class="service-tile" onclick="showPage('digitalLibrary')"><span class="service-icon">📱</span><strong>Digital Library</strong></button>
+    <button class="service-tile" onclick="showPage('questionPapers')"><span class="service-icon">📄</span><strong>Question Papers</strong></button>
+    <button class="service-tile" onclick="showPage('questions')"><span class="service-icon">⭐</span><strong>Important Questions</strong></button>
+    <button class="service-tile" onclick="showPage('collegeLibrary')"><span class="service-icon">🏛️</span><strong>College Library</strong></button>
+    <button class="service-tile" onclick="showPage('materials')"><span class="service-icon">📚</span><strong>Study Materials</strong></button>
+    <button class="service-tile" onclick="showPage('noticeBoard')"><span class="service-icon">📢</span><strong>Notice Board</strong></button>
+    <button class="service-tile" onclick="showPage('results')"><span class="service-icon">🏆</span><strong>Exam Results</strong></button>
+    <button class="service-tile" onclick="showPage('academicCalendar')"><span class="service-icon">📅</span><strong>Academic Calendar</strong></button>
+  </div>
+</section>
+
+<section class="page" id="attendance">
+  <div class="page-title"><div class="eyebrow">ACADEMIC RECORD</div><h1>Attendance</h1><p class="sub">A quick look at your attendance progress.</p></div>
+  <div class="card wide-card"><div class="eyebrow">OVERALL ATTENDANCE</div><div class="attendance-number">86%</div><p class="sub">Your current attendance percentage</p><div class="progress"><span style="width:86%"></span></div></div>
+  <h2>Subject-wise attendance</h2>
+  <div class="list">
+    <div class="card"><div class="stat"><strong>Human Anatomy & Physiology</strong><b>90%</b></div><div class="progress"><span style="width:90%"></span></div></div>
+    <div class="card"><div class="stat"><strong>Pharmacology</strong><b>84%</b></div><div class="progress"><span style="width:84%"></span></div></div>
+    <div class="card"><div class="stat"><strong>Pharmaceutics</strong><b>88%</b></div><div class="progress"><span style="width:88%"></span></div></div>
+    <div class="card"><div class="stat"><strong>Pharmacognosy</strong><b>82%</b></div><div class="progress"><span style="width:82%"></span></div></div>
+  </div>
+  <p class="demo-note">Preview figures only — connect your student attendance records for live data.</p>
+</section>
+
+<section class="page" id="timetable">
+  <div class="page-title"><div class="eyebrow">PLAN YOUR DAY</div><h1>My timetable</h1><p class="sub">Monday · Sample schedule</p></div>
+  <div class="list">
+    <div class="row"><div class="row-icon">💊</div><div class="row-main"><strong>Pharmacology – I</strong><small>09:00 – 10:00 AM · Room 204</small></div><span class="tag">Done</span></div>
+    <div class="row"><div class="row-icon">🧪</div><div class="row-main"><strong>Pharmaceutics – I</strong><small>10:00 – 11:00 AM · Lab 1</small></div><span class="tag">Next</span></div>
+    <div class="row"><div class="row-icon">🌿</div><div class="row-main"><strong>Pharmacognosy</strong><small>11:15 AM – 12:15 PM · Room 203</small></div></div>
+    <div class="row"><div class="row-icon">🫀</div><div class="row-main"><strong>Human Anatomy & Physiology</strong><small>01:00 – 02:00 PM · Room 105</small></div></div>
+    <div class="row"><div class="row-icon">📖</div><div class="row-main"><strong>Library / Self study</strong><small>02:00 – 03:00 PM · Library</small></div></div>
+  </div>
+  <p class="demo-note">Sample timetable — replace with your college timetable data.</p>
+</section>
+
+<section class="page" id="results">
+  <div class="page-title"><div class="eyebrow">YOUR ACHIEVEMENTS</div><h1>Results & progress</h1><p class="sub">Track your academic performance.</p></div>
+  <div class="grid">
+    <div class="card"><div class="stat-icon">🏅</div><div class="stat-value">8.4</div><div class="stat-label">Sample SGPA</div></div>
+    <div class="card"><div class="stat-icon">📈</div><div class="stat-value">A</div><div class="stat-label">Latest grade</div></div>
+  </div>
+  <div class="section-head"><h2>Recent assessments</h2></div>
+  <div class="list">
+    <div class="row"><div class="row-icon">🧬</div><div class="row-main"><strong>Human Anatomy – Unit Test</strong><small>Sample result · 42 / 50</small></div><span class="tag">A</span></div>
+    <div class="row"><div class="row-icon">💊</div><div class="row-main"><strong>Pharmacology – Quiz</strong><small>Sample result · 18 / 20</small></div><span class="tag">A+</span></div>
+  </div>
+  <p class="demo-note">Demo results only — live exam results are not connected in this preview.</p>
+</section>
+
+<section class="page" id="materials">
+  <div class="page-title"><div class="eyebrow">STUDENT SERVICES</div><h1>Study Materials</h1><p class="sub">Your notes and learning resources.</p></div>
+  <div class="card"><h3>Study materials</h3><p class="sub">Your course materials will appear here when connected to the college resource library.</p></div>
+</section>
+
+<section class="page" id="questions">
+  <div class="page-title"><div class="eyebrow">STUDENT SERVICES</div><h1>Important Questions</h1><p class="sub">Prepare for your exams with subject-wise questions.</p></div>
+  <div class="list">
+    <div class="row"><div class="row-icon">💊</div><div class="row-main"><strong>Pharmacology</strong><small>Important questions will appear here.</small></div></div>
+    <div class="row"><div class="row-icon">🧪</div><div class="row-main"><strong>Pharmaceutics</strong><small>Important questions will appear here.</small></div></div>
+    <div class="row"><div class="row-icon">🌿</div><div class="row-main"><strong>Pharmacognosy</strong><small>Important questions will appear here.</small></div></div>
+    <div class="row"><div class="row-icon">🫀</div><div class="row-main"><strong>Human Anatomy & Physiology</strong><small>Important questions will appear here.</small></div></div>
+  </div>
+</section>
+
+<section class="page" id="assignments">
+  <div class="page-title"><div class="eyebrow">STAY ORGANIZED</div><h1>Assignments</h1><p class="sub">Keep track of your upcoming work.</p></div>
+  <div class="list">
+    <div class="row"><div class="row-icon">📝</div><div class="row-main"><strong>Routes of drug administration</strong><small>Pharmacology · Due 12 Dec</small></div><span class="tag" style="color:var(--orange);background:#ffbd7018">Pending</span></div>
+    <div class="row"><div class="row-icon">📄</div><div class="row-main"><strong>Tablet evaluation tests</strong><small>Pharmaceutics · Due 14 Dec</small></div><span class="tag" style="color:var(--orange);background:#ffbd7018">Pending</span></div>
+    <div class="row"><div class="row-icon">🌱</div><div class="row-main"><strong>Sources of crude drugs</strong><small>Pharmacognosy · Due 16 Dec</small></div><span class="tag">Started</span></div>
+  </div>
+  <p class="demo-note">Sample assignments for UI preview.</p>
+</section>
+
+<section class="page ai-page" id="ai">
+  <div class="ai-head">
+    <div class="ai-brand"><div class="ai-orb">✦</div><div><strong>VEDA AI</strong><small>Your pharmacy study companion</small></div></div>
+    <button class="icon-btn" onclick="newChat()" title="New chat">＋</button>
+  </div>
+  <div class="ai-scroll" id="chatScroll">
+    <div class="ai-welcome" id="aiWelcome">
+      <div class="big-orb">✦</div>
+      <div class="eyebrow">VEDA CAMPUS INTELLIGENCE</div>
+      <h1>Hello, I'm VEDA AI</h1>
+      <p class="sub">Your personal learning companion. Ask anything about your pharmacy subjects and let's understand it together.</p>
+      <div class="suggestions">
+        <button class="suggestion" onclick="suggest('What is pharmacology?')">💊 What is pharmacology?</button>
+        <button class="suggestion" onclick="suggest('Explain tablet manufacturing')">🧪 Tablet manufacturing</button>
+        <button class="suggestion" onclick="suggest('What is pharmacognosy?')">🌿 What is pharmacognosy?</button>
+        <button class="suggestion" onclick="suggest('Give me exam preparation tips')">📝 Exam preparation tips</button>
+      </div>
+    </div>
+    <div id="messages"></div>
+  </div>
+  <div class="ai-input-wrap">
+    <div class="ai-input"><textarea id="question" rows="1" placeholder="Ask VEDA AI anything..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendQuestion()}"></textarea><button class="send" onclick="sendQuestion()">↑</button></div>
+    <div class="demo-note">AI screen preview · Connect your existing Firebase AI Logic before publishing</div>
+  </div>
+</section>
+
+<section class="page" id="games">
+  <div class="page-title"><div class="eyebrow">PLAY • LEARN • COMPETE</div><h1>VEDA Games 🎮</h1><p class="sub">Choose what you feel like playing today.</p></div>
+  <div class="game-feature-grid">
+    <button class="game-category study-category" onclick="document.getElementById('studyGames').scrollIntoView({behavior:'smooth',block:'start'})"><span>📚</span><strong>STUDY GAMES</strong><small>Learn • Play • Improve</small><b>Explore games →</b></button>
+    <button class="game-category fun-category" onclick="document.getElementById('funGames').scrollIntoView({behavior:'smooth',block:'start'})"><span>🎉</span><strong>ENTERTAINMENT GAMES</strong><small>Play • Enjoy • Relax</small><b>Explore games →</b></button>
+  </div>
+  <div class="game-section" id="studyGames">
+    <div class="section-head"><h2>📚 Study Games</h2><span class="game-count">8 GAMES</span></div>
+    <p class="sub game-intro">Make learning fun with quick pharmacy and subject challenges.</p>
+    <div class="game-grid">
+      <button class="game-card" onclick="openGameInfo('Pharmacy Quiz','Test your pharmacy knowledge with subject-wise questions.')"><span>💊</span><strong>Pharmacy Quiz</strong><small>Test pharmacy knowledge</small></button>
+      <button class="game-card" onclick="openGameInfo('Drug Match','Match medicine names with their correct uses or drug classes.')"><span>🧪</span><strong>Drug Match</strong><small>Match drugs and uses</small></button>
+      <button class="game-card" onclick="openGameInfo('Chemistry Match','Match chemical names, formulas and basic concepts.')"><span>⚗️</span><strong>Chemistry Match</strong><small>Names and formulas</small></button>
+      <button class="game-card" onclick="openGameInfo('Identify the Image','Identify organs, lab equipment, dosage forms and pharmacy-related images.')"><span>🖼️</span><strong>Identify the Image</strong><small>Recognise the picture</small></button>
+      <button class="game-card" onclick="openGameInfo('Word Puzzle','Find pharmacy and science words hidden in the puzzle.')"><span>🔤</span><strong>Word Puzzle</strong><small>Find hidden terms</small></button>
+      <button class="game-card" onclick="openGameInfo('Flashcard Challenge','Revise key terms using question-and-answer flashcards.')"><span>🃏</span><strong>Flashcard Challenge</strong><small>Quick recall practice</small></button>
+      <button class="game-card" onclick="openGameInfo('Medical Case Challenge','Read a simple educational case and choose the best answer.')"><span>🏥</span><strong>Medical Case</strong><small>Think through a case</small></button>
+      <button class="game-card" onclick="openGameInfo('Calculation Challenge','Practise pharmacy calculations with timed questions.')"><span>🔢</span><strong>Calculation Challenge</strong><small>Practice calculations</small></button>
+      <button class="game-card" onclick="openGameInfo('Crossword','Solve clues using pharmacy and science vocabulary.')"><span>🧩</span><strong>Pharma Crossword</strong><small>Solve the word clues</small></button>
+    </div>
+  </div>
+  <div class="game-section" id="funGames">
+    <div class="section-head"><h2>🎉 Entertainment Games</h2><span class="game-count">10 GAMES</span></div>
+    <p class="sub game-intro">Take a break, relax and challenge your best score.</p>
+    <div class="game-grid">
+      <button class="game-card" onclick="openGameInfo('2048','Combine matching number tiles and try to reach 2048.')"><span>🔢</span><strong>2048</strong><small>Join the number tiles</small></button>
+      <button class="game-card" onclick="openGameInfo('Sudoku','Complete the number grid without repeating numbers.')"><span>🧠</span><strong>Sudoku</strong><small>Classic number puzzle</small></button>
+      <button class="game-card" onclick="openGameInfo('Ping Pong','A quick mini table-tennis challenge.')"><span>🏓</span><strong>Ping Pong</strong><small>Mini table tennis</small></button>
+      <button class="game-card" onclick="openGameInfo('Flappy Bird','Guide the bird through obstacles and beat your high score.')"><span>🐦</span><strong>Flappy Bird</strong><small>Avoid the obstacles</small></button>
+      <button class="game-card" onclick="openGameInfo('Target Hit','Test your aim and tap the targets as they appear.')"><span>🎯</span><strong>Target Hit</strong><small>Hit the moving targets</small></button>
+      <button class="game-card" onclick="openGameInfo('Mini Racing','Drive through the track and avoid obstacles.')"><span>🏎️</span><strong>Mini Racing</strong><small>Dodge and race</small></button>
+      <button class="game-card" onclick="openGameInfo('Maze Runner','Find your way through the maze to reach the exit.')"><span>🌀</span><strong>Maze Runner</strong><small>Find the exit</small></button>
+      <button class="game-card" onclick="openGameInfo('Reaction Test','Tap as soon as the screen changes and test your reflexes.')"><span>⚡</span><strong>Reaction Test</strong><small>Test your reflexes</small></button>
+      <button class="game-card" onclick="openGameInfo('Bubble Shooter','Match bubbles of the same colour to clear the board.')"><span>🫧</span><strong>Bubble Shooter</strong><small>Match the colours</small></button>
+      <button class="game-card" onclick="openGameInfo('Brick Breaker','Bounce the ball and break all the bricks.')"><span>🧱</span><strong>Brick Breaker</strong><small>Break every brick</small></button>
+      <button class="game-card" onclick="openGameInfo('Snake Game','Guide the snake, collect food and avoid hitting yourself.')"><span>🐍</span><strong>Snake Game</strong><small>Grow without crashing</small></button>
+      <button class="game-card" onclick="openGameInfo('Tic Tac Toe','Play the classic X and O strategy game.')"><span>❌</span><strong>Tic Tac Toe</strong><small>Classic X and O</small></button>
+      <button class="game-card" onclick="openGameInfo('Memory Match','Flip cards and find matching pairs.')"><span>🃏</span><strong>Memory Match</strong><small>Remember the pairs</small></button>
+      <button class="game-card" onclick="openGameInfo('Number Puzzle','Arrange the numbers in the correct order.')"><span>🔠</span><strong>Number Puzzle</strong><small>Arrange the tiles</small></button>
+      <button class="game-card" onclick="openGameInfo('Rock Paper Scissors','Play a quick round against the computer.')"><span>✊</span><strong>Rock Paper Scissors</strong><small>Beat the computer</small></button>
+    </div>
+  </div>
+  <div class="game-extras">
+    <div class="card game-extra"><div class="stat-icon">🌟</div><div><h3>Daily Game Challenge</h3><p class="sub">A fresh challenge to try every day.</p></div></div>
+    <div class="card game-extra"><div class="stat-icon">🏆</div><div><h3>Game Leaderboard</h3><p class="sub">Compare game scores with other students.</p></div></div>
+    <div class="card game-extra"><div class="stat-icon">🎁</div><div><h3>Daily Rewards</h3><p class="sub">Earn game points for verified achievements.</p></div></div>
+    <div class="card game-extra"><div class="stat-icon">👥</div><div><h3>Challenge a Friend</h3><p class="sub">Invite classmates to beat your score.</p></div></div>
+    <div class="card game-extra"><div class="stat-icon">🔥</div><div><h3>Winning Streak</h3><p class="sub">Track consecutive game wins.</p></div></div>
+  </div>
+  <p class="demo-note">Games catalogue preview. Individual games, multiplayer, rewards and live leaderboards will be connected in the next development stage.</p>
+  <div class="section-head"><h2>Quick Pharmacy Challenges</h2><span class="sub">Earn demo XP</span></div>
+  <div class="grid" style="margin-bottom:14px">
+    <button class="card" onclick="showPage('pharmacyQuiz')" style="text-align:left"><div class="stat-icon">🧠</div><h3 style="margin-top:10px">Pharmacy Quiz</h3><p class="sub">Test your subject knowledge.</p></button>
+    <button class="card" onclick="showPage('guessDrug')" style="text-align:left"><div class="stat-icon">💊</div><h3 style="margin-top:10px">Guess the Drug</h3><p class="sub">Identify a medicine from clues.</p></button>
+    <button class="card" onclick="showPage('matchTerms')" style="text-align:left"><div class="stat-icon">🔗</div><h3 style="margin-top:10px">Match the Terms</h3><p class="sub">Match pharmacy terms.</p></button>
+    <button class="card" onclick="showPage('spinLearn')" style="text-align:left"><div class="stat-icon">🎡</div><h3 style="margin-top:10px">Spin & Learn</h3><p class="sub">Get a random study challenge.</p></button>
+  </div>
+  <div class="card"><div class="stat"><h3>Challenge XP</h3><strong id="gamePoints">0 XP</strong></div><p class="sub">Local demo points only. These are separate from official VEDA Score.</p></div>
+  <p class="demo-note">Other games in the catalogue are currently design previews. The four quick challenges below are playable locally.</p>
+</section>
+<section class="page" id="pharmacyQuiz"><div class="page-title"><div class="eyebrow">STUDY GAME</div><h1>Pharmacy Quiz</h1><p class="sub">Choose the correct answer.</p></div><div class="card"><span class="tag" id="quizNumber">Question 1</span><h2 id="quizQuestion" style="margin-top:16px">Loading...</h2><div id="quizOptions"></div><p id="quizResult" class="sub" style="margin-top:12px"></p><button class="primary" onclick="nextQuestion()" style="margin-top:12px">Next question</button></div></section>
+<section class="page" id="guessDrug"><div class="page-title"><div class="eyebrow">STUDY GAME</div><h1>Guess the Drug</h1></div><div class="card"><p id="drugHint" class="sub">Loading clue...</p><input id="drugAnswer" class="tool-input" placeholder="Enter medicine name"><button class="primary" onclick="checkDrug()">Check answer</button><p id="drugResult" class="sub" style="margin-top:12px"></p><button class="primary" style="background:#293754;margin-top:12px" onclick="nextDrug()">Next drug</button></div></section>
+<section class="page" id="matchTerms"><div class="page-title"><div class="eyebrow">STUDY GAME</div><h1>Match the Terms</h1><p class="sub">Select a term, then select its meaning.</p></div><div class="card"><div id="matchContent"></div><p id="matchResult" class="sub" style="margin-top:12px"></p></div></section>
+<section class="page" id="spinLearn"><div class="page-title"><div class="eyebrow">STUDY GAME</div><h1>Spin & Learn</h1></div><div class="card" style="text-align:center"><div style="font-size:56px;margin:18px">🎡</div><h2 id="spinChallenge">Ready for a challenge?</h2><button class="primary" onclick="spinLearn()">SPIN NOW</button></div></section>
+
+<section class="page" id="study">
+  <div class="page-title"><div class="eyebrow">YOUR LEARNING TOOLKIT</div><h1>Study space 📚</h1><p class="sub">Useful tools to organise your learning and make revision easier.</p></div>
+  <div class="card wide-card" style="margin-bottom:16px">
+    <div class="eyebrow">FOCUS SESSION</div><h2 style="margin:7px 0">Study Timer</h2>
+    <div id="timer" class="stat-value" style="font-size:42px;text-align:center;margin:16px 0">25:00</div>
+    <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+      <button class="primary" onclick="startTimer()">Start</button><button class="primary" style="background:#293754" onclick="pauseTimer()">Pause</button><button class="primary" style="background:#293754" onclick="resetTimer()">Reset</button>
+    </div>
+    <p class="sub" style="text-align:center;margin-top:10px">Completed focus sessions are recorded on this device in this preview.</p>
+    <p class="sub" style="text-align:center;margin-top:5px">Total study time: <strong id="studyMinutes">0</strong> minutes</p>
+  </div>
+  <div class="service-grid">
+    <button class="service-tile" onclick="showPage('myNotes')"><span class="service-icon">📝</span><strong>My Notes</strong></button>
+    <button class="service-tile" onclick="showPage('bookmarks')"><span class="service-icon">📌</span><strong>Bookmarks</strong></button>
+    <button class="service-tile" onclick="showPage('planner')"><span class="service-icon">📖</span><strong>Study Planner</strong></button>
+    <button class="service-tile" onclick="showPage('dictionary')"><span class="service-icon">🔍</span><strong>Dictionary</strong></button>
+    <button class="service-tile" onclick="showPage('pharmacyDictionary')"><span class="service-icon">💊</span><strong>Pharmacy Dictionary</strong></button>
+    <button class="service-tile" onclick="showPage('pdfViewer')"><span class="service-icon">📄</span><strong>PDF Viewer</strong></button>
+    <button class="service-tile" onclick="showPage('myProgress')"><span class="service-icon">📊</span><strong>My Progress</strong></button>
+    <button class="service-tile" onclick="showPage('revisionReminder')"><span class="service-icon">⏰</span><strong>Revision Reminder</strong></button>
+    <button class="service-tile" onclick="showPage('studentChat')"><span class="service-icon">💬</span><strong>Student Chat</strong></button>
+  </div>
+</section>
+
+<section class="page" id="myNotes"><div class="page-title"><div class="eyebrow">PERSONAL LEARNING</div><h1>My Notes 📝</h1><p class="sub">Write and keep your own study notes.</p></div><div class="card"><input id="noteTitle" placeholder="Note title" class="tool-input"><textarea id="noteBody" placeholder="Write your notes here..." class="tool-input" rows="6"></textarea><button class="primary" onclick="saveNote()">Save note</button></div><div class="section-head"><h2>Saved notes</h2></div><div id="savedNotes" class="list"></div></section>
+<section class="page" id="bookmarks"><div class="page-title"><div class="eyebrow">SAVED FOR LATER</div><h1>Bookmarks 📌</h1><p class="sub">Keep important topics and resources together.</p></div><div class="card"><p class="sub">Your bookmarked topics and study resources will appear here.</p></div></section>
+<section class="page" id="planner"><div class="page-title"><div class="eyebrow">PLAN YOUR LEARNING</div><h1>Study Planner 📖</h1><p class="sub">Organise what you want to study today.</p></div><div class="card"><label class="sub">Study task</label><input id="planTask" class="tool-input" placeholder="e.g. Revise Pharmacology Unit 1"><label class="sub">Date</label><input id="planDate" type="date" class="tool-input"><button class="primary" onclick="addPlanTask()">Add to planner</button></div><div class="section-head"><h2>My study plan</h2></div><div id="planList" class="list"></div></section>
+<section class="page" id="dictionary"><div class="page-title"><div class="eyebrow">WORD MEANINGS</div><h1>Dictionary 🔍</h1><p class="sub">Look up English words and meanings.</p></div><div class="card"><input id="dictWord" class="tool-input" placeholder="Enter a word"><button class="primary" onclick="lookupWord()">Search meaning</button><p id="dictResult" class="sub" style="margin-top:14px">Search results will appear here.</p></div></section>
+<section class="page" id="pharmacyDictionary"><div class="page-title"><div class="eyebrow">PHARMACY LEARNING</div><h1>Pharmacy Dictionary 💊</h1><p class="sub">Explore common pharmaceutical terms.</p></div><div class="list"><div class="row"><div class="row-icon">💊</div><div class="row-main"><strong>Pharmacology</strong><small>Study of drugs and their effects on living systems.</small></div></div><div class="row"><div class="row-icon">🧪</div><div class="row-main"><strong>Pharmaceutics</strong><small>Science of designing and preparing dosage forms.</small></div></div><div class="row"><div class="row-icon">🌿</div><div class="row-main"><strong>Pharmacognosy</strong><small>Study of medicines and substances obtained from natural sources.</small></div></div><div class="row"><div class="row-icon">🩺</div><div class="row-main"><strong>Bioavailability</strong><small>Fraction of an administered dose that reaches systemic circulation unchanged.</small></div></div></div></section>
+<section class="page" id="pdfViewer"><div class="page-title"><div class="eyebrow">YOUR DOCUMENTS</div><h1>PDF Viewer 📄</h1><p class="sub">Choose a PDF from your device to read it here.</p></div><div class="card"><input type="file" id="pdfFile" accept="application/pdf" class="tool-input" onchange="openPdf(event)"><iframe id="pdfFrame" title="PDF preview" style="display:none;width:100%;height:65vh;border:0;border-radius:14px;background:white"></iframe></div></section>
+<section class="page" id="myProgress"><div class="page-title"><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>My Progress 📊</h1><p class="sub">A quick overview of your study activity.</p></div><div class="grid"><div class="card"><div class="stat-icon">📝</div><div class="stat-value" id="noteCount">0</div><div class="stat-label">Saved notes</div></div><div class="card"><div class="stat-icon">📅</div><div class="stat-value" id="taskCount">0</div><div class="stat-label">Planned tasks</div></div><div class="card"><div class="stat-icon">⏱️</div><div class="stat-value" id="historyMinutes">0</div><div class="stat-label">Study minutes</div></div><div class="card"><div class="stat-icon">🏅</div><div class="stat-value" id="achievementCount">0</div><div class="stat-label">Unlocked achievements</div></div></div><div class="section-head"><h2>Study History</h2></div><div id="studyHistoryList" class="list"></div><p class="demo-note">Study history is stored locally on this device in this preview.</p></section>
+<section class="page" id="revisionReminder"><div class="page-title"><div class="eyebrow">REMEMBER TO REVISE</div><h1>Revision Reminder ⏰</h1><p class="sub">Set a reminder for a topic you want to revisit.</p></div><div class="card"><input id="revisionTopic" class="tool-input" placeholder="Topic to revise"><input id="revisionDate" type="datetime-local" class="tool-input"><button class="primary" onclick="setRevisionReminder()">Save reminder</button></div><div id="revisionList" class="list" style="margin-top:14px"></div></section>
+
+<section class="page" id="streaks">
+  <div class="page-title"><div class="eyebrow">YOUR CAMPUS ACHIEVEMENTS</div><h1>Streaks & Leaderboard 🔥</h1><p class="sub">Build your study habit, earn VEDA Score and celebrate your progress.</p></div>
+  <div class="grid" style="margin-bottom:18px">
+    <div class="card"><div class="stat"><span class="stat-icon">🔥</span><span class="tag">Current</span></div><div class="stat-value">0 days</div><div class="stat-label">Study streak</div></div>
+    <div class="card"><div class="stat"><span class="stat-icon">✨</span><span class="tag">Your score</span></div><div class="stat-value">0</div><div class="stat-label">VEDA Score · preview</div></div>
+  </div>
+  <div class="section-head"><h2>🏆 VEDA Leaderboard</h2><span class="sub">Highest score first</span></div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="streak-filters"><button class="streak-filter active" onclick="renderStreakBoard('college',this)">College</button><button class="streak-filter" onclick="renderStreakBoard('class',this)">My Class</button><button class="streak-filter" onclick="renderStreakBoard('branch',this)">My Branch</button></div>
+    <div id="streakPodium" class="streak-podium"></div>
+    <div id="streakRanking" class="list" style="margin-top:12px"></div>
+    <p class="demo-note">Sample leaderboard for design preview. Live student rankings will need Firebase data.</p>
+  </div>
+  <div class="section-head"><h2>🏅 VEDA Badges</h2></div>
+  <div class="grid" style="margin-bottom:18px">
+    <div class="card streak-badge"><div>🥉</div><strong>First Steps</strong><small>Earn 100 VEDA Score</small></div>
+    <div class="card streak-badge"><div>🔥</div><strong>7-Day Streak</strong><small>Study 7 days in a row</small></div>
+    <div class="card streak-badge"><div>🏆</div><strong>Study Champion</strong><small>Earn 1,000 VEDA Score</small></div>
+    <div class="card streak-badge"><div>💎</div><strong>30-Day Streak</strong><small>Study 30 days in a row</small></div>
+  </div>
+  <div class="section-head"><h2>🎯 Weekly Challenges</h2><span class="sub">New goals every week</span></div>
+  <div class="list">
+    <div class="row"><div class="row-icon">📚</div><div class="row-main"><strong>Study for 5 hours</strong><small>Complete 5 hours of focused study this week.</small></div><span class="tag">+50 ✨</span></div>
+    <div class="row"><div class="row-icon">🧠</div><div class="row-main"><strong>Revise 3 subjects</strong><small>Revise topics from any 3 subjects.</small></div><span class="tag">+30 ✨</span></div>
+    <div class="row"><div class="row-icon">📝</div><div class="row-main"><strong>Create 5 study notes</strong><small>Save five useful notes in My Notes.</small></div><span class="tag">+25 ✨</span></div>
+    <p class="demo-note">Challenge rewards are examples; automatic completion and score credit will be connected with the backend later.</p>
+  </div>
+</section>
+
+
+<section class="page" id="studentChat"><div class="page-title"><div class="eyebrow">STUDENT COMMUNITY</div><h1>Student Chat 💬</h1><p class="sub">A local demonstration chat. Messages stay on this device only.</p></div><div id="studentChatBox" class="card" style="min-height:230px;max-height:50vh;overflow:auto;margin-bottom:12px"></div><input id="studentChatInput" class="tool-input" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendStudentMessage()"><button class="primary" onclick="sendStudentMessage()" style="margin-top:10px">Send message</button><p class="demo-note">Not connected to a shared college chat server yet.</p></section>
+<section class="page" id="profile">
+  <div class="page-title"><div class="eyebrow">STUDENT ACCOUNT</div><h1>My Profile</h1><p class="sub">Your personal and academic information.</p></div>
+  <div class="card profile-head profile-card">
+    <div class="photo-wrap">
+      <img id="studentPhoto" class="student-photo" alt="Student profile photo" src="" style="display:none">
+      <div class="profile-big" id="profileAvatar">S</div>
+      <label class="photo-edit" for="photoPicker" title="Change profile photo">📷</label>
+      <input id="photoPicker" type="file" accept="image/*" hidden onchange="loadProfilePhoto(event)">
+    </div>
+    <div class="profile-info"><h2 id="profileName" style="margin:0 0 5px">Student Name</h2><p class="sub">VEDA Campus Student</p><label class="change-photo" for="photoPicker">Change profile photo</label></div>
+  </div>
+  <div class="section-head"><h2>Personal details</h2></div>
+  <div class="list">
+    <div class="row"><div class="row-icon">🎓</div><div class="row-main"><strong>Course</strong><small id="profileCourse">B.Pharmacy</small></div></div>
+    <div class="row"><div class="row-icon">🏫</div><div class="row-main"><strong>Year / Class</strong><small id="profileYear">Student year</small></div></div>
+    <div class="row"><div class="row-icon">🪪</div><div class="row-main"><strong>Roll number</strong><small id="profileRoll">Not connected in preview</small></div></div>
+    <div class="row"><div class="row-icon">✉️</div><div class="row-main"><strong>Email</strong><small id="profileEmail">Not connected in preview</small></div></div>
+  </div>
+  <button class="primary" onclick="firebaseLogout()" style="margin-top:14px">Logout</button><p class="demo-note">Profile photo is stored in this browser preview only. Final version can connect it to your Firebase student profile.</p>
+</section>
+
+<section class="page" id="notifications">
+  <div class="page-title"><div class="eyebrow">CAMPUS UPDATES</div><h1>Notifications</h1><p class="sub">Important reminders and updates.</p></div>
+  <div id="notificationsList">
+    <div class="row"><div class="row-icon">📢</div><div class="row-main"><strong>Welcome to the new VEDA Campus preview</strong><small>Explore the redesigned student experience.</small></div></div>
+  </div>
+</section>
+
+<section class="page" id="gallery">
+  <div class="page-title"><div class="eyebrow">CAMPUS MOMENTS</div><h1>Gallery</h1><p class="sub">College events, celebrations and campus memories.</p></div>
+  <div class="card"><div class="stat-icon">🖼️</div><h3 style="margin-top:12px">College Gallery</h3><p class="sub">Event photos and albums will appear here when uploaded by the college.</p></div>
+  <p class="demo-note">Gallery preview — photo albums are not connected yet.</p>
+</section>
+<section class="page" id="digitalLibrary">
+  <div class="page-title"><div class="eyebrow">LEARN ANYWHERE</div><h1>Digital Library</h1><p class="sub">Access digital books and reference resources.</p></div>
+  <div class="card"><div class="stat-icon">📱</div><h3 style="margin-top:12px">E-books & References</h3><p class="sub">Digital books, journals and online reference links will be organised here.</p></div>
+  <p class="demo-note">Digital library preview — resources will be added by the college.</p>
+</section>
+<section class="page" id="questionPapers">
+  <div class="page-title"><div class="eyebrow">EXAM PREPARATION</div><h1>Question Papers</h1><p class="sub">Previous-year and model question papers.</p></div>
+  <div class="card"><div class="stat-icon">📄</div><h3 style="margin-top:12px">Previous Question Papers</h3><p class="sub">Choose your course, year, semester and subject to find papers.</p></div>
+  <p class="demo-note">Question paper preview — downloadable papers are not connected yet.</p>
+</section>
+<section class="page" id="collegeLibrary">
+  <div class="page-title"><div class="eyebrow">CAMPUS RESOURCES</div><h1>College Library</h1><p class="sub">Explore books and library services available on campus.</p></div>
+  <div class="card"><div class="stat-icon">🏛️</div><h3 style="margin-top:12px">Library Catalogue</h3><p class="sub">Book availability, catalogue search and issue/return information will appear here.</p></div>
+  <p class="demo-note">College library preview — catalogue and issue records are not connected yet.</p>
+</section>
+<section class="page" id="noticeBoard">
+  <div class="page-title"><div class="eyebrow">LATEST UPDATES</div><h1>Notice Board</h1><p class="sub">College announcements, holidays and examination updates.</p></div>
+  <div class="row"><div class="row-icon">📢</div><div class="row-main"><strong>Campus notices</strong><small>Official notices will appear here when published by the college.</small></div></div>
+  <p class="demo-note">Notice board preview — live announcements are not connected yet.</p>
+</section>
+<section class="page" id="academicCalendar">
+  <div class="page-title"><div class="eyebrow">PLAN YOUR SEMESTER</div><h1>Academic Calendar</h1><p class="sub">Working days, holidays, examinations and college events.</p></div>
+  <div class="card"><div class="stat-icon">📅</div><h3 style="margin-top:12px">Academic Schedule</h3><p class="sub">The approved academic calendar will be displayed here.</p></div>
+  <p class="demo-note">Academic calendar preview — official dates are not connected yet.</p>
+</section>
+
+</main>
+<nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
+  <button class="nav-item active" data-page="home" onclick="showPage('home')"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button class="nav-item" data-page="ai" onclick="showPage('ai')"><span class="nav-ai-orb"><svg viewBox="0 0 24 24"><path d="M12 2.5c1.4 5.6 4 8.1 9.5 9.5-5.5 1.4-8.1 4-9.5 9.5-1.4-5.5-4-8.1-9.5-9.5 5.5-1.4 8.1-3.9 9.5-9.5Z"/></svg></span><span>AI</span></button>
+  <button class="nav-item" data-page="study" onclick="showPage('study')"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8"/></svg><span>Study</span></button>
+  <button class="nav-item" data-page="streaks" onclick="showPage('streaks')"><svg viewBox="0 0 24 24"><path d="M13.5 2.5c1 4-1.5 5.2-1.5 8 0 1.4.9 2.4 2.1 2.4 1.7 0 2.6-1.6 2.4-3.4 2.3 2 3.5 4.2 3.5 6.4a8 8 0 0 1-16 0c0-3.5 2.1-6.4 5.5-8.9-.2 2.4.5 3.5 1.5 3.8-.2-3.1 1-5.8 2.5-8.3Z"/></svg><span>Streaks</span></button>
+  <button class="nav-item" data-page="games" onclick="showPage('games')"><svg viewBox="0 0 24 24"><path d="M6.5 9h11a4 4 0 0 1 3.8 5.2l-1 3.1a2 2 0 0 1-3.2 1l-2.2-1.7H9.1l-2.2 1.7a2 2 0 0 1-3.2-1l-1-3.1A4 4 0 0 1 6.5 9Z"/><path d="M8 11.5v4M6 13.5h4M16.5 12.5h.01M18.5 14.5h.01"/></svg><span>Games</span></button>
+</nav>
+</div>
+<script>
+let pageHistory=[];
+let currentPage=document.querySelector('.page.active')?.id||'home';
+function showPage(id, fromBack=false){
+  if(!id)return;
+  if(!fromBack && currentPage!==id) pageHistory.push(currentPage);
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  currentPage=id;
+  const ai=id==='ai';
+  document.body.classList.toggle('ai-open',ai);
+  document.getElementById('topbar').style.display=ai?'none':'flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(ai) setTimeout(()=>document.getElementById('question').focus(),150);
+}
+function goBackPage(){
+  const parent=pageHistory.pop() || (['myNotes','bookmarks','planner','dictionary','pharmacyDictionary','pdfViewer','myProgress','revisionReminder','studentChat'].includes(currentPage)?'study':(['pharmacyQuiz','guessDrug','matchTerms','spinLearn'].includes(currentPage)?'games':'home'));
+  showPage(parent,true);
+}
+function addBackButtons(){
+  const mainPages=new Set(['home','ai','study','streaks','games','profile','notifications']);
+  document.querySelectorAll('.page').forEach(page=>{
+    if(mainPages.has(page.id)||page.querySelector('.back-home'))return;
+    const btn=document.createElement('button');btn.className='back-home';btn.type='button';btn.textContent='← Back';btn.onclick=goBackPage;
+    page.appendChild(btn);
+  });
+}
+window.addEventListener('popstate',()=>{if(currentPage!=='home')goBackPage();});
+function saveNote(){const title=document.getElementById('noteTitle').value.trim(),body=document.getElementById('noteBody').value.trim();if(!title||!body){alert('Please enter a title and note.');return;}const notes=JSON.parse(localStorage.getItem('vedaNotes')||'[]');notes.unshift({title,body});localStorage.setItem('vedaNotes',JSON.stringify(notes));document.getElementById('noteTitle').value='';document.getElementById('noteBody').value='';renderNotes();}
+function renderNotes(){const el=document.getElementById('savedNotes');if(!el)return;const notes=JSON.parse(localStorage.getItem('vedaNotes')||'[]');el.innerHTML=notes.length?notes.map(n=>`<div class="tool-item"><strong>${escapeHtml(n.title)}</strong><p class="sub" style="margin-top:6px;white-space:pre-wrap">${escapeHtml(n.body)}</p></div>`).join(''):'<p class="sub">No saved notes yet.</p>';const c=document.getElementById('noteCount');if(c)c.textContent=notes.length;}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addPlanTask(){const task=document.getElementById('planTask').value.trim(),date=document.getElementById('planDate').value;if(!task||!date){alert('Enter a task and date.');return;}const arr=JSON.parse(localStorage.getItem('vedaPlan')||'[]');arr.push({task,date});localStorage.setItem('vedaPlan',JSON.stringify(arr));document.getElementById('planTask').value='';renderPlan();}
+function renderPlan(){const el=document.getElementById('planList');if(!el)return;const arr=JSON.parse(localStorage.getItem('vedaPlan')||'[]');el.innerHTML=arr.length?arr.map(x=>`<div class="tool-item"><strong>${escapeHtml(x.task)}</strong><small class="sub" style="display:block;margin-top:5px">${escapeHtml(x.date)}</small></div>`).join(''):'<p class="sub">No study tasks added yet.</p>';const c=document.getElementById('taskCount');if(c)c.textContent=arr.length;}
+function lookupWord(){const w=document.getElementById('dictWord').value.trim();document.getElementById('dictResult').textContent=w?'Dictionary lookup will be connected to a live word database in the next stage. Searched word: '+w:'Please enter a word.';}
+function openPdf(e){const f=e.target.files&&e.target.files[0];if(!f)return;const frame=document.getElementById('pdfFrame');frame.src=URL.createObjectURL(f);frame.style.display='block';}
+function setRevisionReminder(){const topic=document.getElementById('revisionTopic').value.trim(),date=document.getElementById('revisionDate').value;if(!topic||!date){alert('Enter a topic and reminder date.');return;}const arr=JSON.parse(localStorage.getItem('vedaRevisions')||'[]');arr.push({topic,date});localStorage.setItem('vedaRevisions',JSON.stringify(arr));renderRevisions();document.getElementById('revisionTopic').value='';}
+function renderRevisions(){const el=document.getElementById('revisionList');if(!el)return;const arr=JSON.parse(localStorage.getItem('vedaRevisions')||'[]');el.innerHTML=arr.length?arr.map(x=>`<div class="tool-item"><strong>${escapeHtml(x.topic)}</strong><small class="sub" style="display:block;margin-top:5px">${escapeHtml(x.date)}</small></div>`).join(''):'<p class="sub">No reminders set yet.</p>';}
+
+
+const vedaLeaderboardData={
+ college:[{name:'Rahul',score:2450,initial:'R'},{name:'Sai',score:2200,initial:'S'},{name:'Kiran',score:1950,initial:'K'},{name:'Arjun',score:1800,initial:'A'},{name:'Priya',score:1650,initial:'P'},{name:'Anjali',score:1500,initial:'A'}],
+ class:[{name:'Sai',score:2200,initial:'S'},{name:'Priya',score:1650,initial:'P'},{name:'Anjali',score:1500,initial:'A'},{name:'Varun',score:1320,initial:'V'}],
+ branch:[{name:'Rahul',score:2450,initial:'R'},{name:'Kiran',score:1950,initial:'K'},{name:'Arjun',score:1800,initial:'A'},{name:'Varun',score:1320,initial:'V'}]
+};
+function renderStreakBoard(scope='college',button){
+ const data=[...(vedaLeaderboardData[scope]||vedaLeaderboardData.college)].sort((a,b)=>b.score-a.score);
+ document.querySelectorAll('.streak-filter').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');
+ const podium=document.getElementById('streakPodium'),ranking=document.getElementById('streakRanking');if(!podium||!ranking)return;
+ const medals=['🥇','🥈','🥉'];
+ podium.innerHTML=data.slice(0,3).map((x,i)=>`<div class="streak-rank-card ${i===0?'first':''}"><div class="streak-crown">${medals[i]}</div><div class="streak-avatar">${escapeHtml(x.initial)}</div><strong>${escapeHtml(x.name)}</strong><small>✨ ${x.score.toLocaleString('en-IN')}</small></div>`).join('');
+ ranking.innerHTML=data.slice(3).map((x,i)=>`<div class="row"><div class="row-icon">#${i+4}</div><div class="row-main"><strong>${escapeHtml(x.name)}</strong><small>VEDA Score</small></div><span class="tag">✨ ${x.score.toLocaleString('en-IN')}</span></div>`).join('')||'<p class="sub">Top three students are shown above.</p>';
+}
+
+function suggest(text){document.getElementById('question').value=text;sendQuestion()}
+function addMessage(text,who){
+  const messages=document.getElementById('messages');
+  const item=document.createElement('div');item.className='chat-msg '+who;
+  if(who==='bot'){const orb=document.createElement('div');orb.className='mini-orb';item.appendChild(orb)}
+  const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;item.appendChild(bubble);
+  messages.appendChild(item);document.getElementById('aiWelcome').style.display='none';
+  document.getElementById('chatScroll').scrollTo({top:document.getElementById('chatScroll').scrollHeight,behavior:'smooth'});
+}
+async function sendQuestion(){
+  const input=document.getElementById('question');const q=input.value.trim();if(!q)return;
+  addMessage(q,'user');input.value='';
+  const pending='veda-ai-pending';addMessage('VEDA AI is thinking...','bot');
+  const bubbles=document.querySelectorAll('#messages .bot .bubble');const target=bubbles[bubbles.length-1];if(target)target.id=pending;
+  if(typeof window.askVedaAI==='function'){try{const answer=await window.askVedaAI(q);const el=document.getElementById(pending);if(el)el.textContent=answer;}catch(e){const el=document.getElementById(pending);if(el)el.textContent='VEDA AI is temporarily unavailable. Check Firebase AI Logic and App Check settings.';}}
+  else{const el=document.getElementById(pending);if(el)el.textContent='AI connection is initializing. Please try again in a moment.';}
+}
+function newChat(){document.getElementById('messages').innerHTML='';document.getElementById('aiWelcome').style.display='block';document.getElementById('question').value='';}
+
+function openGameInfo(name,description){
+  alert(name+'\n\n'+description+'\n\nThis game is included in the VEDA Games plan. Its playable version will be added in the next development stage.');
+}
+
+function demoAlert(){alert('This is a UI preview. We will connect the existing game features in the final version.')}
+function loadProfilePhoto(event){
+  const file=event.target.files&&event.target.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){alert('Please choose an image file.');return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const photo=document.getElementById('studentPhoto');
+    photo.src=reader.result;photo.style.display='block';
+    document.getElementById('profileAvatar').style.display='none';
+    const top=document.getElementById('topAvatar');
+    top.innerHTML='';const img=document.createElement('img');img.src=reader.result;img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';top.appendChild(img);
+    try{localStorage.setItem('vedaStudentPhoto',reader.result)}catch(e){}
+  };
+  reader.readAsDataURL(file);
+}
+document.addEventListener('DOMContentLoaded',()=>{addBackButtons();renderNotes();renderPlan();renderRevisions();renderStreakBoard('college');});
+(function restoreProfilePhoto(){
+  try{const saved=localStorage.getItem('vedaStudentPhoto');if(saved){
+    const photo=document.getElementById('studentPhoto');photo.src=saved;photo.style.display='block';
+    document.getElementById('profileAvatar').style.display='none';
+    const top=document.getElementById('topAvatar');top.innerHTML='';
+    const img=document.createElement('img');img.src=saved;img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';top.appendChild(img);
+  }}catch(e){}
+})();
+
+
+// Local study timer, study history and challenge functions
+let timerSeconds=25*60,timerInterval=null;
+function paintTimer(){const el=document.getElementById('timer');if(el)el.textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0');}
+function startTimer(){if(timerInterval)return;timerInterval=setInterval(()=>{if(timerSeconds>0){timerSeconds--;paintTimer();}else{clearInterval(timerInterval);timerInterval=null;const total=Number(localStorage.getItem('vedaStudyMinutes')||0)+25;localStorage.setItem('vedaStudyMinutes',total);const hist=JSON.parse(localStorage.getItem('vedaStudyHistory')||'[]');hist.unshift({date:new Date().toLocaleString(),minutes:25});localStorage.setItem('vedaStudyHistory',JSON.stringify(hist));renderStudyHistory();alert('25-minute focus session completed.');timerSeconds=25*60;paintTimer();}},1000);}
+function pauseTimer(){clearInterval(timerInterval);timerInterval=null;}
+function resetTimer(){pauseTimer();timerSeconds=25*60;paintTimer();}
+function renderStudyHistory(){const total=Number(localStorage.getItem('vedaStudyMinutes')||0);const a=document.getElementById('studyMinutes');if(a)a.textContent=total;const b=document.getElementById('historyMinutes');if(b)b.textContent=total;const el=document.getElementById('studyHistoryList');if(el){const rows=JSON.parse(localStorage.getItem('vedaStudyHistory')||'[]');el.innerHTML=rows.length?rows.slice(0,20).map(x=>`<div class="row"><div class="row-icon">⏱️</div><div class="row-main"><strong>${escapeHtml(x.minutes+' minutes focused study')}</strong><small>${escapeHtml(x.date)}</small></div></div>`).join(''):'<p class="sub">No completed study sessions yet.</p>';}}
+let gamePoints=Number(localStorage.getItem('vedaGameXP')||0);function addGameXP(n){gamePoints+=n;localStorage.setItem('vedaGameXP',String(gamePoints));const el=document.getElementById('gamePoints');if(el)el.textContent=gamePoints+' XP';}
+const quizData=[{q:'Which organ is mainly responsible for drug metabolism?',o:['Heart','Liver','Lungs','Kidney'],a:1},{q:'Which route is commonly used for tablets?',o:['Oral','Intravenous','Intramuscular','Topical'],a:0},{q:'What does BP stand for in pharmacy?',o:['British Pharmacopoeia','Basic Pharmacy','Blood Product','Body Pressure'],a:0},{q:'Which organ primarily filters blood to form urine?',o:['Liver','Heart','Kidney','Stomach'],a:2},{q:'What is the study of drugs called?',o:['Anatomy','Pharmacology','Physiology','Pathology'],a:1}];let quizIndex=0,quizAnswered=false,quizScore=0;
+function showQuiz(){const q=quizData[quizIndex],qEl=document.getElementById('quizQuestion'),opts=document.getElementById('quizOptions');if(!qEl||!opts)return;quizAnswered=false;document.getElementById('quizNumber').textContent=`Question ${quizIndex+1} / ${quizData.length}`;qEl.textContent=q.q;document.getElementById('quizResult').textContent='';opts.innerHTML='';q.o.forEach((v,i)=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=v;b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border-radius:12px;background:#263956;color:white;border:0';b.onclick=()=>{if(quizAnswered)return;quizAnswered=true;if(i===q.a){document.getElementById('quizResult').textContent='Correct answer! +10 XP';quizScore++;addGameXP(10);}else document.getElementById('quizResult').textContent='Not quite. Correct answer: '+q.o[q.a];};opts.appendChild(b);});}
+function nextQuestion(){quizIndex=(quizIndex+1)%quizData.length;if(quizIndex===0&&quizScore>0)alert('Quiz round completed. Correct answers: '+quizScore);showQuiz();}
+const drugData=[{hint:'Commonly used to reduce fever and mild pain.',answer:'paracetamol'},{hint:'A medicine in the proton pump inhibitor class.',answer:'omeprazole'},{hint:'An antihistamine commonly used for allergies.',answer:'cetirizine'},{hint:'A commonly used NSAID.',answer:'ibuprofen'}];let drugIndex=0;function showDrug(){const h=document.getElementById('drugHint');if(h)h.textContent=drugData[drugIndex].hint;const a=document.getElementById('drugAnswer');if(a)a.value='';const r=document.getElementById('drugResult');if(r)r.textContent='';}
+function checkDrug(){const a=document.getElementById('drugAnswer').value.trim().toLowerCase();if(!a){alert('Enter your answer.');return;}if(a===drugData[drugIndex].answer){document.getElementById('drugResult').textContent='Correct! +10 XP';addGameXP(10);}else document.getElementById('drugResult').textContent='Try again. Hint: '+drugData[drugIndex].answer.length+' letters.';}function nextDrug(){drugIndex=(drugIndex+1)%drugData.length;showDrug();}
+const terms=[{term:'Pharmacology',meaning:'Study of drugs'},{term:'Anatomy',meaning:'Study of body structure'},{term:'Pharmacognosy',meaning:'Study of medicines from natural sources'}];let selectedTerm=null,matchedTerms=new Set();function showMatch(){const box=document.getElementById('matchContent');if(!box)return;box.innerHTML='';const title=document.createElement('p');title.className='sub';title.textContent='Choose a term:';box.appendChild(title);terms.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.term;b.className='quiz-option';b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;background:#263956;color:white;border:0';b.disabled=matchedTerms.has(i);b.onclick=()=>{selectedTerm=i;document.getElementById('matchResult').textContent='Now choose its meaning below.';};box.appendChild(b);});const sep=document.createElement('p');sep.className='sub';sep.textContent='Meanings:';sep.style.marginTop='16px';box.appendChild(sep);terms.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.meaning;b.className='quiz-option';b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;background:#263956;color:white;border:0';b.disabled=matchedTerms.has(i);b.onclick=()=>{if(selectedTerm===null){document.getElementById('matchResult').textContent='Select a term first.';return;}if(selectedTerm===i){matchedTerms.add(i);b.disabled=true;addGameXP(5);document.getElementById('matchResult').textContent='Correct match! +5 XP';if(matchedTerms.size===terms.length)document.getElementById('matchResult').textContent='All terms matched! Well done.';showMatch();}else document.getElementById('matchResult').textContent='That is not the correct meaning. Try again.';selectedTerm=null;};box.appendChild(b);});}
+const challenges=['Explain Pharmacology in simple words.','Define Bioavailability.','Name five pharmaceutical dosage forms.','Explain drug absorption.','Write five uses of Pharmaceutics.','Explain the importance of Pharmacognosy.'];function spinLearn(){const x=challenges[Math.floor(Math.random()*challenges.length)];document.getElementById('spinChallenge').textContent=x;addGameXP(5);}
+function sendStudentMessage(){const input=document.getElementById('studentChatInput'),box=document.getElementById('studentChatBox');if(!input||!box)return;const msg=input.value.trim();if(!msg)return;const arr=JSON.parse(localStorage.getItem('vedaLocalChat')||'[]');arr.push({msg,date:new Date().toLocaleString()});localStorage.setItem('vedaLocalChat',JSON.stringify(arr));input.value='';renderStudentChat();}
+function renderStudentChat(){const box=document.getElementById('studentChatBox');if(!box)return;const arr=JSON.parse(localStorage.getItem('vedaLocalChat')||'[]');box.innerHTML=arr.map(x=>`<div class="row" style="margin:8px 0"><div class="row-main"><strong>${escapeHtml(x.msg)}</strong><small>${escapeHtml(x.date)}</small></div></div>`).join('')||'<p class="sub">No messages yet.</p>';box.scrollTop=box.scrollHeight;}
+document.addEventListener('DOMContentLoaded',()=>{paintTimer();renderStudyHistory();showQuiz();showDrug();showMatch();renderStudentChat();const xp=document.getElementById('gamePoints');if(xp)xp.textContent=gamePoints+' XP';});
+
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js";
+const firebaseConfig={apiKey:"AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",authDomain:"veda-campus-febaf.firebaseapp.com",projectId:"veda-campus-febaf",storageBucket:"veda-campus-febaf.firebasestorage.app",messagingSenderId:"936660734120",appId:"1:936660734120:web:3275da2767f8066c4c329d",measurementId:"G-YC5ZXCX6S7"};
+const RECAPTCHA_SITE_KEY="6LcA2EAuAAAAABbWJcOnupd_xS6PvQnsFozfFEx-";
+const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);
+try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});}catch(e){console.warn("App Check initialization:",e);}
+let vedaModel=null;try{const ai=getAI(app,{backend:new GoogleAIBackend()});vedaModel=getGenerativeModel(ai,{model:"gemini-4-hydrogen",systemInstruction:"You are VEDA AI Tutor, an educational assistant for pharmacy students. Explain concepts in simple English and give examples. Help with Pharmacology, Pharmaceutics, Pharmacognosy, Pharmaceutical Chemistry, Human Anatomy and Physiology. Never invent medical facts. For medicine-related questions, remind students to verify important information with textbooks and qualified teachers."});}catch(e){console.error("Firebase AI Logic setup failed:",e);}
+window.askVedaAI=async function(question){if(!vedaModel)throw new Error("AI model not initialized");const result=await vedaModel.generateContent(question);return result.response.text();};
+window.firebaseLogout=async function(){try{await signOut(auth);window.location.replace("login.html");}catch(e){alert("Logout failed: "+e.message);}};
+
+// Live student notifications: keep the existing notification page and styling.
+let stopStudentNotifications=null;
+function normaliseNoticeValue(value){return String(value??"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+function noticeIsForStudent(notice,student){
+  if(notice.published!==true)return false;
+  const audience=normaliseNoticeValue(notice.audience||notice.targetType||"everyone");
+  const targetType=normaliseNoticeValue(notice.targetType||"");
+  const globalTargets=["everyone","all","allstudents","students","student","allusers","allbranches"];
+  if(globalTargets.includes(audience)||globalTargets.includes(targetType))return true;
+  const studentValues=[student.course,student.branch,student.department,student.year,student.currentYear,student.class,student.classKey,student.courseYear,student.targetClass]
+    .filter(Boolean).map(normaliseNoticeValue);
+  const studentCombined=studentValues.join("");
+  const candidates=[notice.audience,notice.targetType,notice.targetCourse,notice.targetYear,notice.targetBranch,notice.targetClass,notice.classKey]
+    .filter(Boolean).map(normaliseNoticeValue);
+  return candidates.some(value=>value && (studentValues.some(item=>item===value || item.includes(value) || value.includes(item)) || (studentCombined && studentCombined.includes(value))));
+}
+function renderStudentNotifications(notices){
+  const list=document.getElementById("notificationsList");
+  if(!list)return;
+  if(!notices.length){
+    list.innerHTML='<div class="row"><div class="row-icon">📭</div><div class="row-main"><strong>No new notifications</strong><small>College announcements will appear here when published.</small></div></div>';
+    return;
+  }
+  list.innerHTML=notices.map(notice=>{
+    const title=escapeHtml(notice.title||"College notification");
+    const message=escapeHtml(notice.message||"");
+    let date="";
+    try{
+      const raw=notice.createdAt;
+      const d=raw&&typeof raw.toDate==="function"?raw.toDate():(raw?new Date(raw):null);
+      if(d&&!Number.isNaN(d.getTime()))date=d.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+    }catch(e){}
+    return `<div class="row"><div class="row-icon">📢</div><div class="row-main"><strong>${title}</strong><small>${message}${date?" · "+escapeHtml(date):""}</small></div></div>`;
+  }).join("");
+}
+function startStudentNotifications(student){
+  if(stopStudentNotifications){stopStudentNotifications();stopStudentNotifications=null;}
+  stopStudentNotifications=onSnapshot(collection(db,"notifications"),snapshot=>{
+    const notices=[];
+    snapshot.forEach(item=>{
+      const notice=item.data();
+      if(noticeIsForStudent(notice,student))notices.push(notice);
+    });
+    notices.sort((a,b)=>{
+      const time=value=>value&&typeof value.toMillis==="function"?value.toMillis():new Date(value||0).getTime();
+      return time(b.createdAt)-time(a.createdAt);
+    });
+    renderStudentNotifications(notices);
+  },error=>{
+    console.error("Student notifications error:",error);
+    const list=document.getElementById("notificationsList");
+    if(list)list.innerHTML='<div class="row"><div class="row-icon">⚠️</div><div class="row-main"><strong>Notifications unavailable</strong><small>Check Firestore read permissions and try again.</small></div></div>';
+  });
+}
+
+onAuthStateChanged(auth,async user=>{if(!user){window.location.replace("login.html");return;}try{const snap=await getDoc(doc(db,"students",user.uid));if(!snap.exists()){alert("Student profile not found in Firestore.");return;}const d=snap.data();const name=d.name||d.fullName||d.studentName||"Student";const initial=name.trim().charAt(0).toUpperCase()||"S";const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val??"-";};set("welcomeName",name.split(" ")[0]);set("profileName",name);set("profileAvatar",initial);set("topAvatar",initial);set("profileCourse",d.course||d.branch||d.department||"-");set("profileYear",d.year||d.currentYear||"-");set("profileRoll",d.rollNumber||d.rollNo||d.username||d.hallTicketNumber||"-");set("profileEmail",user.email||d.email||"-");set("vedaScoreDisplay","✨ "+Number(d.vedaScore||0).toLocaleString("en-IN"));window.currentVedaStudent={uid:user.uid,...d};startStudentNotifications(d);}catch(e){console.error("Student profile error:",e);alert("Unable to load student profile. Check Firestore permissions.");}});
+</script>
+</body>
+</html>
