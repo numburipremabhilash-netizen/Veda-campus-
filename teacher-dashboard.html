@@ -148,16 +148,26 @@ button{cursor:pointer}
     <section id="mainAttendancePage" class="page">
       <button class="back" data-page="attendancePage">← Attendance</button>
       <div class="eyebrow">SHARED CLASS REGISTER</div><h1 class="page-title">Main Attendance</h1>
-      <p class="page-desc">Select one of your assigned classes. Students are loaded live from registrations.</p>
+      <p class="page-desc">This is the common college attendance register, separate from subject periods.</p>
       <div class="panel glass">
         <div class="form-grid">
-          <div class="field"><label>Assigned Class</label><select id="mainClass"><option value="">Loading assigned classes...</option></select></div>
-          <div class="field"><label>Date</label><input id="mainDate" type="date" readonly></div>
+          <div class="field"><label>Course</label><select id="mainCourse"><option>B.Pharmacy</option><option>D.Pharmacy</option></select></div>
+          <div class="field"><label>Year</label><select id="mainYear"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+          <div class="field"><label>Branch / Class</label><select id="mainBranch"><option>Regular</option></select></div>
+          <div class="field"><label>Date</label><input id="mainDate" type="date"></div>
         </div>
-        <div class="notice">Only students in your assigned class are shown. New student registrations appear automatically. Select Present or Absent for every student, then save.</div>
-        <div id="attendanceSummary" class="quick" style="margin:12px 0">Choose an assigned class to load students.</div>
-        <div id="studentRegister" class="empty">Student register will load here.</div>
-        <button class="action" id="saveAttendanceBtn" style="margin-top:14px" disabled>Save Main Attendance</button>
+        <div class="notice">Select the class and load its student list. Mark every student Present or Absent, then save once. Attendance can be entered only for today between 10:00 AM and 11:30 AM (local time). A saved date is locked.</div>
+        <button class="action" id="loadRegisterBtn" type="button">Load Student Register</button>
+        <button class="action secondary" id="resetRegisterBtn" type="button">Clear List</button>
+      </div>
+      <div class="panel glass" id="registerPanel" style="display:none">
+        <h3 id="registerHeading">Student Register</h3>
+        <div id="registerStatus" class="notice">Load the register to view students.</div>
+        <div id="studentRegisterList"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px">
+          <button class="action" id="saveAttendanceBtn" type="button" disabled>Save Attendance</button>
+          <span id="registerCount" class="date-label" style="align-self:center"></span>
+        </div>
       </div>
     </section>
 
@@ -235,9 +245,9 @@ function openPage(id){
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>openPage('homePage')));
 document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'}).format(new Date());
-function localDateKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-document.getElementById('mainDate').value=localDateKey();
+document.getElementById('mainDate').value=new Date().toISOString().slice(0,10);
 
+// Firebase authentication, teacher verification and live attendance register.
 const firebaseConfig={
   apiKey:"AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
   authDomain:"veda-campus-febaf.firebaseapp.com",
@@ -247,147 +257,120 @@ const firebaseConfig={
   appId:"1:936660734120:web:3275da2767f8066c4c329d",
   measurementId:"G-YC5ZXCX6S7"
 };
-let authInstance=null, db=null, dbm=null, currentTeacher=null, teacherData=null, studentsUnsubscribe=null, currentStudents=[];
-let classOptions=[];
+let authInstance=null,dbInstance=null,currentTeacher=null,loadedStudents=[],attendanceChoices={};
+let firestoreModules=null;
 const $=id=>document.getElementById(id);
-function safeId(value){return String(value).replace(/[^a-zA-Z0-9_-]/g,'_');}
-function parseAssignedClass(value){
-  const match=String(value).trim().match(/^(B\.Pharmacy|D\.Pharmacy|M\.Pharmacy|Pharm\.D)\s+(1st Year|2nd Year|3rd Year|4th Year)$/i);
-  if(!match)return null;
-  const courseMap={'b.pharmacy':'B.Pharmacy','d.pharmacy':'D.Pharmacy','m.pharmacy':'M.Pharmacy','pharm.d':'Pharm.D'};
-  return {label:String(value).trim(),course:courseMap[match[1].toLowerCase()],year:match[2]};
+function localDateKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function normalise(v){return String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function courseMatches(value,selected){const a=normalise(value),b=normalise(selected);return a===b || a.includes(b) || b.includes(a);}
+function yearNumber(value){const m=String(value??'').match(/([1-4])/);return m?m[1]:'';}
+function yearMatches(value,selected){return yearNumber(value)===yearNumber(selected);}
+function showRegisterStatus(message,isError=false){const el=$('registerStatus');el.textContent=message;el.style.borderColor=isError?'rgba(255,120,140,.45)':'';el.style.color=isError?'#ffb1bd':'';}
+function attendanceWindowOpen(){const now=new Date();const mins=now.getHours()*60+now.getMinutes();return now.getDay()!==0 && mins>=600 && mins<=690;}
+function escapeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderRegister(){
+  const list=$('studentRegisterList');
+  if(!loadedStudents.length){list.innerHTML='<div class="empty">No students found for this course and year. Check the students collection fields.</div>';return;}
+  list.innerHTML=loadedStudents.map(st=>{
+    const choice=attendanceChoices[st.uid]||'';
+    return `<div class="quick" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;flex-wrap:wrap">
+      <div style="min-width:130px;flex:1"><strong>${escapeText(st.name)}</strong><div class="date-label">${escapeText(st.roll||st.email||'Student')}</div></div>
+      <select data-attendance-uid="${escapeText(st.uid)}" aria-label="Attendance for ${escapeText(st.name)}" style="min-width:135px;padding:10px;border-radius:10px;background:#111a31;color:#f4f2ff;border:1px solid var(--line)">
+        <option value="" ${choice===''?'selected':''}>Select status</option><option value="Present" ${choice==='Present'?'selected':''}>Present</option><option value="Absent" ${choice==='Absent'?'selected':''}>Absent</option>
+      </select></div>`;
+  }).join('');
+  list.querySelectorAll('select[data-attendance-uid]').forEach(sel=>sel.addEventListener('change',()=>{attendanceChoices[sel.dataset.attendanceUid]=sel.value;updateSaveState();}));
+  updateSaveState();
 }
-function renderAssignedClasses(classes){
-  classOptions=classes.map(parseAssignedClass).filter(Boolean);
-  const select=$('mainClass');
-  select.innerHTML='<option value="">Select your assigned class</option>';
-  classOptions.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=c.label;select.appendChild(o);});
-  if(!classOptions.length){select.innerHTML='<option value="">No supported assigned class found</option>';showToast('Teacher profile classes must look like: B.Pharmacy 1st Year');}
-  select.addEventListener('change',()=>loadClassStudents());
+function updateSaveState(){
+  const allMarked=loadedStudents.length>0&&loadedStudents.every(s=>attendanceChoices[s.uid]==='Present'||attendanceChoices[s.uid]==='Absent');
+  const allowed=attendanceWindowOpen()&&$('mainDate').value===localDateKey();
+  $('saveAttendanceBtn').disabled=!(allMarked&&allowed);
+  $('registerCount').textContent=`${loadedStudents.length} students · ${loadedStudents.filter(s=>attendanceChoices[s.uid]==='Present').length} present · ${loadedStudents.filter(s=>attendanceChoices[s.uid]==='Absent').length} absent`;
+  if(!allowed)showRegisterStatus('Register loaded. Saving is available only today from 10:00 AM to 11:30 AM (Sunday excluded).',true);
+  else if(!allMarked)showRegisterStatus('Choose Present or Absent for every student before saving.');
+  else showRegisterStatus('All students are marked. You can save this class register.');
 }
-function stopStudentListener(){if(studentsUnsubscribe){studentsUnsubscribe();studentsUnsubscribe=null;}}
-function showRegisterMessage(message){$('studentRegister').className='empty';$('studentRegister').textContent=message;$('saveAttendanceBtn').disabled=true;$('attendanceSummary').textContent=message;}
-function renderStudents(){
-  const wrap=$('studentRegister');wrap.className='';wrap.innerHTML='';
-  if(!currentStudents.length){showRegisterMessage('No registered students found in this class yet.');return;}
-  const heading=document.createElement('div');heading.className='quick';heading.style.marginBottom='10px';heading.textContent=`${currentStudents.length} student(s) found`;wrap.appendChild(heading);
-  currentStudents.forEach((student,index)=>{
-    const row=document.createElement('div');row.className='panel glass';row.style.cssText='padding:13px;margin:9px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap';
-    const info=document.createElement('div');info.style.cssText='min-width:140px;flex:1';
-    const name=document.createElement('strong');name.textContent=student.name||student.fullName||'Unnamed student';name.style.fontSize='13px';
-    const sub=document.createElement('div');sub.textContent=student.email||student.uid;sub.style.cssText='font-size:10px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere';
-    info.append(name,sub);
-    const controls=document.createElement('div');controls.style.cssText='display:flex;gap:7px';
-    ['Present','Absent'].forEach(status=>{const label=document.createElement('label');label.style.cssText='font-size:11px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;display:flex;gap:5px;align-items:center';const radio=document.createElement('input');radio.type='radio';radio.name='attendance_'+student.uid;radio.value=status.toLowerCase();radio.checked=status==='Present';radio.addEventListener('change',updateSummary);label.append(radio,document.createTextNode(status));controls.appendChild(label);});
-    row.append(info,controls);wrap.appendChild(row);
-  });
-  $('saveAttendanceBtn').disabled=false;updateSummary();
-}
-function updateSummary(){
-  const present=currentStudents.filter(s=>document.querySelector(`input[name="attendance_${CSS.escape(s.uid)}"]:checked`)?.value==='present').length;
-  $('attendanceSummary').textContent=`Total: ${currentStudents.length}  |  Present: ${present}  |  Absent: ${currentStudents.length-present}`;
-}
-function loadClassStudents(){
-  stopStudentListener();currentStudents=[];
-  const chosen=classOptions[Number($('mainClass').value)];
-  if(!chosen){showRegisterMessage('Choose an assigned class to load students.');return;}
-  showRegisterMessage('Loading students...');
-  const q=dbm.query(dbm.collection(db,'students'),dbm.where('course','==',chosen.course),dbm.where('year','==',chosen.year));
-  studentsUnsubscribe=dbm.onSnapshot(q,snap=>{
-    currentStudents=snap.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-    renderStudents();
-  },error=>{console.error(error);showRegisterMessage('Could not load students: '+(error.code||error.message));});
-}
-async function saveAttendance(){
-  const chosen=classOptions[Number($('mainClass').value)];
-  if(!chosen||!currentStudents.length){showToast('Select a class with registered students first.');return;}
-  const btn=$('saveAttendanceBtn');btn.disabled=true;btn.textContent='Saving...';
+async function loadRegister(){
+  $('registerPanel').style.display='block';$('registerHeading').textContent=`${$('mainCourse').value} · ${$('mainYear').value} · ${$('mainDate').value}`;
+  showRegisterStatus('Loading student list...');$('loadRegisterBtn').disabled=true;
   try{
-    const dateKey=localDateKey();
-    const batch=dbm.writeBatch(db);
-    const now=dbm.serverTimestamp();
-    currentStudents.forEach(student=>{
-      const status=document.querySelector(`input[name="attendance_${CSS.escape(student.uid)}"]:checked`)?.value;
-      if(!status)throw new Error('Choose Present or Absent for every student.');
-      const recordId=`${dateKey}__${safeId(chosen.course)}__${safeId(chosen.year)}__${student.uid}`;
-      const ref=dbm.doc(db,'mainAttendance',recordId);
-      batch.set(ref,{
-        studentUid:student.uid,
-        name:student.name||student.fullName||'Unnamed student',
-        course:chosen.course,
-        year:chosen.year,
-        dateKey,
-        status,
-        createdBy:currentTeacher.uid,
-        teacherName:teacherData.name||teacherData.fullName||'Teacher',
-        createdAt:now,
-        updatedAt:now
-      });
-    });
-    await batch.commit();
-    showToast('Main attendance saved successfully.');
-  }catch(error){console.error(error);showToast('Save failed: '+(error.code||error.message));}
-  finally{btn.disabled=false;btn.textContent='Save Main Attendance';}
+    const snap=await firestoreModules.getDocs(firestoreModules.collection(dbInstance,'students'));
+    const all=snap.docs.map(d=>({uid:d.id,...d.data()}));
+    loadedStudents=all.filter(st=>courseMatches(st.course||st.branch||st.department,$('mainCourse').value)&&yearMatches(st.year||st.currentYear,$('mainYear').value))
+      .map(st=>({uid:st.uid,name:st.name||st.fullName||st.studentName||'Student',roll:st.rollNumber||st.rollNo||st.username||'',email:st.email||''}))
+      .sort((a,b)=>a.name.localeCompare(b.name));
+    attendanceChoices={};
+    if(!loadedStudents.length){showRegisterStatus(`No matching students found. Found ${all.length} student profiles in total. Check each student's course and year values.`,true);renderRegister();return;}
+    const existingIds=await Promise.all(loadedStudents.map(st=>firestoreModules.getDoc(firestoreModules.doc(dbInstance,'mainAttendance',`${localDateKey()}_${st.uid}`))));
+    if(existingIds.some(x=>x.exists())){
+      showRegisterStatus('Attendance has already been saved for at least one student in this class today. This date is locked to prevent duplicate marking.',true);
+      $('saveAttendanceBtn').disabled=true;
+      renderRegister();$('saveAttendanceBtn').disabled=true;
+      loadedStudents.forEach((st,i)=>{if(existingIds[i].exists())attendanceChoices[st.uid]=existingIds[i].data().status||'';});
+      renderRegister();$('saveAttendanceBtn').disabled=true;
+      return;
+    }
+    renderRegister();
+    if(!attendanceWindowOpen())showRegisterStatus('Students loaded. Saving is available only today from 10:00 AM to 11:30 AM (Sunday excluded).',true);
+  }catch(error){console.error('Load register:',error);showRegisterStatus(`Could not load students: ${error.code||error.message}. Check Firestore student-read permissions.`,true);}
+  finally{$('loadRegisterBtn').disabled=false;}
 }
-$('saveAttendanceBtn').addEventListener('click',saveAttendance);
-
-async function saveAttendance(){
-  const chosen = classOptions[Number($('mainClass').value)];
-
-  if(!chosen || !currentStudents.length){
-    showToast('Select a class with registered students first.');
-    return;
-  }
-
-  const btn = $('saveAttendanceBtn');
-  btn.disabled = true;
-  btn.textContent = 'Saving...';
-
-  try {
-    const dateKey = localDateKey();
-
-    const batch = dbm.writeBatch(db);
-    const now = dbm.serverTimestamp();
-
-    currentStudents.forEach(student => {
-      const status = document.querySelector(
-        `input[name="attendance_${CSS.escape(student.uid)}"]:checked`
-      )?.value;
-
-      if(!status) {
-        throw new Error('Choose Present or Absent for every student.');
-      }
-
-      const recordId =
-        `${dateKey}__${safeId(chosen.course)}__${safeId(chosen.year)}__${student.uid}`;
-
-      const ref = dbm.doc(db, 'mainAttendance', recordId);
-
-      batch.set(ref, {
-        studentUid: student.uid,
-        studentName: student.name || student.fullName || 'Unnamed student',
-        course: chosen.course,
-        year: chosen.year,
-        dateKey: dateKey,
-        status: status,
-        createdBy: currentTeacher.uid,
-        teacherName: teacherData.name || teacherData.fullName || 'Teacher',
-        createdAt: now,
-        updatedAt: now
-      });
-    });
-
+async function saveRegister(){
+  if(!currentTeacher||!loadedStudents.length)return;
+  if(!attendanceWindowOpen()||$('mainDate').value!==localDateKey()){showRegisterStatus('Attendance window is closed. You can mark only today between 10:00 AM and 11:30 AM.',true);return;}
+  if(!loadedStudents.every(s=>['Present','Absent'].includes(attendanceChoices[s.uid]))){showRegisterStatus('Mark every student before saving.',true);return;}
+  const btn=$('saveAttendanceBtn');btn.disabled=true;btn.textContent='SAVING...';
+  try{
+    const dateKey=localDateKey(),course=$('mainCourse').value,year=$('mainYear').value;
+    // Deterministic IDs prevent a second register for the same student/date.
+    for(const st of loadedStudents){
+      const ref=firestoreModules.doc(dbInstance,'mainAttendance',`${dateKey}_${st.uid}`);
+      const already=await firestoreModules.getDoc(ref);
+      if(already.exists())throw new Error(`Attendance already exists for ${st.name}. This date is locked.`);
+    }
+    const batch=firestoreModules.writeBatch(dbInstance);
+    for(const st of loadedStudents){
+      const ref=firestoreModules.doc(dbInstance,'mainAttendance',`${dateKey}_${st.uid}`);
+      batch.set(ref,{studentUid:st.uid,studentName:st.name,status:attendanceChoices[st.uid],dateKey,course,year,teacherUid:currentTeacher.uid,teacherName:currentTeacher.name,savedAt:firestoreModules.serverTimestamp()});
+    }
     await batch.commit();
-
-    showToast('Main attendance saved successfully.');
-
-  } catch(error) {
-    console.error('Attendance save error:', error);
-    showToast('Save failed: ' + (error.code || error.message));
-
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Save Main Attendance';
-  }
+    showRegisterStatus(`Attendance saved successfully for ${loadedStudents.length} students. Their Student Dashboards will update automatically.`,false);
+    showToast('Attendance saved to VEDA Campus.');
+    btn.textContent='SAVED';
+    $('loadRegisterBtn').disabled=true;
+  }catch(error){console.error('Save attendance:',error);showRegisterStatus(`Save failed: ${error.code||error.message}. Check mainAttendance write permissions.`,true);btn.disabled=false;btn.textContent='Save Attendance';}
 }
-  
+async function startFirebase(){
+  try{
+    const appModule=await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js');
+    const authModule=await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js');
+    firestoreModules=await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js');
+    const app=appModule.initializeApp(firebaseConfig);authInstance=authModule.getAuth(app);dbInstance=firestoreModules.getFirestore(app);
+    authModule.onAuthStateChanged(authInstance,async user=>{
+      if(!user){location.replace('teacher-login.html');return;}
+      try{
+        const snap=await firestoreModules.getDoc(firestoreModules.doc(dbInstance,'teachers',user.uid));
+        if(!snap.exists()){$('loading').textContent='TEACHER PROFILE NOT FOUND — CONTACT ADMIN';return;}
+        const t=snap.data();
+        if(t.active!==true){$('loading').textContent='TEACHER ACCOUNT NOT ACTIVE — CONTACT ADMIN';return;}
+        currentTeacher={uid:user.uid,name:t.name||t.fullName||'Teacher'};
+        const name=currentTeacher.name,department=t.department||t.course||'—',subject=t.subject||t.subjectName||'—',classes=Array.isArray(t.classes)?t.classes:[];
+        $('welcomeName').textContent=name;$('topName').textContent=name;$('avatar').textContent=name.trim().charAt(0).toUpperCase();
+        $('departmentStat').textContent=department;$('subjectStat').textContent=subject;$('classStat').textContent=classes.length||'—';
+        $('classesContent').textContent=classes.length?classes.join(' • '):'No assigned classes found in your teacher profile yet.';
+        $('profileName').textContent=name;$('profileUsername').textContent=t.username||user.email||'—';$('profileDepartment').textContent=department;$('profileSubject').textContent=subject;
+        $('loading').style.display='none';
+      }catch(error){console.error('Teacher profile check:',error);$('loading').textContent=`PROFILE CHECK FAILED — ${error.code||error.message||'Check Firestore rules'}`;}
+    });
+    $('logoutBtn').addEventListener('click',async()=>{await authModule.signOut(authInstance);location.replace('teacher-login.html');});
+  }catch(error){console.error('Firebase startup:',error);$('loading').textContent=`FIREBASE LOAD ERROR — ${error.message||'Check internet and Firebase configuration'}`;}
+}
+$('loadRegisterBtn').addEventListener('click',loadRegister);
+$('saveAttendanceBtn').addEventListener('click',saveRegister);
+$('resetRegisterBtn').addEventListener('click',()=>{$('registerPanel').style.display='none';loadedStudents=[];attendanceChoices={};$('saveAttendanceBtn').disabled=true;});
+$('mainDate').value=localDateKey();$('mainDate').max=localDateKey();$('mainDate').min=localDateKey();
+startFirebase();
+</script>
+</body>
+</html>
