@@ -545,8 +545,13 @@ document.addEventListener('DOMContentLoaded',()=>{paintTimer();renderStudyHistor
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-ai.js";
 const firebaseConfig={apiKey:"AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",authDomain:"veda-campus-febaf.firebaseapp.com",projectId:"veda-campus-febaf",storageBucket:"veda-campus-febaf.firebasestorage.app",messagingSenderId:"936660734120",appId:"1:936660734120:web:3275da2767f8066c4c329d",measurementId:"G-YC5ZXCX6S7"};
