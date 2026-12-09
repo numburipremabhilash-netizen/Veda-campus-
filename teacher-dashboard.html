@@ -331,36 +331,63 @@ async function saveAttendance(){
 }
 $('saveAttendanceBtn').addEventListener('click',saveAttendance);
 
-async function startFirebase(){
-  try{
-    const appModule=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
-    const authModule=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
-    const dbModule=await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
-    dbm=dbModule;
-    const app=appModule.initializeApp(firebaseConfig);
-    authInstance=authModule.getAuth(app);db=dbModule.getFirestore(app);
-    authModule.onAuthStateChanged(authInstance,async user=>{
-      if(!user){location.replace('teacher-login.html');return;}
-      currentTeacher=user;
-      try{
-        const snap=await dbModule.getDoc(dbModule.doc(db,'teachers',user.uid));
-        if(!snap.exists()||snap.data().active!==true){$('loading').textContent='TEACHER ACCOUNT NOT ACTIVE';setTimeout(()=>authModule.signOut(authInstance).then(()=>location.replace('teacher-login.html')),1800);return;}
-        teacherData=snap.data();
-        const name=teacherData.name||teacherData.fullName||'Teacher';
-        $('welcomeName').textContent=name;$('topName').textContent=name;$('avatar').textContent=name.trim().charAt(0).toUpperCase();
-        const department=teacherData.department||teacherData.course||'—';const subject=teacherData.subject||teacherData.subjectName||'—';
-        const classes=Array.isArray(teacherData.classes)?teacherData.classes:[];
-        $('departmentStat').textContent=department;$('subjectStat').textContent=subject;$('classStat').textContent=classes.length||'—';
-        $('classesContent').textContent=classes.length?classes.join(' • '):'No assigned classes found in your teacher profile yet.';
-        $('profileName').textContent=name;$('profileUsername').textContent=teacherData.username||user.email||'—';$('profileDepartment').textContent=department;$('profileSubject').textContent=subject;
-        renderAssignedClasses(classes);
-        $('loading').style.display='none';
-      }catch(error){console.error(error);$('loading').textContent='PROFILE CHECK FAILED — '+(error.code||'CHECK FIRESTORE RULES');}
+async function saveAttendance(){
+  const chosen = classOptions[Number($('mainClass').value)];
+
+  if(!chosen || !currentStudents.length){
+    showToast('Select a class with registered students first.');
+    return;
+  }
+
+  const btn = $('saveAttendanceBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  try {
+    const dateKey = localDateKey();
+
+    const batch = dbm.writeBatch(db);
+    const now = dbm.serverTimestamp();
+
+    currentStudents.forEach(student => {
+      const status = document.querySelector(
+        `input[name="attendance_${CSS.escape(student.uid)}"]:checked`
+      )?.value;
+
+      if(!status) {
+        throw new Error('Choose Present or Absent for every student.');
+      }
+
+      const recordId =
+        `${dateKey}__${safeId(chosen.course)}__${safeId(chosen.year)}__${student.uid}`;
+
+      const ref = dbm.doc(db, 'mainAttendance', recordId);
+
+      batch.set(ref, {
+        studentUid: student.uid,
+        studentName: student.name || student.fullName || 'Unnamed student',
+        course: chosen.course,
+        year: chosen.year,
+        dateKey: dateKey,
+        status: status,
+        createdBy: currentTeacher.uid,
+        teacherName: teacherData.name || teacherData.fullName || 'Teacher',
+        createdAt: now,
+        updatedAt: now
+      });
     });
-    $('logoutBtn').addEventListener('click',async()=>{if(authInstance){stopStudentListener();await authModule.signOut(authInstance);location.replace('teacher-login.html');}});
-  }catch(error){console.error(error);$('loading').textContent='FIREBASE LOAD ERROR — CHECK INTERNET';}
+
+    await batch.commit();
+
+    showToast('Main attendance saved successfully.');
+
+  } catch(error) {
+    console.error('Attendance save error:', error);
+    showToast('Save failed: ' + (error.code || error.message));
+
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save Main Attendance';
+  }
 }
-startFirebase();
-</script>
-</body>
-</html>
+  
