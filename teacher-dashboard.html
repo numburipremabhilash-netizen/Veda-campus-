@@ -352,17 +352,21 @@ function updateSaveState(){
   else if(!allMarked)showRegisterStatus('Choose Present or Absent for every student before saving.');
   else showRegisterStatus('All students are marked. You can save this class register.');
 }
-
 async function loadRegister(){
   $('registerPanel').style.display='block';
-  $('registerHeading').textContent=`${$('mainCourse').value} · ${$('mainYear').value} · ${$('mainDate').value}`;
+  $('registerHeading').textContent =
+    `${$('mainCourse').value} · ${$('mainYear').value} · ${$('mainDate').value}`;
+
   showRegisterStatus('Loading student list...');
   $('loadRegisterBtn').disabled=true;
+  $('saveAttendanceBtn').disabled=false;
 
-  try{
+  try {
     const course=$('mainCourse').value;
     const year=$('mainYear').value;
+    const dateKey=localDateKey();
 
+    // STEP 1: Load students
     const snap=await firestoreModules.getDocs(
       firestoreModules.query(
         firestoreModules.collection(dbInstance,'students'),
@@ -386,126 +390,67 @@ async function loadRegister(){
     attendanceChoices={};
 
     if(!loadedStudents.length){
-      showRegisterStatus('No students found for this exact course and year.',true);
       renderRegister();
+      showRegisterStatus(
+        'No students found for this exact course and year.',
+        true
+      );
       return;
     }
 
-    const existingIds=await Promise.all(
-      loadedStudents.map(st=>
-        firestoreModules.getDoc(
-          firestoreModules.doc(
-            dbInstance,
-            'mainAttendance',
-            `${localDateKey()}_${st.uid}`
-          )
-        )
+    // STEP 2: Display students
+    renderRegister();
+
+    showRegisterStatus(
+      'Students loaded. Checking existing attendance...'
+    );
+
+    // STEP 3: Check saved attendance using a filtered query
+    const attendanceSnap=await firestoreModules.getDocs(
+      firestoreModules.query(
+        firestoreModules.collection(dbInstance,'mainAttendance'),
+        firestoreModules.where('course','==',course),
+        firestoreModules.where('year','==',year),
+        firestoreModules.where('dateKey','==',dateKey)
       )
     );
 
-    if(existingIds.some(x=>x.exists())){
-      loadedStudents.forEach((st,i)=>{
-        if(existingIds[i].exists()){
-          attendanceChoices[st.uid]=existingIds[i].data().status||'';
-        }
+    if(!attendanceSnap.empty){
+
+      attendanceSnap.docs.forEach(doc=>{
+        const data=doc.data();
+        attendanceChoices[data.studentUid]=data.status||'';
       });
 
       renderRegister();
-      showRegisterStatus('Attendance already saved for at least one student today. Date is locked.',true);
+
+      showRegisterStatus(
+        'Attendance already saved for this class today. Date is locked.',
+        true
+      );
+
       $('saveAttendanceBtn').disabled=true;
       return;
     }
 
-    renderRegister();
-
-  }catch(error){
-    console.error('Load register:',error);
     showRegisterStatus(
-      `Could not load students: ${error.code||error.message}`,
+      `Successfully loaded ${loadedStudents.length} students. Mark Present or Absent.`
+    );
+
+  } catch(error) {
+
+    console.error('Main Attendance loading error:',error);
+
+    showRegisterStatus(
+      `Attendance loading failed: ${error.code||error.message}`,
       true
     );
-  }finally{
+
+  } finally {
     $('loadRegisterBtn').disabled=false;
   }
 }
-  
-  
-async function loadRegister(){
-  $('registerPanel').style.display='block';
-  $('registerHeading').textContent=`${$('mainCourse').value} · ${$('mainYear').value} · ${$('mainDate').value}`;
-  showRegisterStatus('Loading student list...');
-  $('loadRegisterBtn').disabled=true;
 
-  try{
-    const course=$('mainCourse').value;
-    const year=$('mainYear').value;
-
-    const snap=await firestoreModules.getDocs(
-      firestoreModules.query(
-        firestoreModules.collection(dbInstance,'students'),
-        firestoreModules.where('course','==',course),
-        firestoreModules.where('year','==',year)
-      )
-    );
-
-    loadedStudents=snap.docs.map(d=>({
-      uid:d.id,
-      ...d.data()
-    }))
-    .map(st=>({
-      uid:st.uid,
-      name:st.name||st.fullName||st.studentName||'Student',
-      roll:st.rollNumber||st.rollNo||st.username||'',
-      email:st.email||''
-    }))
-    .sort((a,b)=>a.name.localeCompare(b.name));
-
-    attendanceChoices={};
-
-    if(!loadedStudents.length){
-      showRegisterStatus('No students found for this exact course and year.',true);
-      renderRegister();
-      return;
-    }
-
-    const existingIds=await Promise.all(
-      loadedStudents.map(st=>
-        firestoreModules.getDoc(
-          firestoreModules.doc(
-            dbInstance,
-            'mainAttendance',
-            `${localDateKey()}_${st.uid}`
-          )
-        )
-      )
-    );
-
-    if(existingIds.some(x=>x.exists())){
-      loadedStudents.forEach((st,i)=>{
-        if(existingIds[i].exists()){
-          attendanceChoices[st.uid]=existingIds[i].data().status||'';
-        }
-      });
-
-      renderRegister();
-      showRegisterStatus('Attendance already saved for at least one student today. Date is locked.',true);
-      $('saveAttendanceBtn').disabled=true;
-      return;
-    }
-
-    renderRegister();
-
-  }catch(error){
-    console.error('Load register:',error);
-    showRegisterStatus(
-      `Could not load students: ${error.code||error.message}`,
-      true
-    );
-  }finally{
-    $('loadRegisterBtn').disabled=false;
-  }
-         }
-  
 async function saveRegister(){
   if(!currentTeacher||!loadedStudents.length)return;
   if($('mainDate').value!==localDateKey()){showRegisterStatus('For reliable records, attendance can be submitted only for today.',true);return;}
