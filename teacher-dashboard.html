@@ -429,27 +429,83 @@ async function loadRegister(){
   }
 }
   
-    const snap=await firestoreModules.getDocs(firestoreModules.collection(dbInstance,'students'));
-    const all=snap.docs.map(d=>({uid:d.id,...d.data()}));
-    loadedStudents=all.filter(st=>courseMatches(st.course||st.branch||st.department,$('mainCourse').value)&&yearMatches(st.year||st.currentYear,$('mainYear').value))
-      .map(st=>({uid:st.uid,name:st.name||st.fullName||st.studentName||'Student',roll:st.rollNumber||st.rollNo||st.username||'',email:st.email||''}))
-      .sort((a,b)=>a.name.localeCompare(b.name));
+  
+async function loadRegister(){
+  $('registerPanel').style.display='block';
+  $('registerHeading').textContent=`${$('mainCourse').value} · ${$('mainYear').value} · ${$('mainDate').value}`;
+  showRegisterStatus('Loading student list...');
+  $('loadRegisterBtn').disabled=true;
+
+  try{
+    const course=$('mainCourse').value;
+    const year=$('mainYear').value;
+
+    const snap=await firestoreModules.getDocs(
+      firestoreModules.query(
+        firestoreModules.collection(dbInstance,'students'),
+        firestoreModules.where('course','==',course),
+        firestoreModules.where('year','==',year)
+      )
+    );
+
+    loadedStudents=snap.docs.map(d=>({
+      uid:d.id,
+      ...d.data()
+    }))
+    .map(st=>({
+      uid:st.uid,
+      name:st.name||st.fullName||st.studentName||'Student',
+      roll:st.rollNumber||st.rollNo||st.username||'',
+      email:st.email||''
+    }))
+    .sort((a,b)=>a.name.localeCompare(b.name));
+
     attendanceChoices={};
-    if(!loadedStudents.length){showRegisterStatus(`No matching students found. Found ${all.length} student profiles in total. Check each student's course and year values.`,true);renderRegister();return;}
-    const existingIds=await Promise.all(loadedStudents.map(st=>firestoreModules.getDoc(firestoreModules.doc(dbInstance,'mainAttendance',`${localDateKey()}_${st.uid}`))));
-    if(existingIds.some(x=>x.exists())){
-      showRegisterStatus('Attendance has already been saved for at least one student in this class today. This date is locked to prevent duplicate marking.',true);
-      $('saveAttendanceBtn').disabled=true;
-      renderRegister();$('saveAttendanceBtn').disabled=true;
-      loadedStudents.forEach((st,i)=>{if(existingIds[i].exists())attendanceChoices[st.uid]=existingIds[i].data().status||'';});
-      renderRegister();$('saveAttendanceBtn').disabled=true;
+
+    if(!loadedStudents.length){
+      showRegisterStatus('No students found for this exact course and year.',true);
+      renderRegister();
       return;
     }
+
+    const existingIds=await Promise.all(
+      loadedStudents.map(st=>
+        firestoreModules.getDoc(
+          firestoreModules.doc(
+            dbInstance,
+            'mainAttendance',
+            `${localDateKey()}_${st.uid}`
+          )
+        )
+      )
+    );
+
+    if(existingIds.some(x=>x.exists())){
+      loadedStudents.forEach((st,i)=>{
+        if(existingIds[i].exists()){
+          attendanceChoices[st.uid]=existingIds[i].data().status||'';
+        }
+      });
+
+      renderRegister();
+      showRegisterStatus('Attendance already saved for at least one student today. Date is locked.',true);
+      $('saveAttendanceBtn').disabled=true;
+      return;
+    }
+
     renderRegister();
-    if(!attendanceWindowOpen())showRegisterStatus('Attendance can be submitted only for today.',true);
-  }catch(error){console.error('Load register:',error);showRegisterStatus(`Could not load students: ${error.code||error.message}. Check Firestore student-read permissions.`,true);}
-  finally{$('loadRegisterBtn').disabled=false;}
-}
+
+  }catch(error){
+    console.error('Load register:',error);
+    showRegisterStatus(
+      `Could not load students: ${error.code||error.message}`,
+      true
+    );
+  }finally{
+    $('loadRegisterBtn').disabled=false;
+  }
+         }
+  
 async function saveRegister(){
   if(!currentTeacher||!loadedStudents.length)return;
   if($('mainDate').value!==localDateKey()){showRegisterStatus('For reliable records, attendance can be submitted only for today.',true);return;}
