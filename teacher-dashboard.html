@@ -452,12 +452,76 @@ async function loadRegister(){
 }
 
 async function saveRegister(){
-  if(!currentTeacher||!loadedStudents.length)return;
-  if($('mainDate').value!==localDateKey()){showRegisterStatus('For reliable records, attendance can be submitted only for today.',true);return;}
-  if(!loadedStudents.every(s=>['Present','Absent'].includes(attendanceChoices[s.uid]))){showRegisterStatus('Mark every student before saving.',true);return;}
-  const btn=$('saveAttendanceBtn');btn.disabled=true;btn.textContent='SAVING...';
-  try{
-    const dateKey=localDateKey(),course=$('mainCourse').value,year=$('mainYear').value;
+  if(!currentTeacher || !loadedStudents.length) return;
+
+  if($('mainDate').value !== localDateKey()){
+    showRegisterStatus('Attendance can be submitted only for today.', true);
+    return;
+  }
+
+  if(!loadedStudents.every(st =>
+    ['Present','Absent'].includes(attendanceChoices[st.uid])
+  )){
+    showRegisterStatus('Mark every student before saving.', true);
+    return;
+  }
+
+  const btn = $('saveAttendanceBtn');
+  btn.disabled = true;
+  btn.textContent = 'SAVING...';
+
+  try {
+    const dateKey = localDateKey();
+    const course = $('mainCourse').value;
+    const year = $('mainYear').value;
+
+    const batch = firestoreModules.writeBatch(dbInstance);
+
+    for(const st of loadedStudents){
+      const ref = firestoreModules.doc(
+        dbInstance,
+        'mainAttendance',
+        `${dateKey}_${st.uid}`
+      );
+
+      batch.set(ref, {
+        studentUid: st.uid,
+        studentName: st.name,
+        status: attendanceChoices[st.uid],
+        dateKey: dateKey,
+        course: course,
+        year: year,
+        teacherUid: currentTeacher.uid,
+        teacherName: currentTeacher.name,
+        savedAt: firestoreModules.serverTimestamp()
+      });
+    }
+
+    await batch.commit();
+
+    showRegisterStatus(
+      `Attendance saved successfully for ${loadedStudents.length} students.`,
+      false
+    );
+
+    showToast('Attendance saved to VEDA Campus.');
+    btn.textContent = 'SAVED';
+    $('loadRegisterBtn').disabled = true;
+
+  } catch(error) {
+    console.error('Save attendance error:', error);
+
+    showRegisterStatus(
+      `Save failed: ${error.code || error.message}`,
+      true
+    );
+
+    btn.disabled = false;
+    btn.textContent = 'Save Attendance';
+  }
+        }
+  
+
     // Deterministic IDs prevent a second register for the same student/date.
     for(const st of loadedStudents){
       const ref=firestoreModules.doc(dbInstance,'mainAttendance',`${dateKey}_${st.uid}`);
