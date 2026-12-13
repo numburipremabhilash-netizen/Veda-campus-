@@ -659,8 +659,8 @@ function sendStudentMessage(){const input=document.getElementById('studentChatIn
 function renderStudentChat(){const box=document.getElementById('studentChatBox');if(!box)return;const arr=JSON.parse(localStorage.getItem('vedaLocalChat')||'[]');box.innerHTML=arr.map(x=>`<div class="row" style="margin:8px 0"><div class="row-main"><strong>${escapeHtml(x.msg)}</strong><small>${escapeHtml(x.date)}</small></div></div>`).join('')||'<p class="sub">No messages yet.</p>';box.scrollTop=box.scrollHeight;}
 document.addEventListener('DOMContentLoaded',()=>{paintTimer();renderStudyHistory();showQuiz();showDrug();showMatch();renderStudentChat();const xp=document.getElementById('gamePoints');if(xp)xp.textContent=gamePoints+' XP';});
 
-</script>
 <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, collection, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
