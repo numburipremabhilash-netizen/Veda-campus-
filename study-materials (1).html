@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEDA CAMPUS | Study Materials</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+:root{--bg:#080d1c;--card:#121d34;--card2:#1b2945;--purple:#805cff;--blue:#398bff;--text:#fff;--muted:#a6b2ca}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+header{padding:16px;background:#101a30;border-bottom:1px solid #293957;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:bold;color:#a995ff;letter-spacing:1px}
+.container{max-width:900px;margin:auto;padding:18px 16px 40px}
+.hero{background:linear-gradient(120deg,#5536b9,#1768ba);padding:23px;border-radius:19px;margin:8px 0 18px}
+.hero h1{font-size:24px;margin:9px 0}
+.hero p,.muted{color:#d6def2;font-size:13px;line-height:1.6}
+.badge{display:inline-block;padding:6px 10px;border-radius:20px;background:#26365c;color:#cbbcff;font-size:11px}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+input,select{width:100%;padding:12px;background:#0c1528;border:1px solid #344665;color:#fff;border-radius:10px;min-width:0}
+.list{display:grid;gap:12px}
+.item{background:linear-gradient(145deg,#17243d,#101a30);padding:16px;border:1px solid #293957;border-radius:15px}
+.item h3{font-size:16px;margin:7px 0}
+.meta{color:var(--muted);font-size:12px;line-height:1.7}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;text-decoration:none;background:linear-gradient(100deg,#805cff,#398bff);padding:10px 14px;border-radius:10px;color:#fff;font-weight:bold;font-size:13px;border:0}
+.back{background:#263956}
+.status{padding:14px;background:#17243d;border:1px solid #293957;border-radius:12px;color:var(--muted);font-size:13px}
+@media(max-width:480px){.toolbar{grid-template-columns:1fr}.hero h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="logo">VEDA CAMPUS</div></header>
+<main class="container">
+<section class="hero">
+<span class="badge">STUDENT LEARNING HUB</span>
+<h1>Study Materials</h1>
+<p>Find subject-wise notes, unit PDFs, practical manuals and previous learning resources.</p>
+</section>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search title or subject...">
+<select id="subjectFilter"><option value="">All subjects</option></select>
+</div>
+<div id="status" class="status">Checking your student account...</div>
+<div id="materials" class="list" style="margin-top:13px"></div>
+<div style="margin-top:18px"><a class="btn back" href="dashboard.html">← Back to Dashboard</a></div>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyA9-BwWIHpwt0yEdTmfdjpUYsdyDdO9v94",
+ authDomain:"veda-campus-febaf.firebaseapp.com",
+ projectId:"veda-campus-febaf",
+ storageBucket:"veda-campus-febaf.firebasestorage.app",
+ messagingSenderId:"936660734120",
+ appId:"1:936660734120:web:3275da2767f8066c4c329d"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app),db=getFirestore(app);
+const statusBox=document.getElementById("status"),list=document.getElementById("materials");
+const search=document.getElementById("search"),filter=document.getElementById("subjectFilter");
+let allMaterials=[];
+
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const term=search.value.trim().toLowerCase(),sub=filter.value;
+ const shown=allMaterials.filter(m=>{
+  const text=[m.title,m.subject,m.unit,m.description,m.fileName].join(" ").toLowerCase();
+  return (!term||text.includes(term))&&(!sub||m.subject===sub);
+ });
+ list.replaceChildren();
+ if(!shown.length){statusBox.textContent=allMaterials.length?"No materials match your search.":"No published study materials yet. Please check again later.";return;}
+ statusBox.textContent=`${shown.length} material(s) available`;
+ shown.forEach(m=>{
+  const card=document.createElement("article");card.className="item";
+  const title=document.createElement("h3");title.textContent=m.title||m.fileName||"Study Material";
+  const meta=document.createElement("p");meta.className="meta";
+  meta.textContent=[m.subject,m.year,m.unit].filter(Boolean).join(" • ")||"Study resource";
+  const desc=document.createElement("p");desc.className="meta";desc.style.marginTop="7px";desc.textContent=m.description||"";
+  card.append(title,meta,desc);
+  const actions=document.createElement("div");actions.className="actions";
+  if(m.fileUrl && /^https:\/\/(firebasestorage\.googleapis\.com|storage\.googleapis\.com)\//i.test(m.fileUrl)){
+   const view=document.createElement("a");view.className="btn";view.href=m.fileUrl;view.target="_blank";view.rel="noopener noreferrer";view.textContent="View PDF";
+   const download=document.createElement("a");download.className="btn back";download.href=m.fileUrl;download.target="_blank";download.rel="noopener noreferrer";download.textContent="Open / Download";
+   actions.append(view,download);
+  }else{
+   const pending=document.createElement("span");pending.className="meta";pending.textContent="PDF link not added yet.";actions.append(pending);
+  }
+  card.append(actions);list.append(card);
+ });
+}
+search.addEventListener("input",render);
+filter.addEventListener("change",render);
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){location.replace("login.html");return;}
+ try{
+  const profile=await getDoc(doc(db,"students",user.uid));
+  if(!profile.exists()){statusBox.textContent="Student profile not found. Please contact the college administrator.";return;}
+  const student=profile.data();
+  const course=String(student.course||student.branch||student.department||"").trim().toLowerCase();
+  const year=String(student.year||student.currentYear||"").trim().toLowerCase();
+  // Materials are filtered to published documents. Course/year matching is done client-side for display;
+  // Firestore rules must still enforce authenticated read access.
+  const q=query(collection(db,"studyMaterials"),where("published","==",true));
+  onSnapshot(q,snap=>{
+   allMaterials=snap.docs.map(d=>({id:d.id,...d.data()})).filter(m=>{
+    const mc=String(m.course||m.branch||"").trim().toLowerCase();
+    const my=String(m.year||"").trim().toLowerCase();
+    return (!mc||!course||mc===course)&&(!my||!year||my===year);
+   });
+   const subjects=[...new Set(allMaterials.map(m=>m.subject).filter(Boolean))].sort();
+   filter.innerHTML='<option value="">All subjects</option>'+subjects.map(s=>`<option value="${safeText(s)}">${safeText(s)}</option>`).join("");
+   render();
+  },err=>{
+   console.error(err);statusBox.textContent="Could not load materials: "+(err.code||"Check Firestore rules.");
+  });
+ }catch(err){console.error(err);statusBox.textContent="Could not verify student profile: "+(err.code||err.message);}
+});
+</script>
+</body>
+</html>
